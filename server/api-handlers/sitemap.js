@@ -1,5 +1,6 @@
 'use strict';
 
+const readCatalog = require('../seo-catalog-request');
 const ALBUM_ROUTES = require('../../assets/js/album-routes');
 const SITE_ORIGIN = String(process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://billieilishtv.site').replace(/\/$/, '');
 const DEFAULT_SUPABASE_URL = 'https://cxkevnnxibhezvospkce.supabase.co';
@@ -95,25 +96,18 @@ async function fetchCollection(collection) {
   try {
     const album = collection === ALBUM_COLLECTION;
     const rpc = album ? 'get_public_content_items_v2' : 'get_public_content_items';
-    const response = await fetch(`${url}/rest/v1/rpc/${rpc}`, {
+    const payload = await readCatalog(`${url}/rest/v1/rpc/${rpc}`, {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_collection: collection, p_id: null, ...(album && { p_locale: 'pt-br' }) }),
       cache: 'no-store',
       signal: AbortSignal.timeout(8000)
     });
-    if (response.ok) {
-      const payload = await response.json();
-      if (!Array.isArray(payload)) throw new Error('Invalid catalog response');
-      return payload.map(unwrapRow).filter(Boolean);
-    }
+    return payload.map(unwrapRow).filter(Boolean);
   } catch (_) {}
 
-  const params = new URLSearchParams({ select: 'id,data,created_at,updated_at', collection: `eq.${collection}` });
-  const legacy = await fetch(`${url}/rest/v1/content_items?${params.toString()}`, { headers, cache: 'no-store', signal: AbortSignal.timeout(4000) });
-  if (!legacy.ok) throw new Error(`sitemap_${collection}_unavailable`);
-  const payload = await legacy.json();
-  if (!Array.isArray(payload)) throw new Error('Invalid catalog response');
+  const params = new URLSearchParams({ select: 'id,data,created_at,updated_at', order: 'id.asc', collection: `eq.${collection}` });
+  const payload = await readCatalog(`${url}/rest/v1/content_items?${params.toString()}`, { headers, cache: 'no-store', signal: AbortSignal.timeout(4000) });
   return payload.map(unwrapRow).filter(Boolean);
 }
 

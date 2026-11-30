@@ -36,6 +36,16 @@ async function request(method = 'GET') {
   return response;
 }
 (async () => {
+  const fetchCatalog = global.fetch;
+  const offsets = [];
+  global.fetch = async url => {
+    const offset = Number(new URL(url).searchParams.get('offset') || 0);
+    offsets.push(offset);
+    return { ok:true, headers:new Headers({'content-range':offset ? '2-2/3' : '0-1/3'}), json:async () => offset ? ['c'] : ['a','b'] };
+  };
+  assert.deepEqual(await require('../server/seo-catalog-request')('https://example.test/catalog', {}), ['a','b','c']);
+  assert.deepEqual(offsets, [0,2]);
+  global.fetch = fetchCatalog;
   const result = await request();
   assert.equal(result.code, 200);
   const doc = new JSDOM(result.body, { contentType: 'application/xml' }).window.document;

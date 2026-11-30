@@ -1,5 +1,6 @@
 'use strict';
 
+const readCatalog = require('../seo-catalog-request');
 const ALBUM_ROUTES = require('../../assets/js/album-routes');
 const fs = require('fs');
 const path = require('path');
@@ -307,27 +308,18 @@ async function fetchSeoCollection(collection, deadline, locale) {
   try {
     const localized = collection === 'news' || collection === 'series';
     const rpc = localized ? 'get_public_content_items_v2' : 'get_public_content_items';
-    const response = await fetch(`${url}/rest/v1/rpc/${rpc}`, {
+    const payload = await readCatalog(`${url}/rest/v1/rpc/${rpc}`, {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json' },
       body: JSON.stringify({ p_collection: collection, p_id: null, ...(localized && { p_locale: locale }) }),
       signal: timeout(10000),
       cache: 'no-store'
     });
-    if (response.ok) {
-      const payload = await response.json();
-      if (!Array.isArray(payload)) throw new Error('Invalid catalog response');
-      return payload
-        .map(row => unwrapSeoRow(collection, row))
-        .filter(Boolean);
-    }
+    return payload.map(row => unwrapSeoRow(collection, row)).filter(Boolean);
   } catch (_) {}
 
-  const params = new URLSearchParams({ select: 'id,data,created_at,updated_at', collection: `eq.${collection}` });
-  const legacy = await fetch(`${url}/rest/v1/content_items?${params.toString()}`, { headers, signal: timeout(4000), cache: 'no-store' });
-  if (!legacy.ok) throw new Error(`seo_${collection}_unavailable`);
-  const payload = await legacy.json();
-  if (!Array.isArray(payload)) throw new Error('Invalid catalog response');
+  const params = new URLSearchParams({ select: 'id,data,created_at,updated_at', order: 'id.asc', collection: `eq.${collection}` });
+  const payload = await readCatalog(`${url}/rest/v1/content_items?${params.toString()}`, { headers, signal: timeout(4000), cache: 'no-store' });
   return payload
     .map(row => unwrapSeoRow(collection, row))
     .filter(Boolean);
@@ -738,6 +730,12 @@ function pageCopy(routeInfo, settings, seoRecord) {
   return { title, description, pageType, fanProject: copy.fanProject };
 }
 
+function catalogSchemaType(record) {
+  const data = record.data || {};
+  if (record.collection === 'contents' && /^(article|artigo)$/i.test(String(data.type || data.itemType || '').trim())) return 'Article';
+  return ({ videos: 'VideoObject', movies: 'Movie', series: 'TVSeries', news: 'MusicAlbum' })[record.collection] || 'CreativeWork';
+}
+
 function injectStructuredData(html, origin, canonical, routeInfo, copy, seoRecord, publicProfile) {
   const organizationId = `${origin}/#organization`;
   const graph = [{
@@ -775,13 +773,14 @@ function injectStructuredData(html, origin, canonical, routeInfo, copy, seoRecor
     const localized = localizedRecord(seoRecord, routeInfo.slug);
     const data = localized.data || {};
     const mainEntity = {
-      '@type': ({ videos: 'VideoObject', movies: 'Movie', series: 'TVSeries', news: 'MusicAlbum' })[seoRecord.collection] || 'CreativeWork',
+      '@type': catalogSchemaType(seoRecord),
       '@id': `${canonical}#content`,
       url: canonical,
       mainEntityOfPage: { '@id': page['@id'] },
       name: String(data.title || '').trim() || copy.title,
       about: { '@type': 'Person', name: 'Billie Eilish' }
     };
+    if (mainEntity['@type'] === 'Article') mainEntity.headline = mainEntity.name;
     mainEntity.description = plainDescription(data.description).slice(0, 1000) || copy.description;
     const videoKind = seoVideoKind(seoRecord);
     if (videoKind) mainEntity.genre = ({ interview:'Interview', performance:'Live performance', podcast:'Podcast', musicvideo:'Music video' })[videoKind] || 'Video';
@@ -804,6 +803,12 @@ function injectStructuredData(html, origin, canonical, routeInfo, copy, seoRecor
         '@type': 'TVEpisode', name: ep.title.trim(), partOfSeries: { '@id': mainEntity['@id'] },
         ...(Number.isInteger(Number(ep.episode)) && Number(ep.episode) > 0 && { episodeNumber: Number(ep.episode) })
       }));
+    }
+    if (mainEntity['@type'] === 'VideoObject') {
+      const clock = /^(?:(\d+):)?([0-5]?\d):([0-5]\d)$/.exec(String(data.duration || data.videoDuration || '').trim());
+      if (clock) mainEntity.duration = 'PT' + (clock[1] ? Number(clock[1]) + 'H' : '') + Number(clock[2]) + 'M' + Number(clock[3]) + 'S';
+      const upload = String(data.uploadDate || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}T/.test(upload) && Number.isFinite(Date.parse(upload))) mainEntity.uploadDate = upload;
     }
     const songs = CONTENT_PAGE.mediaSetlist(data);
     if (songs.length && CONTENT_PAGE.contentType(seoRecord) === 'show') {
@@ -912,6 +917,22 @@ function injectSocialMetadata(html, settings, origin, routeInfo, publicProfile, 
     image = absoluteHttpUrl(data.thumbnailUrl || data.imageUrl || data.bannerUrl, origin) || image;
     ogType = ({ videos: 'video.other', movies: 'video.movie', series: 'video.tv_show', news: 'music.album' })[seoRecord.collection] || ogType;
     imageAlt = String(data.title || '').trim() || imageAlt;
+    const category = [data.type, data.category, data.sectionName, data.sourceSectionTitle].filter(Boolean).join(' ');
+    const kind = /\bcovers?\b/i.test(category) ? 'cover' : /document[aá]r|documentaire|documentary/i.test(category) ? 'documentary' : '';
+    if (kind && data.title) {
+      const labels = {
+        'pt-br': { cover: 'Cover', documentary: 'Documentário' },
+        'en-us': { cover: 'Cover', documentary: 'Documentary' },
+        es: { cover: 'Cover', documentary: 'Documental' },
+        fr: { cover: 'Reprise', documentary: 'Documentaire' },
+        it: { cover: 'Cover', documentary: 'Documentario' }
+      }[routeInfo.contentSlug];
+      const label = labels?.[kind];
+      if (label && !String(data.title).toLowerCase().includes(label.toLowerCase())) {
+        documentTitle = socialTitle = String(data.title).trim() + ' — ' + label + ' | Billie Eilish TV';
+      }
+    }
+
   }
 
   if (publicProfile && publicProfile.username) {

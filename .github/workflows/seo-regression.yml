@@ -35,3 +35,5 @@ jobs:
           name: betv-desktop-mobile
           path: ${{ runner.temp }}/betv-visual
       - run: npm run build:static
+      - name: Validate published catalog routes against Supabase
+        run: node scripts/audit-public-catalog.cjs
