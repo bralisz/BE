@@ -349,6 +349,10 @@
       "destination": "/404.html"
     },
     {
+      "source": "/:kind(show|entrevista|podcast|videoclipe|video|filme|serie)/:contentSlug",
+      "destination": "/api?route=site-page"
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -684,6 +688,14 @@
     }
   ],
   "headers": [
+    {
+      "source": "/admin",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/admin/",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
     {
       "source": "/",
       "headers": [

@@ -27,7 +27,8 @@ const collections = {
     { id: 'private', data: { title: 'Unpublished video', active: false } }
   ],
   movies: [{ id: 'film', data: { publicId: '45678901', title: 'Filme cadastrado', description: 'Sinopse do filme correspondente.' } }],
-  news: [{ id: 'album-one', data: { title: 'HIT ME HARD AND SOFT' } }]
+  series: [{ id: 'series', data: { title: 'Series', publicId: '12349876', episodes: [{title:'Pilot', episode:1}, {title:'Draft', active:false}] } }],
+  news: [{ id: 'album-one', data: { title: 'HIT ME HARD AND SOFT', tracks: [{title:'LUNCH'}] } }]
 };
 const requestedCollections = [];
 global.fetch = async (url, options = {}) => {
@@ -47,7 +48,7 @@ async function render(path, method = 'GET', extraHeaders = {}, query = {}, follo
     end() { return this; }
   };
   await require(handlerPath)({ method, url: path, headers: { host: 'billieilishtv.site', ...extraHeaders }, query }, response);
-  if (follow && response.code === 308) {
+  if (follow && response.code === 301) {
     const next = new URL(response.headers.location);
     assert.notEqual(next.pathname, path);
     return render(next.pathname, method);
@@ -159,7 +160,7 @@ function documentOf(response) {
     const canonicalDoc = documentOf(await render('/' + slug + friendly));
     assert.equal(canonicalDoc.querySelector('link[rel="canonical"]').href, 'https://billieilishtv.site/' + slug + friendly);
     const alias = await render('/' + slug + friendly + '-' + collections.videos[3].data.publicId, 'GET', {}, {}, false);
-    assert.equal(alias.code, 308);
+    assert.equal(alias.code, 301);
     assert.equal(alias.headers.location, 'https://billieilishtv.site/' + slug + friendly);
   }
   for (const slug of ['pt-br','en-us','es','es-419','fr','it']) {
@@ -189,8 +190,16 @@ function documentOf(response) {
   assert.equal(albums.querySelector('#catalogOverview'), null);
   assert.equal(documentOf(await render('/billie')).querySelector('link[rel="canonical"]').href, 'https://billieilishtv.site/pt-br/billie-eilish');
   assert.equal(documentOf(await render('/fr/community')).querySelector('link[rel="canonical"]').href, 'https://billieilishtv.site/fr/communaute');
+  const entity = doc => JSON.parse(doc.querySelector('[data-betv-seo]').textContent)['@graph'].find(item => item.mainEntity)?.mainEntity;
+  assert.equal(entity(documentOf(await render('/pt-br/45678901')))['@type'], 'Movie');
+  const seriesEntity = entity(documentOf(await render('/fr/12349876')));
+  assert.equal(seriesEntity['@type'], 'TVSeries');
+  assert.deepEqual(seriesEntity.episode.map(ep => ep.name), ['Pilot']);
   const rewritten = documentOf(await render('/api?route=site-page', 'GET', { 'x-vercel-original-path': '/it/albuns/album-one' }));
   assert.equal(rewritten.title, 'HIT ME HARD AND SOFT | Billie Eilish TV');
+
+  assert.equal(entity(rewritten)['@type'], 'MusicAlbum');
+  assert.deepEqual(entity(rewritten).track, [{ '@type':'MusicRecording', name:'LUNCH' }]);
 
   for (const path of ['/login', '/pt-br/config', '/en-us/admin', '/perfil', '/notificacoes', '/es/unknown']) {
     const result = await render(path);
