@@ -22,7 +22,7 @@ for(const mobile of [false,true]) {
     sectionViewRenderToken:0,activeSectionView:null,activeSectionReturnState:null,
     page:d.getElementById('communityPage'),state:{},setupContentDetailInteractions:()=>{},
     closeMobileAccountMenu:()=>{},setCommunityNavActive:()=>{},createPage:()=>{},rememberCatalogHomeView:()=>{},
-    renderSharePromotion:()=>{},currentUser:()=>null,chooseCommunityBanner:()=>{},refreshCommunity:()=>{},scheduleSimilarFans:()=>{}};
+    renderSharePromotion:()=>{},refreshInstagramReel:()=>{},reelTimer:null,setInterval:()=>1,clearInterval:()=>{},currentUser:()=>null,chooseCommunityBanner:()=>{},refreshCommunity:()=>{},schedulePopularAlbums:()=>{},scheduleSimilarFans:()=>{}};
   vm.createContext(ctx);vm.runInContext(closeCode+baseCode+visibilityCode+openCode,ctx);
   function enterSection(stale=false) {
     d.body.className='section-catalog-active featured-section-catalog-active';
