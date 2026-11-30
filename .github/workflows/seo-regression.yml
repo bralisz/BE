@@ -1,0 +1,37 @@
+name: SEO and visual regression
+on:
+  pull_request:
+    paths:
+      - 'server/**'
+      - 'vercel.json'
+      - 'scripts/test-seo*'
+      - '.github/workflows/seo-regression.yml'
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:seo
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-seo-visual.cjs baseline . "$RUNNER_TEMP/betv-visual"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: betv-desktop-mobile
+          path: ${{ runner.temp }}/betv-visual
+      - run: npm run build:static

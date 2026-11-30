@@ -76,7 +76,7 @@ function normalizeDate(value) {
 
 function unwrapRow(row) {
   const wrapped = row && typeof row === 'object'
-    ? (row.get_public_content_items || row.item || row)
+    ? (row.get_public_content_items_v2 || row.get_public_content_items || row.item || row)
     : null;
   if (!wrapped || typeof wrapped !== 'object') return null;
   const data = wrapped.data && typeof wrapped.data === 'object' ? wrapped.data : {};
@@ -93,10 +93,12 @@ async function fetchCollection(collection) {
   const { url, key } = supabaseConfig();
   const headers = { apikey: key, Authorization: `Bearer ${key}`, Accept: 'application/json' };
   try {
-    const response = await fetch(`${url}/rest/v1/rpc/get_public_content_items`, {
+    const album = collection === ALBUM_COLLECTION;
+    const rpc = album ? 'get_public_content_items_v2' : 'get_public_content_items';
+    const response = await fetch(`${url}/rest/v1/rpc/${rpc}`, {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_collection: collection, p_id: null }),
+      body: JSON.stringify({ p_collection: collection, p_id: null, ...(album && { p_locale: 'pt-br' }) }),
       cache: 'no-store',
       signal: AbortSignal.timeout(8000)
     });
