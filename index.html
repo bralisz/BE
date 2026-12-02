@@ -232,9 +232,12 @@ body.site-loading-active>:not(#authLoading):not(script):not(style){display:none!
   pointer-events: none;
   z-index: 20;
 }
-@media screen and (prefers-reduced-motion: no-preference) {
-  body.catalog-search-available:is(.mobile-home-layout, .community-page-active):not(.mobile-search-open) > .seasonal-snow {
-    display: block;
+/* The Support layout hides body children with an unlayered important rule. */
+@layer seasonal-snow {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    body:is(.catalog-search-available, .section-catalog-active, .support-page-active):not(.mobile-search-open, .site-loading-active, .login-mode, .admin-mode, .detail-page-active, .player-open, .drive-player-open) > .seasonal-snow {
+      display: block !important;
+    }
   }
 }
 .seasonal-snow > span {
@@ -252,10 +255,6 @@ body.site-loading-active>:not(#authLoading):not(script):not(style){display:none!
   from { transform: translate3d(0, 0, 0); }
   50% { transform: translate3d(var(--drift), 50vh, 0); }
   to { transform: translate3d(0, calc(100vh + 8px), 0); }
-}
-.performance-lite .seasonal-snow > :last-child { display: none; }
-@media (max-width: 760px) {
-  .seasonal-snow > :last-child { display: none; }
 }
 </style>
 <link rel="stylesheet" href="/_static/styles/site.css?rev=content-title-search-v2" fetchpriority="high">
@@ -1580,6 +1579,10 @@ body.site-loading-active>:not(#authLoading):not(script):not(style){display:none!
   <span style="--left:71%; --size:2px; --alpha:.52; --duration:19s; --delay:-16s; --drift:-14px"></span>
   <span style="--left:92%; --size:3px; --alpha:.60; --duration:18s; --delay:-5s; --drift:12px"></span>
   <span style="--left:60%; --size:3px; --alpha:.50; --duration:23s; --delay:-20s; --drift:-18px"></span>
+  <span style="--left:17%; --size:2px; --alpha:.45; --duration:20s; --delay:-17s; --drift:10px"></span>
+  <span style="--left:38%; --size:3px; --alpha:.54; --duration:22s; --delay:-2s; --drift:-16px"></span>
+  <span style="--left:81%; --size:2px; --alpha:.48; --duration:18s; --delay:-10s; --drift:15px"></span>
+  <span style="--left:96%; --size:3px; --alpha:.56; --duration:24s; --delay:-18s; --drift:-12px"></span>
 </div>
 </body>
 </html>
