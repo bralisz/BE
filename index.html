@@ -268,8 +268,24 @@ body.site-loading-active>:not(#authLoading):not(script):not(style){display:none!
     pointer-events: none;
   }
 
+  body.profile-page-active.profile-view-own .home-user-menu,
+  body.profile-page-active.profile-view-own #mobileAppBar #mobileProfileButton {
+    display: none !important;
+  }
+  @media (min-width: 761px) {
+    body.profile-page-active.profile-view-own .home-notification-menu {
+      right: var(--profile-desktop-action-edge, 24px) !important;
+    }
+  }
   @media (max-width: 760px) {
-    body.profile-page-active #mobileAppBar #mobileProfileButton {
+    body.profile-page-active.profile-view-own #mobileAppBar .mobile-header-actions {
+      right: var(--profile-mobile-action-edge, 14px) !important;
+      width: fit-content !important;
+    }
+    body.profile-page-active.profile-view-own #mobileAppBar .mobile-header-actions > :not(#mobileNotificationButton) {
+      display: none !important;
+    }
+    body.profile-page-active:not(.profile-view-own) #mobileAppBar #mobileProfileButton {
       position: absolute !important;
       inset: var(--profile-mobile-action-top, calc(16px + env(safe-area-inset-top))) var(--profile-mobile-action-edge, 14px) auto auto !important;
       display: grid !important;
