@@ -303,6 +303,32 @@ body.site-loading-active>:not(#authLoading):not(script):not(style){display:none!
   }
 }
 </style>
+<style id="holiday-nav-lights-style">
+.holiday-nav-lights { display: none; }
+@media screen and (min-width: 761px) {
+  #topbar.home-topbar { overflow: visible; }
+  #topbar > .holiday-nav-lights {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 5%;
+    width: 90%;
+    height: 18px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .holiday-nav-lights ellipse { filter: drop-shadow(0 1px 2px currentColor); }
+}
+@media screen and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .holiday-nav-lights ellipse {
+    animation: holiday-nav-glow 4.8s ease-in-out var(--delay) infinite alternate;
+  }
+}
+@keyframes holiday-nav-glow {
+  from { opacity: .38; }
+  to { opacity: 1; }
+}
+</style>
 <style id="seasonal-snow-style">
 .seasonal-snow {
   display: none;
@@ -573,6 +599,17 @@ body.site-loading-active>:not(#authLoading):not(script):not(style){display:none!
 <div class="particles" id="particles"></div>
 <div class="topbar-wrap">
   <nav class="topbar home-topbar" id="topbar" aria-label="Navegação principal">
+    <svg class="holiday-nav-lights" viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 1q45 15 90 0q45 15 90 0q45 15 90 0q45 15 90 0" fill="none" stroke="#36654a" stroke-width="2"/>
+      <ellipse cx="22.5" cy="10.5" rx="2.6" ry="4.3" fill="currentColor" style="color:#ffc65b; --delay:-1s"/>
+      <ellipse cx="67.5" cy="10.5" rx="2.6" ry="4.3" fill="currentColor" style="color:#fff1b0; --delay:-6s"/>
+      <ellipse cx="112.5" cy="10.5" rx="2.6" ry="4.3" fill="currentColor" style="color:#f77375; --delay:-3s"/>
+      <ellipse cx="157.5" cy="10.5" rx="2.6" ry="4.3" fill="currentColor" style="color:#88d6a2; --delay:-8s"/>
+      <ellipse cx="202.5" cy="10.5" rx="2.6" ry="4.3" fill="currentColor" style="color:#ffc65b; --delay:-4s"/>
+      <ellipse cx="247.5" cy="10.5" rx="2.6" ry="4.3" fill="currentColor" style="color:#fff1b0; --delay:-0s"/>
+      <ellipse cx="292.5" cy="10.5" rx="2.6" ry="4.3" fill="currentColor" style="color:#f77375; --delay:-7s"/>
+      <ellipse cx="337.5" cy="10.5" rx="2.6" ry="4.3" fill="currentColor" style="color:#88d6a2; --delay:-2s"/>
+    </svg>
     <div class="home-nav-leading" id="homeNavLeading">
       <button class="logo-btn home-logo-pill active" id="logoBtn" type="button" aria-label="BE — voltar para a Home" aria-current="page" aria-pressed="true">
         <img loading="eager" decoding="async" fetchpriority="high" src="/_static/media/brand/logo.webp?v=20260809-performance-v1" alt="BE" class="logo-mark">
