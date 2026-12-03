@@ -13995,7 +13995,6 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
         if(accountExists===false&&emailCheck&&emailCheck.domainValid===false){var invalidDomain=new Error('Use um e-mail com domínio real e capaz de receber mensagens.');invalidDomain.code='auth/invalid-email-domain';throw invalidDomain;}
         selectedAuthEmail=email;
         setMode(accountExists===false?'signup':'password',email);
-        if(accountExists===null)setStatus('Não foi possível confirmar o cadastro agora. Se ainda não tem conta, escolha Criar conta abaixo.');
       }catch(err){setStatus(friendly(err),'error');}
       finally{authFlowBusy=false;if(b)b.disabled=false;authButtonBusy(b,false,'Verificando e-mail…','Acessar a Plataforma');}
     });
