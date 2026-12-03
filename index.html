@@ -223,6 +223,33 @@ body.site-loading-active>:not(#authLoading):not(script):not(style){display:none!
   body:not(.login-mode) .home-notification-menu{position:fixed!important;top:21px!important;right:88px!important;left:auto!important;z-index:10025!important}
 }
 </style>
+<style id="profile-notification-controls">
+@layer profile-notifications {
+  @media (max-width: 760px) {
+    body.profile-page-active:not(.profile-viewer-guest) #mobileAppBar .mobile-header-actions {
+      display: flex !important;
+      pointer-events: auto !important;
+    }
+    body.profile-page-active:not(.profile-viewer-guest) #mobileNotificationButton {
+      display: grid !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+    body.profile-page-active #mobileNotificationPopover:not([hidden]) {
+      display: block !important;
+      z-index: 10110 !important;
+      pointer-events: auto !important;
+    }
+  }
+  @media (min-width: 761px) {
+    body.profile-page-active:not(.profile-viewer-guest) .home-notification-menu {
+      display: block !important;
+      overflow: visible !important;
+      pointer-events: auto !important;
+    }
+  }
+}
+</style>
 <style id="holiday-avatar-style">
 @layer holiday-avatar {
   :is(
