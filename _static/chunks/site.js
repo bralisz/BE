@@ -15478,7 +15478,7 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
   }
 
   function activateBell(togglePreview,event){
-    if(document.body.classList.contains('billie-page-active')){
+    if(document.body.classList.contains('billie-page-active') || document.body.classList.contains('profile-page-active')){
       openPage('',true);
       return;
     }
