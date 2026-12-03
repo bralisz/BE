@@ -57,9 +57,16 @@
     if (slug.startsWith('it')) return ['Home','Indietro','Profilo','Video salvati','LA TUA LIBRERIA','Video salvati','Contenuti che hai salvato con il cuore.','Nessun video salvato.','Tocca il cuore di un video per trovarlo qui.','Mostra altri','Esplora video','salvati'];
     return ['Início','Voltar','Perfil','Vídeos salvos','SUA BIBLIOTECA','Vídeos salvos','Conteúdos que você marcou com o coração.','Nenhum vídeo salvo ainda.','Toque no coração de algum conteúdo para encontrá-lo aqui.','Ver mais','Explorar vídeos','salvos'];
   }
+  let previousLabelLocale;
+  let previousDetail;
   function labels() {
+    const locale = window.BETVLocale?.slug || document.documentElement.lang || 'pt-br';
+    const inDetail = detail();
+    if (locale === previousLabelLocale && inDetail === previousDetail) return;
+    previousLabelLocale = locale;
+    previousDetail = inDetail;
     const words = dictionary();
-    const names = [detail() ? words[1] : words[0], words[2], words[3]];
+    const names = [inDetail ? words[1] : words[0], words[2], words[3]];
     tabs.forEach((tab, i) => {
       const button = nav.querySelector('[data-app-tab="' + tab + '"]');
       button.setAttribute('aria-label', names[i]);
@@ -260,8 +267,7 @@
         !['login-mode','admin-mode','player-open','drive-player-open'].some(cls => document.body.classList.contains(cls))) {
       revealSaved();
     }
-    if (isSavedPage()) sync();
-    else sync();
+    sync();
   }
   function init() {
     if (document.getElementById(nav.id)) return;
