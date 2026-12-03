@@ -808,6 +808,7 @@
 
   function closeCommunity(resetView,tabAfter){
     clearInterval(reelTimer);
+    if (reelObserver) { reelObserver.disconnect(); reelObserver = null; }
     if(state.similarObserver){state.similarObserver.disconnect();state.similarObserver=null;}
     if(popularAlbumsObserver){popularAlbumsObserver.disconnect();popularAlbumsObserver=null;}
     if(document.body.classList.contains('community-page-active'))state.communityScrollY=Math.max(0,Number(window.scrollY)||0);
@@ -888,6 +889,7 @@
     shell.appendChild(next);
     var update=function(){
       var desktop=window.matchMedia?window.matchMedia('(min-width: 761px)').matches:window.innerWidth>760;
+      if (!desktop) { prev.hidden = next.hidden = true; return; }
       var max=Math.max(0,rail.scrollWidth-rail.clientWidth);
       prev.hidden=!desktop||max<=4||rail.scrollLeft<=4;
       next.hidden=!desktop||max<=4||rail.scrollLeft>=max-4;
@@ -941,7 +943,23 @@
     link.querySelector('.community-instagram-post-cta').textContent = similarCopy('instagramAction');
   }
 
-  async function refreshInstagramReel(){
+  var reelObserver;
+  var reelUpdatedAt = 0;
+  function refreshInstagramReel(){
+    var section = page && page.querySelector('.community-instagram-card');
+    if (!section || (reelUpdatedAt && Date.now() - reelUpdatedAt < 300000)) return;
+    if (!window.IntersectionObserver) { loadInstagramReel(); return; }
+    if (reelObserver) return;
+    reelObserver = new IntersectionObserver(function(entries){
+      if (!entries.some(function(entry){ return entry.isIntersecting; })) return;
+      if (!reelObserver) return;
+      reelObserver.disconnect();
+      reelObserver = null;
+      loadInstagramReel();
+    }, {rootMargin:'400px 0px'});
+    reelObserver.observe(section);
+  }
+  async function loadInstagramReel(){
     var request = ++reelRequest;
     var card = page && page.querySelector('#communityLatestReel');
     if (!card) return;
@@ -1006,6 +1024,7 @@
       localizeInstagramPost(link);
       cards.append(link);
     });
+    if (cards.childElementCount) reelUpdatedAt = Date.now();
     card.replaceChildren(cards);
     setupInstagramPostRail(card);
   }
