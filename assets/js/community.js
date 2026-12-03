@@ -54,6 +54,7 @@
   }
   var popularAlbumsCache=null,popularAlbumsLoadedAt=0,popularAlbumsLoading=false,popularAlbumsObserver=null;
   var saveCountsRefreshTimer=0;
+  var countsRevision=0;
 
   var communityShareTranslations={
     'pt-br':{member:'Compartilhe seu perfil com seus amigos e ganhe uma tag',guest:'Compartilhe o site e crie uma conta para ganhar uma tag',tag:'Fã da Billie',share:'Compartilhar',signup:'Criar conta',missing:'Conclua seu perfil para compartilhar.',copied:'Link do perfil copiado e tag recebida!',success:'Sua tag Fã da Billie foi adicionada ao perfil!',error:'Não foi possível compartilhar agora. Tente novamente.',awardError:'Link compartilhado, mas não foi possível liberar a tag. Tente novamente.'},
@@ -1076,7 +1077,7 @@
       window.requestAnimationFrame(function(){window.scrollTo({top:state.communityScrollY,left:0,behavior:'auto'});});
     }else window.scrollTo({top:0,left:0,behavior:'auto'});
     chooseCommunityBanner();
-    refreshCommunity();
+    refreshCommunity(true);
     scheduleSimilarFans();
     schedulePopularAlbums();
   }
@@ -1198,6 +1199,7 @@
     if(popularAlbumsLoading)return;
     if(force!==true&&popularAlbumsCache&&Date.now()-popularAlbumsLoadedAt<60000){renderPopularAlbums(popularAlbumsCache,false);return;}
     popularAlbumsLoading=true;
+    var revision=countsRevision;
     var host=document.getElementById('communityPopularAlbumsContent');
     if(host&&!host.childElementCount){
       var loading=document.createElement('div');loading.className='community-empty';
@@ -1209,12 +1211,16 @@
       if(!client||typeof client.rpc!=='function')throw new Error('popular_albums_backend_unavailable');
       var result=await window.BETVFeatures.withTimeout(client.rpc('get_community_popular_albums',{p_limit:12}),10000);
       if(result&&result.error)throw result.error;
+      if(revision!==countsRevision)return;
       popularAlbumsCache=Array.isArray(result&&result.data)?result.data:[];
       popularAlbumsLoadedAt=Date.now();
       renderPopularAlbums(popularAlbumsCache,false);
     }catch(error){
       renderPopularAlbums(popularAlbumsCache||[],!popularAlbumsCache);
-    }finally{popularAlbumsLoading=false;}
+    }finally{
+      popularAlbumsLoading=false;
+      if(revision!==countsRevision&&!document.hidden&&document.body.classList.contains('community-page-active'))loadPopularAlbums(true);
+    }
   }
 
   function schedulePopularAlbums(){
@@ -1238,6 +1244,7 @@
   }
 
   function invalidateCommunitySaveCounts(){
+    countsRevision++;
     state.lastPayloadAt=0;
     popularAlbumsLoadedAt=0;
     if(!document.body.classList.contains('community-page-active'))return;
@@ -1636,8 +1643,9 @@
       renderProfileRanking([]);
       renderOwnRanking('communityOwnProfile',null,readRankingPreference(uid),false);
     }
-    if(force!==true&&state.lastPayload&&state.lastPayloadAt&&state.lastPayloadUserId===uid&&Date.now()-state.lastPayloadAt<75000)return;
+    if(force!==true&&state.lastPayload&&state.lastPayloadAt&&state.lastPayloadUserId===uid&&Date.now()-state.lastPayloadAt<60000)return;
     var requestId=++state.requestId;
+    var revision=countsRevision;
     state.loading=true;
     state.loadingForUserId=uid;
     document.getElementById("communityLoadError")?.remove();
@@ -1651,6 +1659,7 @@
       })(),8000);
       if(result&&result.error)throw result.error;
       if(requestId!==state.requestId||!document.body.classList.contains('community-page-active')||String(currentUser()&&currentUser().uid||'')!==uid)return;
+      if(revision!==countsRevision)return;
       renderPayload(result&&result.data&&typeof result.data==='object'?result.data:{});
       state.lastPayloadAt=Date.now();state.lastPayloadUserId=uid;
     }catch(error){
@@ -1660,7 +1669,13 @@
       renderRail('communityContinueContent' ,[],currentUser()?t('Não foi possível carregar seu histórico agora.'):t('Entre na sua conta para ver os vídeos assistidos recentemente.'));
       renderRail('communityFavoritesContent',[],t('Não foi possível carregar os favoritos da comunidade agora.'));
       renderProfileRanking([]);renderOwnRanking('communityOwnProfile',null,readRankingPreference(currentUser()&&currentUser().uid),false);
-    }finally{if(requestId===state.requestId){state.loading=false;state.loadingForUserId='';}}
+    }finally{
+      if(requestId===state.requestId){
+        state.loading=false;
+        state.loadingForUserId='';
+        if(revision!==countsRevision&&!document.hidden)refreshCommunity(true);
+      }
+    }
   }
 
   async function recordWatchFromPlay(play){
@@ -1852,7 +1867,7 @@
     window.addEventListener('be:profile-loved-albums-changed',invalidateCommunitySaveCounts);
     document.addEventListener('visibilitychange',refreshVisibleSaveCounts);
     window.addEventListener('focus',refreshVisibleSaveCounts);
-    window.setInterval(refreshVisibleSaveCounts,120000);
+    window.setInterval(refreshVisibleSaveCounts,60000);
   }
 
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
