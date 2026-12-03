@@ -1077,7 +1077,7 @@
       window.requestAnimationFrame(function(){window.scrollTo({top:state.communityScrollY,left:0,behavior:'auto'});});
     }else window.scrollTo({top:0,left:0,behavior:'auto'});
     chooseCommunityBanner();
-    refreshCommunity(true);
+    refreshCommunity();
     scheduleSimilarFans();
     schedulePopularAlbums();
   }
@@ -1202,8 +1202,7 @@
     var revision=countsRevision;
     var host=document.getElementById('communityPopularAlbumsContent');
     if(host&&!host.childElementCount){
-      var loading=document.createElement('div');loading.className='community-empty';
-      loading.textContent=albumCopy('loading');host.appendChild(loading);
+      showCommunitySkeleton(host,albumCopy('loading'));
     }
     try{
       await Promise.resolve(window.beBackend&&window.beBackend.ready);
@@ -1240,7 +1239,7 @@
   function refreshVisibleSaveCounts(){
     if(document.hidden||!document.body.classList.contains('community-page-active'))return;
     if(!state.lastPayloadAt||Date.now()-state.lastPayloadAt>=60000)refreshCommunity();
-    if(popularAlbumsCache&&Date.now()-popularAlbumsLoadedAt>=60000)loadPopularAlbums();
+    if(popularAlbumsCache&&Date.now()-popularAlbumsLoadedAt>=60000)schedulePopularAlbums();
   }
 
   function invalidateCommunitySaveCounts(){
@@ -1253,8 +1252,7 @@
       saveCountsRefreshTimer=0;
       if(document.hidden||!document.body.classList.contains('community-page-active'))return;
       refreshCommunity(true);
-      if(popularAlbumsCache)loadPopularAlbums(true);
-      else schedulePopularAlbums();
+      schedulePopularAlbums();
     },650);
   }
 
@@ -1325,6 +1323,23 @@
     return position>0&&position<=3?' top-three':'';
   }
 
+
+  function showCommunitySkeleton(host, label){
+    if(!host || host.firstElementChild?.classList.contains('community-loading-cards'))return;
+    if(host.__betvCommunityCarouselCleanup)host.__betvCommunityCarouselCleanup();
+    var row=document.createElement('div');
+    row.className='community-loading-cards';
+    row.setAttribute('role','status');
+    row.setAttribute('aria-label',label);
+    row.style.cssText='display:flex;gap:12px;width:100%;overflow:hidden;padding:4px 0';
+    for(var i=0;i<3;i++){
+      var tile=document.createElement('span');
+      tile.setAttribute('aria-hidden','true');
+      tile.style.cssText='flex:0 0 clamp(96px,28%,200px);aspect-ratio:16/9;background:rgba(150,155,164,.14);border-radius:12px';
+      row.appendChild(tile);
+    }
+    host.replaceChildren(row);
+  }
 
   function similarMessage(message,buttonText,onClick){
     var host=document.getElementById('communitySimilarContent');if(!host)return;
@@ -1539,13 +1554,13 @@
     var user=currentUser(),uid=String(user&&user.uid||'');
     var host=page.querySelector('#communitySimilarContent');
     if(state.similarLoadedAt&&state.similarLoadedUserId===uid&&Date.now()-state.similarLoadedAt<90000&&host&&host.childElementCount)return;
-    if(host&&!host.childElementCount)similarMessage(similarCopy('loading'));
+    if(host&&!host.childElementCount)showCommunitySkeleton(host,similarCopy('loading'));
     if(typeof window.IntersectionObserver==='function'){
       state.similarObserver=new IntersectionObserver(function(entries){
         if(entries.some(function(entry){return entry.isIntersecting;})){
           state.similarObserver.disconnect();state.similarObserver=null;refreshSimilarFans();
         }
-      },{rootMargin:'850px 0px'});
+      },{rootMargin:'300px 0px'});
       state.similarObserver.observe(section);
     }else window.setTimeout(refreshSimilarFans,50);
   }
@@ -1572,7 +1587,7 @@
       });
       return;
     }
-    similarMessage(similarCopy('loading'));
+    showCommunitySkeleton(host,similarCopy('loading'));
     try{
       var payload=await requestSimilarFans([]);
       if(requestId!==state.similarRequestId||!document.body.classList.contains('community-page-active'))return;
@@ -1638,10 +1653,11 @@
     if(state.loading&&state.loadingForUserId===uid)return;
     if(state.lastPayload&&state.lastPayloadUserId!==uid){
       state.lastPayload=null;state.lastPayloadAt=0;
-      renderRail('communityContinueContent',[],t('Carregando…'));
-      renderRail('communityFavoritesContent',[],t('Carregando…'));
       renderProfileRanking([]);
       renderOwnRanking('communityOwnProfile',null,readRankingPreference(uid),false);
+    }
+    if(!state.lastPayload){
+      ['communityContinueContent','communityFavoritesContent','communityProfileRanking'].forEach(function(id){showCommunitySkeleton(document.getElementById(id),t('Carregando…'));});
     }
     if(force!==true&&state.lastPayload&&state.lastPayloadAt&&state.lastPayloadUserId===uid&&Date.now()-state.lastPayloadAt<60000)return;
     var requestId=++state.requestId;
