@@ -371,7 +371,14 @@ body.site-loading-active>:not(#authLoading):not(script):not(style){display:none!
     body:is(.catalog-search-available, .section-catalog-active, .support-page-active):not(.mobile-search-open, .site-loading-active, .login-mode, .admin-mode, .detail-page-active, .player-open, .drive-player-open) > .seasonal-snow {
       display: block !important;
     }
+    html.performance-lite .seasonal-snow > span:nth-child(-n+5) {
+      animation-duration: var(--duration) !important;
+      animation-iteration-count: infinite !important;
+    }
   }
+}
+html.performance-lite .seasonal-snow > span:nth-child(n+6) {
+  display: none;
 }
 .seasonal-snow > span {
   position: absolute;
