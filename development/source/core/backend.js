@@ -418,7 +418,9 @@
 
 
   const TRANSLATABLE_COLLECTIONS = new Set(['contents','featured','movies','notifications','ongs','sections','series','settings','videos']);
-  const ORIGINAL_TITLE_COLLECTIONS_BACKEND = new Set(['contents','featured','movies','series','videos','ongs','news']);
+  const ORIGINAL_TITLE_COLLECTIONS_BACKEND = new Set(['contents','featured','movies','series','ongs','news']);
+  const MUSIC_VIDEO_TITLE_SECTION_IDS = new Set(['18db9515-179c-4bad-9646-1fcda63df14a','14386598-4978-403a-8548-db0ee582e291']);
+  const MUSIC_VIDEO_TITLE_SECTION_NAMES = new Set(['videoclipes','videoclips','music videos','music video','videos musicais','vídeos musicais','videos musicales','vídeos musicales','vidéos musicales','vidéos musicaux','live performances & tv']);
   const TRANSLATION_FUNCTION_NAME = 'translate-content-record';
   const ITALIAN_TRANSLATION_FUNCTION_NAME = 'translate-content-record-it';
 
@@ -460,9 +462,13 @@
 
   function preservesSourceRecordTitle(collection, record) {
     const normalizedCollection = String(collection || record?.collection || '').trim().toLowerCase();
-    return record?.preserveTitle === true
-      || String(record?.preserveTitle || '').toLowerCase() === 'true'
-      || ORIGINAL_TITLE_COLLECTIONS_BACKEND.has(normalizedCollection);
+    const explicit = record?.preserveTitle === true
+      || String(record?.preserveTitle || '').toLowerCase() === 'true';
+    if (explicit || ORIGINAL_TITLE_COLLECTIONS_BACKEND.has(normalizedCollection)) return true;
+    if (normalizedCollection !== 'videos') return false;
+    const sectionId = String(record?.sectionId || '').trim();
+    const sectionName = String(record?.sectionName || record?.sourceSectionTitle || '').trim().toLowerCase();
+    return MUSIC_VIDEO_TITLE_SECTION_IDS.has(sectionId) || MUSIC_VIDEO_TITLE_SECTION_NAMES.has(sectionName);
   }
 
   function protectSourceRecordTitle(record) {
@@ -504,13 +510,35 @@
     return result;
   }
 
+  function translationSourceSignature(record) {
+    const fields = ['title','name','description','subtitle','body','summary','buttonLabel','buttonText','actionLabel','ctaLabel','label','text','manualBio','kicker','footerText','sectionName','siteName','duration','runtime','videoDuration'];
+    const source = {};
+    fields.forEach(field => {
+      if (Object.prototype.hasOwnProperty.call(record, field)) source[field] = record[field];
+    });
+    const value = JSON.stringify(source);
+    let hash = 2166136261;
+    for (let index = 0; index < value.length; index += 1) {
+      hash ^= value.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return 'src-' + (hash >>> 0).toString(16);
+  }
+
   function recordNeedsTranslation(record, slug, collection = '') {
     if (!record || !record.id || slug === 'pt-br') return false;
     const translations = record.translations && typeof record.translations === 'object' ? record.translations : {};
     const localized = translations[slug];
     if (!localized || typeof localized !== 'object') return true;
-    return preservesSourceRecordTitle(collection, record)
-      && (Object.prototype.hasOwnProperty.call(localized, 'title') || Object.prototype.hasOwnProperty.call(localized, 'name'));
+    if (localized.sourceUpdatedAt !== translationSourceSignature(record)) return true;
+    const keepTitle = preservesSourceRecordTitle(collection, record);
+    const translatableFields = ['title','name','description','subtitle','body','summary','buttonLabel','buttonText','actionLabel','ctaLabel','label','text','manualBio','kicker','footerText','sectionName','siteName'];
+    return translatableFields.some(field => {
+      if (keepTitle && (field === 'title' || field === 'name')) return false;
+      const source = record[field];
+      if (typeof source !== 'string' || !source.trim() || /^https?:\/\//i.test(source.trim())) return false;
+      return typeof localized[field] !== 'string' || !localized[field].trim();
+    });
   }
 
   async function ensureTranslatedRecords(collection, records) {
