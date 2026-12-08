@@ -76,7 +76,7 @@ function documentOf(response) {
     const website = brandGraph.find(item => item['@type'] === 'WebSite');
     assert.equal(website.publisher['@id'], organization['@id']);
     assert.deepEqual(website.alternateName, ['BETV', 'Billie TV']);
-    assert.match(doc.title, /Billie Eilish TV \|/);
+    assert.match(doc.title, /Billie TV \| Billie Eilish TV/);
     assert.equal(doc.querySelector('#catalogOverview'), null, 'SEO must not add a duplicate catalog to the visible layout');
     assert(!result.body.includes('sinopse placeholder'));
     assert(!result.body.includes('Destaque 01'));
