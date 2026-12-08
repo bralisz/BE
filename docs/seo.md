@@ -137,10 +137,11 @@ setlists, conteúdo visível e redirecionamentos.
 
 ## Termo alternativo de marca (dezembro de 2026)
 
-A página inicial inclui a expressão `Billie TV` no título e na descrição SEO,
-além de identificá-la como nome alternativo da Billie Eilish TV nos dados
-estruturados `Organization` e `WebSite`. `BETV` permanece como outro nome
-alternativo. A expressão é aplicada nas versões localizadas da página inicial.
+A página inicial mantém `Billie Eilish TV` como único nome no início do título SEO.
+A expressão `Billie TV` continua naturalmente na descrição e como nome alternativo
+nos dados estruturados `Organization` e `WebSite`, junto de `BETV`, para ajudar os
+mecanismos de busca a associar a consulta curta ao site. A estratégia é aplicada
+nas versões localizadas da página inicial.
 Não foi adicionada uma lista artificial de meta keywords: o foco é usar o
 termo naturalmente em títulos, descrições e dados estruturados. Isso ajuda os
 mecanismos de busca a compreender a associação, mas não garante indexação ou
