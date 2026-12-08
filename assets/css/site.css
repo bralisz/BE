@@ -24072,3 +24072,18 @@ dialog.betv-browser-notice {
     will-change:auto!important;
   }
 }
+
+
+/* Installed-app album pages use the same scroll-away header behavior. */
+@media (max-width:760px){
+  html.betv-installed-app body.album-page-active:not(.login-mode):not(.admin-mode) #mobileAppBar{
+    position:absolute!important;
+    top:0!important;
+    right:0!important;
+    bottom:auto!important;
+    left:0!important;
+    inset:auto 0 auto 0!important;
+    transform:none!important;
+    will-change:auto!important;
+  }
+}
