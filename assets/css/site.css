@@ -24105,3 +24105,29 @@ dialog.betv-browser-notice {
     background:transparent!important;
   }
 }
+
+
+/* Community Instagram: show six vertical previews across desktop. */
+@media(min-width:1100px){
+  #communityLatestReel{
+    display:flex!important;
+    gap:12px!important;
+    overflow-x:auto!important;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:thin;
+  }
+  #communityLatestReel>.community-instagram-post{
+    display:block!important;
+    flex:0 0 calc((100% - 60px)/6)!important;
+    width:calc((100% - 60px)/6)!important;
+    min-width:0!important;
+    scroll-snap-align:start;
+  }
+  #communityLatestReel .community-instagram-post-cover{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:9/16!important;
+    object-fit:cover!important;
+  }
+}
