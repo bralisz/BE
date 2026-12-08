@@ -728,7 +728,7 @@
       var stats=document.createElement('div');
       stats.className='community-ranking-stats';
       stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span><strong>'+communityTabsText('positionUpdated')+'</strong></div><div class="community-ranking-stat community-xp-stat"><span class="community-ranking-stat-label">'+communityTabsText('xp')+'</span><strong>'+communityTabsText('soon')+'</strong></div>';
-      rankingSection.insertBefore(stats,rankingSection.querySelector('.community-ranking-wrap'));
+      rankingSection.insertBefore(stats,rankingSection.querySelector('.community-featured-head')||rankingSection.firstChild);
       var ownPosition=page.querySelector('#communityOwnProfile');
       var positionCard=stats.querySelector('.community-ranking-stat');
       if(ownPosition&&positionCard){
