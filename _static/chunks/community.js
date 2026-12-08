@@ -680,11 +680,23 @@
     var nav=document.createElement('nav');
     nav.className='community-glass-tabs';
     nav.setAttribute('aria-label',communityTabsText('aria'));
-    nav.innerHTML=''
-      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-selected="true">'+communityTabsText('fans')+'</button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-selected="false">'+communityTabsText('community')+'</button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-selected="false">'+communityTabsText('ranking')+'</button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-selected="false">'+communityTabsText('store')+'</button>';
+    var tabIcons={
+      home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5 12 4l-8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-6h4v6"/></svg>',
+      community:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V19"/></svg>',
+      ranking:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7"/><path d="M3 20.5h18"/></svg>',
+      store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5L4 9Z"/><path d="m6 9 1.2-5h9.6L18 9"/><path d="M9 12v1.5a3 3 0 0 0 6 0V12"/></svg>'
+    };
+    function tabButton(key,active){
+      var label=communityTabsText(key==='home'?'fans':key);
+      return '<button type="button" class="community-glass-tab'+(active?' is-active':'')+'" data-community-tab="'+key+'" aria-label="'+label+'" title="'+label+'" aria-selected="'+(active?'true':'false')+'"><span class="community-glass-tab-icon" aria-hidden="true">'+tabIcons[key]+'</span><span class="community-glass-tab-label">'+label+'</span></button>';
+    }
+    nav.innerHTML=tabButton('home',true)+tabButton('community',false)+tabButton('ranking',false)+tabButton('store',false);
+    if(!document.getElementById('communityGlassTabMobileIcons')){
+      var iconStyle=document.createElement('style');
+      iconStyle.id='communityGlassTabMobileIcons';
+      iconStyle.textContent='.community-glass-tab-icon{display:none;align-items:center;justify-content:center}.community-glass-tab-icon svg{display:block;width:21px;height:21px}@media(max-width:700px){.community-glass-tabs .community-glass-tab{min-width:0;display:flex;align-items:center;justify-content:center;gap:0;padding:10px 0}.community-glass-tab-label{display:none}.community-glass-tab-icon{display:inline-flex}.community-glass-tab-icon svg{width:22px;height:22px}}';
+      document.head.appendChild(iconStyle);
+    }
     instagram.insertAdjacentElement('afterend',nav);
     var panels={};
     ['home','community','ranking','store'].forEach(function(key){
