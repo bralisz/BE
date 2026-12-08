@@ -796,3 +796,25 @@ body.community-page-active .community-page-inner:not(.has-community-banner) .com
     max-height:21px!important;
   }
 }
+
+
+/* Ranking position widget: clean, readable profile row inside the stat card. */
+.community-ranking-stats{align-items:stretch}
+.community-ranking-stat{min-width:0;min-height:150px;box-sizing:border-box}
+.community-ranking-stat:first-child{gap:10px}
+.community-ranking-stat:first-child .community-ranking-stat-label{margin-bottom:2px}
+.community-ranking-stat:first-child .community-ranking-own{margin:0;border-radius:13px}
+.community-ranking-stat:first-child .community-ranking-own-row{grid-template-columns:30px 44px minmax(0,1fr);gap:10px;min-height:76px;padding:10px 12px}
+.community-ranking-stat:first-child .community-ranking-own-row .community-rank-copy{min-width:0;overflow:hidden}
+.community-ranking-stat:first-child .community-ranking-own-row .community-rank-name-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.community-ranking-stat:first-child .community-ranking-own-row .community-rank-name-line strong{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.community-ranking-stat:first-child .community-ranking-own-row .community-rank-value{grid-column:3;justify-self:start;margin-top:-3px;font-size:12px;line-height:1.2;white-space:nowrap}
+@media(max-width:600px){
+  .community-ranking-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .community-ranking-stat{min-height:160px;padding:14px 12px}
+  .community-ranking-stat:first-child .community-ranking-own-row{grid-template-columns:25px 38px minmax(0,1fr);gap:7px;min-height:82px;padding:9px 8px}
+  .community-ranking-stat:first-child .community-ranking-own-row .community-rank-number{font-size:12px}
+  .community-ranking-stat:first-child .community-ranking-own-row .community-rank-name-line strong{font-size:12px}
+  .community-ranking-stat:first-child .community-ranking-own-row .community-rank-value{font-size:11px}
+  .community-ranking-stat:first-child .community-ranking-own-row .community-rank-avatar{width:38px;height:38px}
+}
