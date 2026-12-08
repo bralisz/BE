@@ -659,8 +659,88 @@
     });
   }
 
+  function setupCommunityGlassTabs(){
+    if(!page||page.querySelector('.community-glass-tabs'))return;
+    var instagram=page.querySelector('#communityInstagramSection');
+    var shell=page.querySelector('.community-content-shell');
+    if(!instagram||!shell)return;
+    var nav=document.createElement('nav');
+    nav.className='community-glass-tabs';
+    nav.setAttribute('aria-label','Seções da comunidade');
+    nav.innerHTML=''
+      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-selected="true"><span class="community-glass-tab-icon" aria-hidden="true">♡</span><span>Fãs</span></button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">✧</span><span>Comunidade</span></button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">♛</span><span>Ranking</span></button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">◇</span><span>Loja</span></button>';
+    instagram.insertAdjacentElement('afterend',nav);
+    var panels={};
+    ['home','community','ranking','store'].forEach(function(key){
+      var panel=document.createElement('div');
+      panel.className='community-tab-panel community-tab-panel-'+key;
+      panel.dataset.communityPanel=key;
+      panel.hidden=key!=='home';
+      nav.insertAdjacentElement('afterend',panel);
+      panels[key]=panel;
+    });
+    function move(selector,target){
+      var node=page.querySelector(selector);
+      if(node)panels[target].appendChild(node);
+      return node;
+    }
+    var homeIntro=document.createElement('div');
+    homeIntro.className='community-home-intro';
+    homeIntro.innerHTML='<h2>Seu universo Billie</h2><p>Continue assistindo e descubra o que os fãs estão salvando e amando.</p>';
+    panels.home.appendChild(homeIntro);
+    move('#communityContinueSection','home');
+    var favorites=page.querySelector('#communityFavoritesContent');
+    if(favorites)panels.home.appendChild(favorites.closest('.community-section'));
+    move('#communityPopularAlbumsSection','home');
+    move('#communitySimilarSection','community');
+    move('#communityShareSection','community');
+    var supporters=page.querySelector('.community-supporters-cta-wrap');
+    if(supporters)panels.community.appendChild(supporters);
+    var ranking=page.querySelector('#communityProfileRanking');
+    var rankingSection=ranking&&ranking.closest('.community-section');
+    if(rankingSection){
+      panels.ranking.appendChild(rankingSection);
+      var stats=document.createElement('div');
+      stats.className='community-ranking-stats';
+      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">Sua posição</span><strong>Atualizada no ranking</strong><small>Ranking de perfis curtidos</small></div><div class="community-ranking-stat"><span class="community-ranking-stat-label">Seu XP</span><strong>— XP</strong><small>Experiência acumulada</small></div>';
+      rankingSection.insertBefore(stats,rankingSection.querySelector('.community-ranking-wrap'));
+      var ownPosition=page.querySelector('#communityOwnProfile');
+      var positionCard=stats.querySelector('.community-ranking-stat');
+      if(ownPosition&&positionCard){
+        positionCard.appendChild(ownPosition);
+        ownPosition.hidden=false;
+      }
+      var level=document.createElement('section');
+      level.className='community-level-coming';
+      level.innerHTML='<div><span class="community-level-kicker">PROGRESSÃO</span><h2>Ranking de level</h2><p>Acompanhe em breve seu nível e sua experiência na comunidade.</p></div><span class="community-coming-pill">Em breve</span>';
+      panels.ranking.appendChild(level);
+    }
+    var store=document.createElement('section');
+    store.className='community-store-coming';
+    store.innerHTML='<span class="community-store-symbol" aria-hidden="true">◇</span><h2>Loja BETV</h2><p>Novidades, itens especiais e recompensas para a comunidade.</p><span class="community-coming-pill">Em breve</span>';
+    panels.store.appendChild(store);
+    var ong=page.querySelector('#communityOngSpotlight');
+    if(ong)panels.community.appendChild(ong);
+    nav.addEventListener('click',function(event){
+      var button=event.target.closest('[data-community-tab]');
+      if(!button)return;
+      var selected=button.dataset.communityTab;
+      nav.querySelectorAll('[data-community-tab]').forEach(function(item){
+        var active=item===button;
+        item.classList.toggle('is-active',active);
+        item.setAttribute('aria-selected',active?'true':'false');
+      });
+      Object.keys(panels).forEach(function(key){panels[key].hidden=key!==selected;});
+      if(selected==='community')scheduleSimilarFans();
+      if(selected==='ranking')refreshCommunity(false);
+    });
+  }
+
   function createPage(){
-    if(document.getElementById('communityPage')){page=document.getElementById('communityPage');return page;}
+    if(document.getElementById('communityPage')){page=document.getElementById('communityPage');setupCommunityGlassTabs();return page;}
     var main=document.querySelector('body > main');
     if(!main)return null;
     page=document.createElement('section');
@@ -703,7 +783,8 @@
       +  '</div>'
       +'</div>';
     main.appendChild(page);
-    var similarRail=page.querySelector('#communitySimilarContent');
+         setupCommunityGlassTabs();
+var similarRail=page.querySelector('#communitySimilarContent');
     if(similarRail){
       var similarShell=document.createElement('div');
       similarRail.parentNode.insertBefore(similarShell,similarRail);
