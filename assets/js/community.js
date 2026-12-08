@@ -737,7 +737,7 @@
   }
 
   function createPage(){
-    if(document.getElementById('communityPage')){page=document.getElementById('communityPage');return page;}
+    if(document.getElementById('communityPage')){page=document.getElementById('communityPage');setupCommunityGlassTabs();return page;}
     var main=document.querySelector('body > main');
     if(!main)return null;
     page=document.createElement('section');
