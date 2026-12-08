@@ -511,8 +511,8 @@ function pageCopy(routeInfo, settings, seoRecord) {
   const siteTitle = 'Billie Eilish TV';
   const copies = {
     'pt-br': {
-      homeTitle: "Billie Eilish TV | Vídeos, shows e álbuns",
-      homeDescription: 'Explore vídeos, shows, filmes, séries, álbuns e outros conteúdos sobre Billie Eilish em um projeto de fãs reunido em um só lugar.',
+      homeTitle: "Billie TV | Billie Eilish TV — Vídeos e shows",
+      homeDescription: 'Billie TV, também conhecida como Billie Eilish TV, reúne vídeos, shows, filmes, séries e álbuns sobre Billie Eilish em um projeto independente feito por fãs.',
       billieTitle: `Billie Eilish — Biografia e informações | ${siteTitle}`,
       billieDescription: 'Conheça Billie Eilish, sua trajetória, informações e redes sociais reunidas pela Billie Eilish TV, um projeto de fãs.',
       albumsTitle: `Álbuns e singles de Billie Eilish | ${siteTitle}`,
@@ -536,8 +536,8 @@ function pageCopy(routeInfo, settings, seoRecord) {
       fanProject: 'Projeto de fãs não oficial dedicado a organizar conteúdo e informações sobre Billie Eilish.'
     },
     'en-us': {
-      homeTitle: "Billie Eilish TV | Videos, concerts and albums",
-      homeDescription: 'Explore videos, performances, films, series, albums and more Billie Eilish content in one fan-made project.',
+      homeTitle: "Billie TV | Billie Eilish TV — Videos and concerts",
+      homeDescription: 'Billie TV, also known as Billie Eilish TV, brings together videos, performances, films, series and albums about Billie Eilish in an independent fan-made project.',
       billieTitle: `Billie Eilish — Biography and information | ${siteTitle}`,
       billieDescription: 'Learn about Billie Eilish, her journey, information and social links gathered by Billie Eilish TV, a fan-made project.',
       albumsTitle: `Billie Eilish albums and singles | ${siteTitle}`,
@@ -561,8 +561,8 @@ function pageCopy(routeInfo, settings, seoRecord) {
       fanProject: 'Unofficial fan-made project dedicated to organizing content and information about Billie Eilish.'
     },
     fr: {
-      homeTitle: "Billie Eilish TV | Vidéos, concerts et albums",
-      homeDescription: 'Explore des vidéos, concerts, films, séries, albums et d’autres contenus sur Billie Eilish dans un projet créé par des fans.',
+      homeTitle: "Billie TV | Billie Eilish TV — Vidéos et concerts",
+      homeDescription: 'Billie TV, également connu sous le nom de Billie Eilish TV, réunit des vidéos, concerts, films, séries et albums sur Billie Eilish dans un projet indépendant créé par des fans.',
       billieTitle: `Billie Eilish — Biographie et informations | ${siteTitle}`,
       billieDescription: 'Découvre Billie Eilish, son parcours, ses informations et ses réseaux sociaux réunis par Billie Eilish TV, un projet de fans.',
       albumsTitle: `Albums et singles de Billie Eilish | ${siteTitle}`,
@@ -586,8 +586,8 @@ function pageCopy(routeInfo, settings, seoRecord) {
       fanProject: 'Projet non officiel créé par des fans pour organiser du contenu et des informations sur Billie Eilish.'
     },
     es: {
-      homeTitle: "Billie Eilish TV | Videos, conciertos y álbumes",
-      homeDescription: 'Explora videos, conciertos, películas, series, álbumes y más contenido de Billie Eilish en un proyecto creado por fans.',
+      homeTitle: "Billie TV | Billie Eilish TV — Videos y conciertos",
+      homeDescription: 'Billie TV, también conocido como Billie Eilish TV, reúne videos, conciertos, películas, series y álbumes sobre Billie Eilish en un proyecto independiente creado por fans.',
       billieTitle: `Billie Eilish — Biografía e información | ${siteTitle}`,
       billieDescription: 'Conoce a Billie Eilish, su trayectoria, información y redes sociales reunidas por Billie Eilish TV, un proyecto de fans.',
       albumsTitle: `Álbumes y singles de Billie Eilish | ${siteTitle}`,
@@ -611,8 +611,8 @@ function pageCopy(routeInfo, settings, seoRecord) {
       fanProject: 'Proyecto no oficial creado por fans para organizar contenido e información sobre Billie Eilish.'
     },
     it: {
-      homeTitle: "Billie Eilish TV | Video, concerti e album",
-      homeDescription: 'Esplora video, concerti, film, serie, album e altri contenuti su Billie Eilish in un progetto creato dai fan.',
+      homeTitle: "Billie TV | Billie Eilish TV — Video e concerti",
+      homeDescription: 'Billie TV, conosciuto anche come Billie Eilish TV, raccoglie video, concerti, film, serie e album su Billie Eilish in un progetto indipendente creato dai fan.',
       billieTitle: `Billie Eilish — Biografia e informazioni | ${siteTitle}`,
       billieDescription: 'Scopri Billie Eilish, il suo percorso, le informazioni e i social raccolti da Billie Eilish TV, un progetto creato dai fan.',
       albumsTitle: `Album e singoli di Billie Eilish | ${siteTitle}`,
@@ -742,7 +742,7 @@ function injectStructuredData(html, origin, canonical, routeInfo, copy, seoRecor
     '@type': 'Organization',
     '@id': organizationId,
     name: 'Billie Eilish TV',
-    alternateName: 'BETV',
+    alternateName: ['BETV', 'Billie TV'],
     url: `${origin}/`,
     description: copy.fanProject,
     sameAs: ['https://www.instagram.com/billieilishtv_/']
