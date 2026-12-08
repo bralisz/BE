@@ -659,6 +659,19 @@
     });
   }
 
+  var communityTabsCopy={
+    'pt-br':{fans:'Fãs',community:'Comunidade',ranking:'Ranking',store:'Loja',aria:'Seções da comunidade',introTitle:'Seu universo Billie',introText:'Continue assistindo e descubra o que os fãs estão salvando e amando.',continue:'Continue assistindo',favorites:'Favoritos dos fãs',rankingPosition:'Sua posição',positionUpdated:'Atualizada no ranking',likedRanking:'Ranking de perfis mais curtidos',xp:'Seu XP',xpDetail:'Experiência acumulada',progress:'PROGRESSÃO',level:'Ranking de nível',levelText:'Em breve, acompanhe seu nível e sua experiência na comunidade.',soon:'Em breve',storeTitle:'Loja BETV',storeText:'Novidades, itens especiais e recompensas para a comunidade.'},
+    'en-us':{fans:'Fans',community:'Community',ranking:'Ranking',store:'Store',aria:'Community sections',introTitle:'Your Billie world',introText:'Pick up where you left off and see what fans are saving and loving.',continue:'Continue watching',favorites:'Fan favorites',rankingPosition:'Your position',positionUpdated:'Updated in the ranking',likedRanking:'Most-liked profiles',xp:'Your XP',xpDetail:'Earned experience',progress:'PROGRESSION',level:'Level ranking',levelText:'Track your level and community experience here soon.',soon:'Coming soon',storeTitle:'BETV Store',storeText:'News, special items and rewards for the community.'},
+    es:{fans:'Fans',community:'Comunidad',ranking:'Clasificación',store:'Tienda',aria:'Secciones de la comunidad',introTitle:'Tu mundo Billie',introText:'Retoma lo que estabas viendo y descubre lo que los fans guardan y más les gusta.',continue:'Seguir viendo',favorites:'Favoritos de los fans',rankingPosition:'Tu posición',positionUpdated:'Actualizada en la clasificación',likedRanking:'Perfiles con más Me gusta',xp:'Tu XP',xpDetail:'Experiencia acumulada',progress:'PROGRESO',level:'Clasificación por nivel',levelText:'Muy pronto podrás seguir tu nivel y tu experiencia en la comunidad.',soon:'Muy pronto',storeTitle:'Tienda BETV',storeText:'Novedades, artículos especiales y recompensas para la comunidad.'},
+    fr:{fans:'Fans',community:'Communauté',ranking:'Classement',store:'Boutique',aria:'Sections de la communauté',introTitle:'Votre univers Billie',introText:'Reprenez votre visionnage et découvrez les contenus que les fans enregistrent et préfèrent.',continue:'Reprendre le visionnage',favorites:'Favoris des fans',rankingPosition:'Votre position',positionUpdated:'Mise à jour du classement',likedRanking:'Profils les plus aimés',xp:'Votre XP',xpDetail:'Expérience cumulée',progress:'PROGRESSION',level:'Classement par niveau',levelText:'Suivez bientôt votre niveau et votre expérience au sein de la communauté.',soon:'Bientôt disponible',storeTitle:'Boutique BETV',storeText:'Actualités, articles exclusifs et récompenses pour la communauté.'},
+    it:{fans:'Fan',community:'Community',ranking:'Classifica',store:'Negozio',aria:'Sezioni della community',introTitle:'Il tuo mondo Billie',introText:'Riprendi da dove avevi lasciato e scopri cosa i fan salvano e apprezzano di più.',continue:'Continua a guardare',favorites:'Preferiti dei fan',rankingPosition:'La tua posizione',positionUpdated:'Classifica aggiornata',likedRanking:'Profili con più Mi piace',xp:'I tuoi XP',xpDetail:'Esperienza accumulata',progress:'PROGRESSIONE',level:'Classifica per livello',levelText:'Presto potrai seguire il tuo livello e l’esperienza nella community.',soon:'Prossimamente',storeTitle:'Negozio BETV',storeText:'Novità, articoli speciali e premi per la community.'}
+  };
+  function communityTabsText(key){
+    var raw=String(window.BETVI18n&&window.BETVI18n.slug||window.BETVLocale&&(window.BETVLocale.contentSlug||window.BETVLocale.slug)||document.documentElement.lang||'pt-br').toLowerCase();
+    var slug=raw.indexOf('en')===0?'en-us':raw.indexOf('es')===0?'es':raw.indexOf('fr')===0?'fr':raw.indexOf('it')===0?'it':'pt-br';
+    return (communityTabsCopy[slug]||communityTabsCopy['pt-br'])[key]||communityTabsCopy['pt-br'][key]||key;
+  }
+
   function setupCommunityGlassTabs(){
     if(!page||page.querySelector('.community-glass-tabs'))return;
     var instagram=page.querySelector('#communityInstagramSection');
@@ -666,12 +679,12 @@
     if(!instagram||!shell)return;
     var nav=document.createElement('nav');
     nav.className='community-glass-tabs';
-    nav.setAttribute('aria-label','Seções da comunidade');
+    nav.setAttribute('aria-label',communityTabsText('aria'));
     nav.innerHTML=''
-      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-selected="true"><span class="community-glass-tab-icon" aria-hidden="true">♡</span><span>Fãs</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">✧</span><span>Comunidade</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">♛</span><span>Ranking</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">◇</span><span>Loja</span></button>';
+      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-selected="true">'+communityTabsText('fans')+'</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-selected="false">'+communityTabsText('community')+'</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-selected="false">'+communityTabsText('ranking')+'</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-selected="false">'+communityTabsText('store')+'</button>';
     instagram.insertAdjacentElement('afterend',nav);
     var panels={};
     ['home','community','ranking','store'].forEach(function(key){
@@ -689,11 +702,12 @@
     }
     var homeIntro=document.createElement('div');
     homeIntro.className='community-home-intro';
-    homeIntro.innerHTML='<h2>Seu universo Billie</h2><p>Continue assistindo e descubra o que os fãs estão salvando e amando.</p>';
+    homeIntro.innerHTML='<h2>'+communityTabsText('introTitle')+'</h2><p>'+communityTabsText('introText')+'</p>';
     panels.home.appendChild(homeIntro);
-    move('#communityContinueSection','home');
+    var continueSection=move('#communityContinueSection','home');
+    if(continueSection){var continueTitle=continueSection.querySelector('h2');if(continueTitle)continueTitle.textContent=communityTabsText('continue');}
     var favorites=page.querySelector('#communityFavoritesContent');
-    if(favorites)panels.home.appendChild(favorites.closest('.community-section'));
+    if(favorites){var favoritesSection=favorites.closest('.community-section');panels.home.appendChild(favoritesSection);var favoritesTitle=favoritesSection&&favoritesSection.querySelector('h2');if(favoritesTitle)favoritesTitle.textContent=communityTabsText('favorites');}
     move('#communityPopularAlbumsSection','home');
     move('#communitySimilarSection','community');
     move('#communityShareSection','community');
@@ -705,7 +719,7 @@
       panels.ranking.appendChild(rankingSection);
       var stats=document.createElement('div');
       stats.className='community-ranking-stats';
-      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">Sua posição</span><strong>Atualizada no ranking</strong><small>Ranking de perfis curtidos</small></div><div class="community-ranking-stat"><span class="community-ranking-stat-label">Seu XP</span><strong>— XP</strong><small>Experiência acumulada</small></div>';
+      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span><strong>'+communityTabsText('positionUpdated')+'</strong><small>'+communityTabsText('likedRanking')+'</small></div><div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('xp')+'</span><strong>— XP</strong><small>'+communityTabsText('xpDetail')+'</small></div>';
       rankingSection.insertBefore(stats,rankingSection.querySelector('.community-ranking-wrap'));
       var ownPosition=page.querySelector('#communityOwnProfile');
       var positionCard=stats.querySelector('.community-ranking-stat');
@@ -715,12 +729,12 @@
       }
       var level=document.createElement('section');
       level.className='community-level-coming';
-      level.innerHTML='<div><span class="community-level-kicker">PROGRESSÃO</span><h2>Ranking de level</h2><p>Acompanhe em breve seu nível e sua experiência na comunidade.</p></div><span class="community-coming-pill">Em breve</span>';
+      level.innerHTML='<div><span class="community-level-kicker">'+communityTabsText('progress')+'</span><h2>'+communityTabsText('level')+'</h2><p>'+communityTabsText('levelText')+'</p></div><span class="community-coming-pill">'+communityTabsText('soon')+'</span>';
       panels.ranking.appendChild(level);
     }
     var store=document.createElement('section');
     store.className='community-store-coming';
-    store.innerHTML='<span class="community-store-symbol" aria-hidden="true">◇</span><h2>Loja BETV</h2><p>Novidades, itens especiais e recompensas para a comunidade.</p><span class="community-coming-pill">Em breve</span>';
+    store.innerHTML='<h2>'+communityTabsText('storeTitle')+'</h2><p>'+communityTabsText('storeText')+'</p><span class="community-coming-pill">'+communityTabsText('soon')+'</span>';
     panels.store.appendChild(store);
     var ong=page.querySelector('#communityOngSpotlight');
     if(ong)panels.community.appendChild(ong);
