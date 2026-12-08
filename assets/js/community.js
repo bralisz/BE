@@ -682,10 +682,10 @@
     nav.className='community-glass-tabs';
     nav.setAttribute('aria-label',communityTabsText('aria'));
     nav.innerHTML=''
-      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-label="'+communityTabsText('fans')+'" title="'+communityTabsText('fans')+'" aria-selected="true"><span class="community-glass-tab-icon">'+svg.home+'</span><span class="community-glass-tab-label">'+communityTabsText('fans')+'</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-label="'+communityTabsText('community')+'" title="'+communityTabsText('community')+'" aria-selected="false"><span class="community-glass-tab-icon">'+svg.community+'</span><span class="community-glass-tab-label">'+communityTabsText('community')+'</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-label="'+communityTabsText('ranking')+'" title="'+communityTabsText('ranking')+'" aria-selected="false"><span class="community-glass-tab-icon">'+svg.ranking+'</span><span class="community-glass-tab-label">'+communityTabsText('ranking')+'</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-label="'+communityTabsText('store')+'" title="'+communityTabsText('store')+'" aria-selected="false"><span class="community-glass-tab-icon">'+svg.store+'</span><span class="community-glass-tab-label">'+communityTabsText('store')+'</span></button>';
+      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-selected="true">'+communityTabsText('fans')+'</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-selected="false">'+communityTabsText('community')+'</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-selected="false">'+communityTabsText('ranking')+'</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-selected="false">'+communityTabsText('store')+'</button>';
     instagram.insertAdjacentElement('afterend',nav);
     var panels={};
     ['home','community','ranking','store'].forEach(function(key){
