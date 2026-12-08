@@ -2037,3 +2037,21 @@ border-color:rgba(255,255,255,.18);
 .community-album-card{position:relative}
 .community-album-card:hover,.community-album-card:focus-visible,.community-rail .video-card:hover,.community-rail .video-card:focus-within{z-index:3}
 .community-album-card:focus-visible{outline-offset:3px}
+
+/* Comunidade: html, body, página e rodapé no mesmo tom (corrige a faixa mais clara sob o carrossel e ao lado do rodapé). */
+html:has(body.community-page-active){--community-surface:#020406;background:#020406!important}
+@media(max-width:760px){html:has(body.community-page-active){--community-surface:#050607;background:#050607!important}}
+html body.community-page-active:not(.login-mode):not(.admin-mode):not(.support-page-active):not(.notification-page-active):not(.legal-page-active){
+background:var(--community-surface)!important;
+}
+html body.community-page-active>main,
+html body.community-page-active #communityPage,
+html body.community-page-active .community-page,
+html body.community-page-active .community-page-inner{
+background:var(--community-surface)!important;
+}
+html body.community-page-active>footer{
+width:100%!important;
+max-width:none!important;
+margin:0!important;
+}
