@@ -669,10 +669,10 @@
     nav.className='community-glass-tabs';
     nav.setAttribute('aria-label','Seções da comunidade');
     nav.innerHTML=''
-      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-selected="true"><span class="community-glass-tab-icon" aria-hidden="true">⌂</span><span>Início</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">♧</span><span>Comunidade</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">♛</span><span>Ranking</span></button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true">◇</span><span>Loja</span></button>';
+      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-selected="true">Início</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-selected="false">Comunidade</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-selected="false">Ranking</button>'
+      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-selected="false">Loja</button>';
     instagram.insertAdjacentElement('afterend',nav);
     var panels={};
     ['home','community','ranking','store'].forEach(function(key){
