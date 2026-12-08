@@ -704,6 +704,12 @@
       stats.className='community-ranking-stats';
       stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">Sua posição</span><strong>Atualizada no ranking</strong><small>Ranking de perfis curtidos</small></div><div class="community-ranking-stat"><span class="community-ranking-stat-label">Seu XP</span><strong>— XP</strong><small>Experiência acumulada</small></div>';
       rankingSection.insertBefore(stats,rankingSection.querySelector('.community-ranking-wrap'));
+      var ownPosition=page.querySelector('#communityOwnProfile');
+      var positionCard=stats.querySelector('.community-ranking-stat');
+      if(ownPosition&&positionCard){
+        positionCard.appendChild(ownPosition);
+        ownPosition.hidden=false;
+      }
       var level=document.createElement('section');
       level.className='community-level-coming';
       level.innerHTML='<div><span class="community-level-kicker">PROGRESSÃO</span><h2>Ranking de level</h2><p>Acompanhe em breve seu nível e sua experiência na comunidade.</p></div><span class="community-coming-pill">Em breve</span>';
