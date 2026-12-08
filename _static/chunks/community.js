@@ -1766,6 +1766,71 @@ var similarRail=page.querySelector('#communitySimilarContent');
     }
   }
 
+  // Banner escolhido pela pessoa, usado como fundo dos cards do ranking.
+  var rankBannerCache=Object.create(null);
+  var rankBannerObserver=null;
+  function rankBannerUsername(item){return String(item&&item.username||'').replace(/^@/,'').trim().toLowerCase();}
+  function rankBannerDirect(item){
+    var raw=item&&(item.bannerUrl||item.banner_url||item.profileBannerUrl||item.profile_banner_url);
+    if(!raw&&item&&isCurrentProfilePerson(item)){
+      var me=currentUser();
+      raw=me&&((me.profile&&me.profile.bannerUrl)||me.bannerUrl);
+    }
+    return safeSimilarImage(raw);
+  }
+  function resolveRankBanner(item){
+    var direct=rankBannerDirect(item);
+    if(direct)return Promise.resolve(direct);
+    var key=rankBannerUsername(item);
+    if(!key)return Promise.resolve('');
+    if(rankBannerCache[key])return rankBannerCache[key];
+    rankBannerCache[key]=(async function(){
+      try{
+        await Promise.resolve(window.beBackend&&window.beBackend.ready);
+        var client=window.beBackend&&window.beBackend.client;
+        if(!client||typeof client.rpc!=='function')throw new Error('banner_backend_unavailable');
+        var result=await client.rpc('get_public_profile',{p_username:key});
+        if(result&&result.error)throw result.error;
+        var row=Array.isArray(result&&result.data)?result.data[0]:(result&&result.data);
+        return safeSimilarImage(row&&(row.banner_url||row.bannerUrl));
+      }catch(error){delete rankBannerCache[key];return '';}
+    })();
+    return rankBannerCache[key];
+  }
+  function paintRankBanner(container,item){
+    if(!container||container.dataset.rankBanner==='1')return;
+    resolveRankBanner(item).then(function(url){
+      if(!url||!container.isConnected||container.dataset.rankBanner==='1')return;
+      container.dataset.rankBanner='1';
+      var bg=document.createElement('span');bg.className='community-rank-banner';bg.setAttribute('aria-hidden','true');
+      var img=document.createElement('img');img.alt='';img.decoding='async';img.loading='lazy';
+      img.addEventListener('error',function(){bg.remove();container.classList.remove('has-rank-banner');delete container.dataset.rankBanner;},{once:true});
+      img.src=url;bg.appendChild(img);
+      container.insertBefore(bg,container.firstChild);
+      container.classList.add('has-rank-banner');
+    });
+  }
+  function applyRankBanner(container,item){
+    if(!container||!item)return;
+    if(rankBannerDirect(item)||typeof window.IntersectionObserver!=='function'){paintRankBanner(container,item);return;}
+    if(!rankBannerObserver){
+      rankBannerObserver=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting)return;
+          rankBannerObserver.unobserve(entry.target);
+          var data=entry.target.__rankBannerItem;entry.target.__rankBannerItem=null;
+          if(data)paintRankBanner(entry.target,data);
+        });
+      },{rootMargin:'240px 0px'});
+    }
+    container.__rankBannerItem=item;
+    rankBannerObserver.observe(container);
+  }
+  function setOwnRankBanner(own,url){
+    own.style.setProperty('--community-own-banner','url("'+String(url).replace(/["\\]/g,'')+'")');
+    own.classList.add('has-profile-banner');
+  }
+
   function renderProfileRanking(rows){
     var host=document.getElementById('communityProfileRanking');if(!host)return;host.innerHTML='';
     if(!Array.isArray(rows)||!rows.length){var empty=document.createElement('div');empty.className='community-ranking-empty';empty.textContent=t('Ainda não há perfis suficientes para este ranking.');host.appendChild(empty);return;}
@@ -1777,6 +1842,7 @@ var similarRail=page.querySelector('#communitySimilarContent');
       var value=document.createElement('span');value.className='community-rank-value';value.textContent=Number(item.likes)===1?t('1 curtida'):t('{count} curtidas',{count:Number(item.likes)||0});button.appendChild(value);
       button.addEventListener('click',function(){closeCommunity(false);var route='/@'+encodeURIComponent(String(item.username||'').replace(/^@/,''));if(window.BETVPublicRoutes&&typeof window.BETVPublicRoutes.go==='function')window.BETVPublicRoutes.go(route);else location.assign(route);});
       host.appendChild(button);
+      applyRankBanner(button,item);
     });
     hydrateRankingAvatarRings(host);
   }
@@ -1788,9 +1854,15 @@ var similarRail=page.querySelector('#communitySimilarContent');
     if(visibility===false){own.hidden=false;own.className='community-ranking-own is-message';own.textContent=t('Você não está participando dos rankings públicos.');return;}
     if(!item||!item.position){own.hidden=false;own.className='community-ranking-own is-message';own.textContent=t('Ainda não há perfis suficientes para este ranking.');return;}
     own.hidden=false;own.className='community-ranking-own';
-    var banner=String(item.bannerUrl||item.banner_url||item.profileBannerUrl||item.profile_banner_url||'').trim();
-    if(banner){own.style.setProperty('--community-own-banner','url("'+mediaUrl(banner).replace(/["\\\\]/g,'')+'")');own.classList.add('has-profile-banner');}
-    else{own.style.removeProperty('--community-own-banner');own.classList.remove('has-profile-banner');}
+    // Banner escolhido pela pessoa: vem no item do ranking ou é buscado no perfil público.
+    var bannerToken=(own.__bannerToken=(own.__bannerToken||0)+1);
+    own.style.removeProperty('--community-own-banner');own.classList.remove('has-profile-banner');
+    var directBanner=rankBannerDirect(item);
+    if(directBanner)setOwnRankBanner(own,directBanner);
+    else resolveRankBanner(item).then(function(url){
+      if(!url||own.__bannerToken!==bannerToken||!own.isConnected||own.classList.contains('is-message'))return;
+      setOwnRankBanner(own,url);
+    });
     var row=document.createElement('div');row.className='community-ranking-own-row';
     var pos=document.createElement('span');pos.className='community-rank-number';pos.textContent='#'+String(item.position);row.appendChild(pos);
     row.appendChild(createRankAvatar(item.avatarUrl,item.displayName,item.avatarBorderColor||item.avatar_border_color,item.username));

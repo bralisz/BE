@@ -1995,3 +1995,45 @@ body.album-page-active #albumCommentsMount #detailCommentsGroup[hidden]{display:
 @media(max-width:600px){.community-ranking-stats{gap:9px}.community-ranking-stat{min-height:92px;padding:14px!important;border-radius:17px!important}.community-ranking-stat strong{font-size:14px!important}.community-level-coming,.community-store-coming{min-height:96px;margin:16px 0 24px!important;padding:18px!important;border-radius:19px!important}.community-level-coming h2,.community-store-coming h2{font-size:18px!important}}
 
 @media(min-width:1024px){#communityInstagramSection{width:min(calc(100% - 48px),1120px)!important;margin-left:auto!important;margin-right:auto!important}#communityInstagramSection .community-instagram-rail{gap:12px!important;overflow-x:auto!important;scroll-snap-type:x mandatory}#communityInstagramSection #communityLatestReel>.community-instagram-post{flex:0 0 calc((100% - 60px)/6)!important;width:calc((100% - 60px)/6)!important;min-width:0!important;margin-top:0!important}#communityInstagramSection .community-instagram-post-cta{width:calc(100% - 20px)!important;min-height:36px!important;padding:6px 8px!important;bottom:10px!important;border-radius:13px!important;font-size:12.5px!important}.community-glass-tabs{width:max-content!important;max-width:calc(100% - 48px)!important;justify-content:center!important;gap:8px!important;margin:14px auto 16px!important;padding:0!important;overflow:visible!important}.community-glass-tabs .community-glass-tab{flex:0 0 56px!important;width:56px!important;min-width:56px!important;height:38px!important;min-height:38px!important;padding:0!important}.community-ranking-stats{width:100%!important;max-width:900px!important;margin:0 auto 14px!important;gap:10px!important}.community-ranking-stat{min-height:0!important;gap:6px!important;padding:12px 14px!important;border-radius:16px!important}.community-ranking-stat-label{font-size:12px!important}.community-ranking-stat strong{font-size:15px!important}.community-ranking-stat:first-child .community-ranking-own-row{min-height:52px!important;padding:6px 10px!important;gap:8px!important}.community-ranking-stat:first-child .community-ranking-own-row .community-rank-avatar{width:36px!important;height:36px!important}.community-level-coming,.community-store-coming{width:100%!important;max-width:900px!important;min-height:60px!important;margin:12px auto 20px!important;padding:12px 18px!important;border-radius:16px!important}.community-level-coming h2,.community-store-coming h2{font-size:17px!important}}
+
+/* Comunidade: cor do rodapé, banner no ranking e hover dos carrosséis. */
+body.community-page-active{--community-surface:#020406}
+@media(max-width:760px){
+body.community-page-active{--community-surface:#050607}
+body.community-page-active .community-page,body.community-page-active .community-page-inner,body.community-page-active .community-content-shell{background:var(--community-surface)!important}
+}
+body.community-page-active>footer,
+body.community-page-active>footer>.footer-card,
+body.community-page-active .site-footer,
+html.betv-installed-app body.community-page-active>footer,
+html.betv-installed-app body.community-page-active>footer>.footer-card,
+html.betv-installed-app body.community-page-active:not(.login-mode):not(.admin-mode):not(.profile-page-active):not(.legal-page-active):not(.fans-page-active):not(.support-page-active):not(.donate-page-active)>footer,
+html.betv-installed-app body.community-page-active:not(.login-mode):not(.admin-mode):not(.profile-page-active):not(.legal-page-active):not(.fans-page-active):not(.support-page-active):not(.donate-page-active)>footer>.footer-card{
+background:var(--community-surface)!important;
+background-image:none!important;
+border-top:0!important;
+box-shadow:none!important;
+}
+.community-ranking-row{position:relative;isolation:isolate}
+.community-rank-banner{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none;background:#0a0d13}
+.community-rank-banner>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.62;transition:opacity .2s ease}
+.community-rank-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,11,.84) 0%,rgba(5,7,11,.56) 55%,rgba(5,7,11,.34) 100%)}
+.community-ranking-row.has-rank-banner:hover{background:transparent}
+.community-ranking-row.has-rank-banner:hover .community-rank-banner>img{opacity:.78}
+.has-rank-banner .community-rank-name-line strong,.has-rank-banner .community-rank-number,.has-rank-banner .community-rank-value,.has-profile-banner .community-rank-name-line strong,.has-profile-banner .community-rank-number,.has-profile-banner .community-rank-value{text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.has-rank-banner .community-rank-handle,.has-profile-banner .community-ranking-own-handle{color:rgba(255,255,255,.74);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+html body .community-ranking-own.has-profile-banner,
+html body .community-ranking-stat #communityOwnProfile.has-profile-banner:not(.is-message){
+position:relative;
+overflow:hidden;
+background-color:#0a0d13;
+background-image:linear-gradient(180deg,rgba(8,9,12,.45),rgba(8,9,12,.86)),var(--community-own-banner);
+background-size:cover;
+background-position:center;
+border-color:rgba(255,255,255,.18);
+}
+.community-rail{padding-top:14px;margin-top:-14px}
+.community-section-head{position:relative;z-index:1}
+.community-album-card{position:relative}
+.community-album-card:hover,.community-album-card:focus-visible,.community-rail .video-card:hover,.community-rail .video-card:focus-within{z-index:3}
+.community-album-card:focus-visible{outline-offset:3px}
