@@ -727,7 +727,7 @@
       panels.ranking.appendChild(rankingSection);
       var stats=document.createElement('div');
       stats.className='community-ranking-stats';
-      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span><strong>'+communityTabsText('positionUpdated')+'</strong></div><div class="community-ranking-stat community-xp-stat"><span class="community-ranking-stat-label">'+communityTabsText('xp')+'</span><strong>'+communityTabsText('soon')+'</strong></div>';
+      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span></div><div class="community-ranking-stat community-xp-stat"><span class="community-ranking-stat-label">'+communityTabsText('xp')+'</span><strong>'+communityTabsText('soon')+'</strong></div>';
       rankingSection.insertBefore(stats,rankingSection.querySelector('.community-featured-head')||rankingSection.firstChild);
       var ownPosition=page.querySelector('#communityOwnProfile');
       var positionCard=stats.querySelector('.community-ranking-stat');
@@ -1742,7 +1742,7 @@ var similarRail=page.querySelector('#communitySimilarContent');
     renderRail('communityFavoritesContent',payload.fanFavorites||[],t('Os favoritos da comunidade aparecerão aqui.'));
     var profileRows=payload.profileRanking||[];
     renderProfileRanking(profileRows);
-    renderOwnRanking('communityOwnProfile',payload.myProfilePosition,payload.rankingVisibility!==false,rankingContainsUser(profileRows,payload.myProfilePosition));
+    renderOwnRanking('communityOwnProfile',payload.myProfilePosition,payload.rankingVisibility!==false,false);
     if(user&&payload.rankingVisibility!==null&&payload.rankingVisibility!==undefined)writeRankingPreference(user.uid,payload.rankingVisibility!==false);
     ['communityContinueContent','communityFavoritesContent','communityProfileRanking','communityOwnProfile'].forEach(function(id){
       var updated=document.getElementById(id);if(updated)applyI18n(updated);
