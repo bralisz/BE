@@ -702,7 +702,7 @@
     }
     var homeIntro=document.createElement('div');
     homeIntro.className='community-home-intro';
-    homeIntro.innerHTML='<h2>'+communityTabsText('introTitle')+'</h2><p>'+communityTabsText('introText')+'</p>';
+    homeIntro.innerHTML='<h2>'+communityTabsText('introTitle')+'</h2>';
     panels.home.appendChild(homeIntro);
     var continueSection=move('#communityContinueSection','home');
     if(continueSection){var continueTitle=continueSection.querySelector('h2');if(continueTitle)continueTitle.textContent=communityTabsText('continue');}
@@ -719,7 +719,7 @@
       panels.ranking.appendChild(rankingSection);
       var stats=document.createElement('div');
       stats.className='community-ranking-stats';
-      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span><strong>'+communityTabsText('positionUpdated')+'</strong><small>'+communityTabsText('likedRanking')+'</small></div><div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('xp')+'</span><strong>— XP</strong><small>'+communityTabsText('xpDetail')+'</small></div>';
+      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span><strong>'+communityTabsText('positionUpdated')+'</strong></div><div class="community-ranking-stat community-xp-stat"><span class="community-ranking-stat-label">'+communityTabsText('xp')+'</span><strong>'+communityTabsText('soon')+'</strong></div>';
       rankingSection.insertBefore(stats,rankingSection.querySelector('.community-ranking-wrap'));
       var ownPosition=page.querySelector('#communityOwnProfile');
       var positionCard=stats.querySelector('.community-ranking-stat');
@@ -729,12 +729,12 @@
       }
       var level=document.createElement('section');
       level.className='community-level-coming';
-      level.innerHTML='<div><span class="community-level-kicker">'+communityTabsText('progress')+'</span><h2>'+communityTabsText('level')+'</h2><p>'+communityTabsText('levelText')+'</p></div><span class="community-coming-pill">'+communityTabsText('soon')+'</span>';
+      level.innerHTML='<h2>'+communityTabsText('level')+'</h2><span class="community-coming-pill">'+communityTabsText('soon')+'</span>';
       panels.ranking.appendChild(level);
     }
     var store=document.createElement('section');
     store.className='community-store-coming';
-    store.innerHTML='<h2>'+communityTabsText('storeTitle')+'</h2><p>'+communityTabsText('storeText')+'</p><span class="community-coming-pill">'+communityTabsText('soon')+'</span>';
+    store.innerHTML='<h2>'+communityTabsText('storeTitle')+'</h2><span class="community-coming-pill">'+communityTabsText('soon')+'</span>';
     panels.store.appendChild(store);
     var ong=page.querySelector('#communityOngSpotlight');
     if(ong)panels.community.appendChild(ong);
