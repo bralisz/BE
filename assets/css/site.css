@@ -24056,3 +24056,19 @@ dialog.betv-browser-notice {
 .betv-browser-notice button.open { background: #0062cf; }
 .betv-browser-notice small, .betv-browser-notice [role=status]:not(:empty) { display: block; margin-top: 14px; color: #c7c7cc; }
 .betv-browser-notice input { width: 100%; margin-top: 8px; }
+
+
+/* Album/single detail: keep the title and account controls in normal document flow.
+   They should scroll away with the page instead of remaining pinned to the viewport. */
+@media (max-width:760px){
+  body.album-page-active:not(.login-mode):not(.admin-mode) #mobileAppBar{
+    position:absolute!important;
+    top:0!important;
+    right:0!important;
+    bottom:auto!important;
+    left:0!important;
+    inset:auto 0 auto 0!important;
+    transform:none!important;
+    will-change:auto!important;
+  }
+}
