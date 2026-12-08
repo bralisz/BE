@@ -694,7 +694,7 @@
     if(!document.getElementById('communityGlassTabMobileIcons')){
       var iconStyle=document.createElement('style');
       iconStyle.id='communityGlassTabMobileIcons';
-      iconStyle.textContent='.community-glass-tab-icon{display:none;align-items:center;justify-content:center}.community-glass-tab-icon svg{display:block;width:21px;height:21px}@media(max-width:700px){.community-glass-tabs .community-glass-tab{min-width:0;display:flex;align-items:center;justify-content:center;gap:0;padding:10px 0}.community-glass-tab-label{display:none}.community-glass-tab-icon{display:inline-flex}.community-glass-tab-icon svg{width:22px;height:22px}.community-glass-tabs .community-glass-tab[data-community-tab=\"home\"] .community-glass-tab-icon svg{width:14px;height:34px;flex:none}}';
+      iconStyle.textContent='.community-glass-tab-icon{display:none;align-items:center;justify-content:center}.community-glass-tab-icon svg{display:block;width:21px;height:21px}@media(max-width:700px){.community-glass-tabs .community-glass-tab{min-width:0;display:flex;align-items:center;justify-content:center;gap:0;padding:10px 0}.community-glass-tab-label{display:none}.community-glass-tab-icon{display:inline-flex}.community-glass-tab-icon svg{width:22px;height:22px}.community-glass-tabs .community-glass-tab[data-community-tab=\"home\"] .community-glass-tab-icon svg{width:9px;height:22px;flex:none}}';
       document.head.appendChild(iconStyle);
     }
     instagram.insertAdjacentElement('afterend',nav);
