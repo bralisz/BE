@@ -752,7 +752,7 @@ function injectStructuredData(html, origin, canonical, routeInfo, copy, seoRecor
     '@id': `${origin}/#website`,
     url: `${origin}/`,
     name: 'Billie Eilish TV',
-    alternateName: 'BETV',
+    alternateName: ['BETV', 'Billie TV'],
     description: copy.fanProject,
     publisher: { '@id': organizationId },
     inLanguage: ['pt-BR', 'en-US', 'es', 'es-419', 'fr-FR', 'it-IT']
