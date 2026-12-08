@@ -785,3 +785,14 @@ body.community-page-active .community-page-inner:not(.has-community-banner) .com
   .community-glass-tabs .community-glass-tab-icon svg{display:block!important;width:21px!important;height:21px!important;max-width:21px!important;max-height:21px!important}
   .community-glass-tabs .community-glass-tab[data-community-tab="home"] .community-glass-tab-icon svg{width:10px!important;height:25px!important;max-width:10px!important;max-height:25px!important}
 }
+
+
+/* Match the silhouette icon's visual height to the other mobile tab icons. */
+@media screen and (max-width:700px){
+  .community-glass-tabs .community-glass-tab[data-community-tab="home"] .community-glass-tab-icon svg{
+    width:8.5px!important;
+    height:21px!important;
+    max-width:8.5px!important;
+    max-height:21px!important;
+  }
+}
