@@ -17979,7 +17979,7 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
 
   function renderSelected(album){
     currentAlbum=album||null;
-    if(!album){detail.hidden=true;status.hidden=false;status.textContent=t('Nenhum álbum ou single publicado.');return;}
+    if(!album){if(typeof window.BETVCloseVideoComments==='function')window.BETVCloseVideoComments();detail.hidden=true;status.hidden=false;status.textContent=t('Nenhum álbum ou single publicado.');return;}
     var albumTracks=(Array.isArray(album.tracks)?album.tracks:[]).slice().sort(function(a,b){return Number(a&&a.order||0)-Number(b&&b.order||0);});
     var albumTitle=String(album.title||'Álbum');
     var albumImage=image(album.imageUrl||album.thumbnailUrl||album.bannerUrl);
@@ -18038,7 +18038,7 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
     }
     var match=findBySearch(activeSearch);
     if(match){renderSelected(match);return;}
-    currentAlbum=null;detail.hidden=true;status.hidden=false;status.textContent=t('Nenhum álbum encontrado para “{query}”.',{query:activeSearch});
+    currentAlbum=null;if(typeof window.BETVCloseVideoComments==='function')window.BETVCloseVideoComments();detail.hidden=true;status.hidden=false;status.textContent=t('Nenhum álbum encontrado para “{query}”.',{query:activeSearch});
   }
 
   async function load(force){
