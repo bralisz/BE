@@ -6002,7 +6002,7 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
     const rawCollection = String(data?.collection || 'videos').trim().toLowerCase();
     const collection = rawCollection === 'films' ? 'movies' : rawCollection === 'content' ? 'contents' : rawCollection;
     // Legacy videos stored in "contents" can use the same public commenting system.
-    if (!['videos', 'movies', 'series', 'contents'].includes(collection)) return '';
+    if (!['videos', 'movies', 'series', 'contents', 'albums', 'singles'].includes(collection)) return '';
     const stableId = String(data?.recordId || data?.id || data?.itemId || '').trim();
     return stableId ? `${collection}:${stableId}` : '';
   }
@@ -6810,6 +6810,22 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
     loadVideoComments(videoKey, requestToken);
     startDetailCommentsRealtime(videoKey, requestToken);
   }
+
+  // Shared by album/single pages while reusing the same moderated comment system.
+  window.BETVOpenVideoComments = function(data, options) {
+    const group = document.getElementById('detailCommentsGroup');
+    const home = document.getElementById('detailCommentsHome');
+    if (!(options && options.keepMounted) && group && home && home.parentNode) {
+      home.parentNode.insertBefore(group, home.nextSibling);
+    }
+    openVideoComments(data);
+  };
+  window.BETVCloseVideoComments = function() {
+    closeVideoComments();
+    const group = document.getElementById('detailCommentsGroup');
+    const home = document.getElementById('detailCommentsHome');
+    if (group && home && home.parentNode) home.parentNode.insertBefore(group, home.nextSibling);
+  };
 
   function googleDriveFileId(value) {
     const raw = String(value || '').trim();
@@ -17848,6 +17864,7 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
   var player=document.getElementById('albumDetailPlayer');
   var favorite=document.getElementById('albumDetailFavorite');
   var tracks=document.getElementById('albumTrackList');
+  var commentsMount=document.getElementById('albumCommentsMount');
   var back=document.getElementById('albumPageBack');
   if(!page||!rail||!detail||!status||!cover||!title||!type||!meta||!player||!favorite||!tracks)return;
 
@@ -17995,6 +18012,12 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
     syncAlbumFavorite();
     tracks.innerHTML=albumTracks.length?albumTracks.map(function(track,index){return '<li><span class="album-track-index">'+(index+1)+'</span><strong class="notranslate" translate="no">'+esc(track&&track.title||'')+'</strong><small>'+esc(track&&track.duration||'')+'</small></li>';}).join(''):'<li class="album-track-empty">'+esc(t(upcoming?'Em breve':'Nenhuma faixa cadastrada.'))+'</li>';
     status.hidden=true;detail.hidden=false;
+    if(commentsMount&&typeof window.BETVOpenVideoComments==='function'){
+      var commentGroup=document.getElementById('detailCommentsGroup');
+      if(commentGroup)commentsMount.appendChild(commentGroup);
+      var commentCollection=String(album.type||'').toLowerCase()==='single'?'singles':'albums';
+      window.BETVOpenVideoComments({collection:commentCollection,recordId:String(album.id||''),id:String(album.id||'')},{keepMounted:true});
+    }
     renderRail(album.id);
     document.title=window.BETVPageTitle?window.BETVPageTitle():'Billie Eilish TV';
     if(window.BETVI18n&&typeof window.BETVI18n.apply==='function')window.BETVI18n.apply(page);
@@ -18084,6 +18107,7 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
     document.title=window.BETVPageTitle?window.BETVPageTitle():'Billie Eilish TV';
     activeSearch='';
     currentAlbum=null;
+    if(typeof window.BETVCloseVideoComments==='function')window.BETVCloseVideoComments();
     setSearchContext(false);
   }
 
