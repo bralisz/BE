@@ -673,3 +673,41 @@ body.community-page-active .community-page-inner:not(.has-community-banner) .com
   .community-glass-tabs{gap:4px}
   .community-glass-tab{padding-inline:3px!important;font-size:10px!important}
 }
+
+
+/* Compact, minimal icon-only community tabs on mobile. */
+@media(max-width:700px){
+  .community-glass-tabs{
+    width:fit-content!important;
+    max-width:100%;
+    justify-content:center!important;
+    gap:10px!important;
+    margin:14px auto 18px!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  .community-glass-tabs .community-glass-tab{
+    flex:0 0 46px!important;
+    width:46px!important;
+    min-width:46px!important;
+    min-height:46px!important;
+    height:46px!important;
+    padding:0!important;
+    gap:0!important;
+    border:1px solid transparent!important;
+    border-radius:50%!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    color:rgba(255,255,255,.72)!important;
+  }
+  .community-glass-tabs .community-glass-tab-label{display:none!important}
+  .community-glass-tabs .community-glass-tab-icon{display:inline-flex!important;align-items:center;justify-content:center}
+  .community-glass-tabs .community-glass-tab-icon svg{width:21px!important;height:21px!important}
+  .community-glass-tabs .community-glass-tab[data-community-tab="home"] .community-glass-tab-icon svg{width:11px!important;height:27px!important}
+  .community-glass-tabs .community-glass-tab.is-active{
+    background:rgba(255,255,255,.13)!important;
+    border-color:rgba(255,255,255,.22)!important;
+    color:#fff!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;
+  }
+}
