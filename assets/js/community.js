@@ -701,10 +701,6 @@
       if(node)panels[target].appendChild(node);
       return node;
     }
-    var homeIntro=document.createElement('div');
-    homeIntro.className='community-home-intro';
-    homeIntro.innerHTML='<h2>'+communityTabsText('introTitle')+'</h2>';
-    panels.home.appendChild(homeIntro);
     var continueSection=move('#communityContinueSection','home');
     if(continueSection){var continueTitle=continueSection.querySelector('h2');if(continueTitle)continueTitle.textContent=communityTabsText('continue');}
     var favorites=page.querySelector('#communityFavoritesContent');
