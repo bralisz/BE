@@ -681,7 +681,7 @@
     nav.className='community-glass-tabs';
     nav.setAttribute('aria-label',communityTabsText('aria'));
     var tabIcons={
-      home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.5 12 4l-8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-6h4v6"/></svg>',
+      home:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.1" cy="4.8" r="3.1"/><path d="M17.1 6.2c1.8-.7 3.8.6 3.8 2.6v7.9c0 1.3-.9 2.2-2.1 2.2s-2.1-.9-2.1-2.2v-4.4l-1.1.4v7.1c0 1.2-.9 2.2-2.1 2.2s-2.1-1-2.1-2.2v-6.6l-.9.5v8.1c0 1.2-.9 2.2-2.1 2.2s-2.1-1-2.1-2.2V12.1l-.7.4v4.1c0 1.2-.9 2.2-2.1 2.2s-2.1-1-2.1-2.2v-6c0-2.1 1.1-3.8 3-4.7l7.1-3.1c1.4-.6 3 .1 3.5 1.5.3.8.1 1.6-.4 2.2l-1.6 1.8 2.1-.8z"/></svg>',
       community:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V19"/></svg>',
       ranking:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7"/><path d="M3 20.5h18"/></svg>',
       store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1 11H5L4 9Z"/><path d="m6 9 1.2-5h9.6L18 9"/><path d="M9 12v1.5a3 3 0 0 0 6 0V12"/></svg>'
