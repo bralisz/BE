@@ -526,7 +526,7 @@
   }
 
   function recordNeedsTranslation(record, slug, collection = '') {
-    if (!record || !record.id || slug === 'pt-br') return false;
+    if (!record || !record.id) return false;
     const translations = record.translations && typeof record.translations === 'object' ? record.translations : {};
     const localized = translations[slug];
     if (!localized || typeof localized !== 'object') return true;
@@ -544,7 +544,7 @@
   async function ensureTranslatedRecords(collection, records) {
     const slug = activeLocaleSlug();
     const values = Array.isArray(records) ? records : [];
-    if (slug === 'pt-br' || !TRANSLATABLE_COLLECTIONS.has(String(collection || '')) || !supabaseClient?.functions?.invoke) {
+    if (!TRANSLATABLE_COLLECTIONS.has(String(collection || '')) || !supabaseClient?.functions?.invoke) {
       return values.map(record => localizeContentRecord(record, collection));
     }
     const missing = values.filter(record => recordNeedsTranslation(record, slug, collection));
@@ -581,7 +581,7 @@
     if (collection !== 'settings' && !TRANSLATABLE_COLLECTIONS.has(String(collection || ''))) return;
     window.setTimeout(() => {
       supabaseClient.functions.invoke(TRANSLATION_FUNCTION_NAME, {
-        body: { collection: String(collection), ids: [String(id)], locales: ['en-us','es','fr'], force: true }
+        body: { collection: String(collection), ids: [String(id)], locales: ['pt-br','en-us','es','fr'], force: true }
       }).then(result => {
         if (result?.error) console.warn('Não foi possível atualizar as traduções automáticas:', result.error.message || result.error);
       }).catch(error => console.warn('Não foi possível atualizar as traduções automáticas:', error?.message || error));
