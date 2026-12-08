@@ -21,7 +21,7 @@ const PUBLIC = new Set([
 ]);
 const PUBLIC_SETTINGS = new Set(["site", "billie-eilish", "ong"]);
 const TARGET: Record<string, string> = {
-  "en-us": "en",
+  "pt-br": "pt",\n  "en-us": "en",
   es: "es",
   fr: "fr",
   it: "it",
