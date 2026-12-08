@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   // Build-generated content revision prevents long-lived caches from serving outdated modules.
-  const buildRevision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'community-glass-tabs-v2');
+  const buildRevision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'community-tabs-translations-v3');
   const revisions = {account:buildRevision,community:buildRevision};
   const pending = new Map();
   const ready = new Set();
