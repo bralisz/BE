@@ -1993,3 +1993,16 @@ body.album-page-active #albumCommentsMount #detailCommentsGroup[hidden]{display:
 .community-level-coming p,.community-store-coming p,.community-level-kicker{display:none!important}
 .community-coming-pill{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:32px;padding:7px 13px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;color:rgba(255,255,255,.82)!important;font-size:12px!important;font-weight:750!important;white-space:nowrap}
 @media(max-width:600px){.community-ranking-stats{gap:9px}.community-ranking-stat{min-height:92px;padding:14px!important;border-radius:17px!important}.community-ranking-stat strong{font-size:14px!important}.community-level-coming,.community-store-coming{min-height:96px;margin:16px 0 24px!important;padding:18px!important;border-radius:19px!important}.community-level-coming h2,.community-store-coming h2{font-size:18px!important}}
+
+
+/* iOS-style icon-only community navigation on compact screens. */
+.community-glass-tab-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;height:20px}
+.community-glass-tab-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.community-glass-tab-label{display:inline}
+@media(max-width:600px){
+ .community-glass-tabs{justify-content:space-between;gap:10px!important}
+ .community-glass-tab{flex:1 1 0!important;min-width:0!important;min-height:54px!important;padding:0!important;border-radius:18px!important}
+ .community-glass-tab-icon{width:23px;height:23px}
+ .community-glass-tab-label{display:none!important}
+}
+@media(min-width:601px){.community-glass-tab-icon{display:none!important}}
