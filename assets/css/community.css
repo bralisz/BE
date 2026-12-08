@@ -818,3 +818,29 @@ body.community-page-active .community-page-inner:not(.has-community-banner) .com
   .community-ranking-stat:first-child .community-ranking-own-row .community-rank-value{font-size:11px}
   .community-ranking-stat:first-child .community-ranking-own-row .community-rank-avatar{width:38px;height:38px}
 }
+
+
+/* Compact icon-only community tabs on desktop. */
+@media(min-width:761px){
+  .community-glass-tabs{
+    width:max-content;
+    max-width:calc(100% - 32px);
+    justify-content:center;
+    gap:8px;
+    margin:22px auto 20px;
+    padding:6px;
+  }
+  .community-glass-tabs .community-glass-tab{
+    flex:0 0 58px;
+    width:58px;
+    min-width:58px;
+    min-height:44px;
+    padding:9px;
+    gap:0;
+  }
+  .community-glass-tabs .community-glass-tab-icon svg{
+    display:block;
+    width:21px;
+    height:21px;
+  }
+}
