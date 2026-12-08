@@ -1978,3 +1978,18 @@ body.album-page-active #albumCommentsMount #detailCommentsGroup[hidden]{display:
 .community-tab-panel[hidden]{display:none!important}
 @media(max-width:600px){.community-glass-tabs{gap:6px;margin:16px 0 22px!important;padding:0 1px 4px!important}.community-glass-tab{gap:4px;min-height:44px;padding:9px 5px!important;font-size:clamp(10px,2.8vw,12px)!important;letter-spacing:-.02em}.community-glass-tab-icon{font-size:14px}}
 @media(max-width:360px){.community-glass-tabs{gap:4px}.community-glass-tab{padding-inline:3px!important;font-size:10px!important}}
+
+
+/* Compact coming-soon widgets styled like the featured profiles panel. */
+.community-home-intro p{display:none!important}
+.community-ranking-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px!important}
+.community-ranking-stat{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-width:0;min-height:104px;padding:18px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:20px!important;background:#111316!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important}
+.community-ranking-stat-label{color:rgba(255,255,255,.58)!important;font-size:13px!important;font-weight:650!important}
+.community-ranking-stat strong{color:#f6f7f9!important;font-size:17px!important;line-height:1.2!important}
+.community-ranking-stat small{display:none!important}
+.community-ranking-stat #communityOwnProfile{width:100%;margin:4px 0 0!important}
+.community-level-coming,.community-store-coming{display:flex!important;align-items:center;justify-content:space-between;gap:16px;min-height:112px;margin:18px 0 28px!important;padding:22px 24px!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:22px!important;background:#111316!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important}
+.community-level-coming h2,.community-store-coming h2{margin:0!important;color:#f5f6f8!important;font-size:clamp(19px,2.4vw,24px)!important;font-weight:800!important;letter-spacing:-.03em!important}
+.community-level-coming p,.community-store-coming p,.community-level-kicker{display:none!important}
+.community-coming-pill{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:32px;padding:7px 13px!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;color:rgba(255,255,255,.82)!important;font-size:12px!important;font-weight:750!important;white-space:nowrap}
+@media(max-width:600px){.community-ranking-stats{gap:9px}.community-ranking-stat{min-height:92px;padding:14px!important;border-radius:17px!important}.community-ranking-stat strong{font-size:14px!important}.community-level-coming,.community-store-coming{min-height:96px;margin:16px 0 24px!important;padding:18px!important;border-radius:19px!important}.community-level-coming h2,.community-store-coming h2{font-size:18px!important}}
