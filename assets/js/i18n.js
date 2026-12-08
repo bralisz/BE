@@ -248,7 +248,7 @@
   }
   function t(source,variables){return interpolation(translateExact(source),variables||{});}
   function recordTranslation(record){
-    if(!record||typeof record!=='object'||slug==='pt-br')return record;
+    if(!record||typeof record!=='object')return record;
     var translations=record.translations&&typeof record.translations==='object'?record.translations:{};
     var localized=translations[slug]||translations[target]||null;
     if(!localized||typeof localized!=='object')return record;
@@ -259,7 +259,7 @@
     var recordType=String(record.type||record.itemType||'').trim().toLowerCase();
     var explicit=record.preserveTitle===true||String(record.preserveTitle||'').toLowerCase()==='true';
     var isAlbumRecord=collection==='news'&&['album','álbum','single'].includes(recordType);
-    var keepTitle=['es','fr','it'].includes(slug)&&(explicit||isAlbumRecord||['albums','albuns','álbuns'].includes(collection)||(collection==='videos'&&(MUSIC_TITLE_SECTION_IDS.has(sectionId)||MUSIC_TITLE_SECTION_NAMES.has(sectionName))));
+    var keepTitle=['pt-br','es','fr','it'].includes(slug)&&(explicit||isAlbumRecord||['albums','albuns','álbuns'].includes(collection)||(collection==='videos'&&(MUSIC_TITLE_SECTION_IDS.has(sectionId)||MUSIC_TITLE_SECTION_NAMES.has(sectionName))));
     if(keepTitle){
       if(Object.prototype.hasOwnProperty.call(record,'title')){merged.title=record.title;protectExact(record.title);}
       if(Object.prototype.hasOwnProperty.call(record,'name')){merged.name=record.name;protectExact(record.name);}
