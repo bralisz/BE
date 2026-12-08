@@ -24131,3 +24131,80 @@ dialog.betv-browser-notice {
     object-fit:cover!important;
   }
 }
+
+
+/* Community desktop: six Instagram previews, compact section tabs and compact widgets. */
+@media(min-width:1024px){
+  #communityInstagramSection{
+    width:min(calc(100% - 48px),1120px)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  #communityInstagramSection .community-instagram-rail{
+    gap:12px!important;
+    overflow-x:auto!important;
+    scroll-snap-type:x mandatory;
+  }
+  #communityInstagramSection #communityLatestReel>.community-instagram-post{
+    flex:0 0 calc((100% - 60px)/6)!important;
+    width:calc((100% - 60px)/6)!important;
+    min-width:0!important;
+    margin-top:0!important;
+  }
+  #communityInstagramSection .community-instagram-post-cta{
+    width:calc(100% - 20px)!important;
+    min-height:36px!important;
+    padding:6px 8px!important;
+    bottom:10px!important;
+    border-radius:13px!important;
+    font-size:12.5px!important;
+  }
+  .community-glass-tabs{
+    width:max-content!important;
+    max-width:calc(100% - 48px)!important;
+    justify-content:center!important;
+    gap:8px!important;
+    margin:14px auto 16px!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  .community-glass-tabs .community-glass-tab{
+    flex:0 0 56px!important;
+    width:56px!important;
+    min-width:56px!important;
+    height:38px!important;
+    min-height:38px!important;
+    padding:0!important;
+  }
+  .community-ranking-stats{
+    width:100%!important;
+    max-width:900px!important;
+    margin:0 auto 14px!important;
+    gap:10px!important;
+  }
+  .community-ranking-stat{
+    min-height:0!important;
+    gap:6px!important;
+    padding:12px 14px!important;
+    border-radius:16px!important;
+  }
+  .community-ranking-stat-label{font-size:12px!important}
+  .community-ranking-stat strong{font-size:15px!important}
+  .community-ranking-stat:first-child .community-ranking-own-row{
+    min-height:52px!important;
+    padding:6px 10px!important;
+    gap:8px!important;
+  }
+  .community-ranking-stat:first-child .community-ranking-own-row .community-rank-avatar{width:36px!important;height:36px!important}
+  .community-level-coming,
+  .community-store-coming{
+    width:100%!important;
+    max-width:900px!important;
+    min-height:60px!important;
+    margin:12px auto 20px!important;
+    padding:12px 18px!important;
+    border-radius:16px!important;
+  }
+  .community-level-coming h2,
+  .community-store-coming h2{font-size:17px!important}
+}
