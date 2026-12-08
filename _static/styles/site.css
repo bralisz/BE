@@ -1906,3 +1906,11 @@ dialog.betv-browser-notice {
 .betv-browser-notice button.open { background: #0062cf; }
 .betv-browser-notice small, .betv-browser-notice [role=status]:not(:empty) { display: block; margin-top: 14px; color: #c7c7cc; }
 .betv-browser-notice input { width: 100%; margin-top: 8px; }
+
+/* Album/single detail: comments at the end of the page, immediately before the footer. */
+body.album-page-active .album-page-shell{overflow:visible!important;min-height:0!important}
+body.album-page-active .album-detail-hero{position:relative!important;top:auto!important;inset:auto!important;transform:none!important}
+body.album-page-active #albumCommentsMount{display:block!important;width:min(100%,860px)!important;max-width:100%!important;margin:42px auto 28px!important;padding:0 0 34px!important;position:relative!important;clear:both!important}
+body.album-page-active #albumCommentsMount #detailCommentsGroup{display:block!important;width:100%!important;margin:0!important;padding-top:30px!important}
+body.album-page-active #albumCommentsMount #detailCommentsGroup[hidden]{display:none!important}
+@media(max-width:760px){body.album-page-active #albumCommentsMount{width:100%!important;margin:34px auto 18px!important;padding:0 20px 28px!important}body.album-page-active #albumCommentsMount #detailCommentsGroup{padding-top:26px!important}body.album-page-active #mobileAppBar{position:fixed!important;top:0!important;bottom:auto!important;z-index:10020!important}body.album-page-active .album-detail-hero{position:relative!important;top:auto!important;transform:none!important}}
