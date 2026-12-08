@@ -133,3 +133,15 @@ idiomas, com a imagem cadastrada. O código de navegação SPA atualiza o URL,
 a URL compartilhada, o canonical e o texto da página ao abrir outro vídeo.
 `npm run test:seo` agora também valida rotas amigáveis, sanitização de HTML,
 setlists, conteúdo visível e redirecionamentos.
+
+
+## Termo alternativo de marca (dezembro de 2026)
+
+A página inicial inclui a expressão `Billie TV` no título e na descrição SEO,
+além de identificá-la como nome alternativo da Billie Eilish TV nos dados
+estruturados `Organization` e `WebSite`. `BETV` permanece como outro nome
+alternativo. A expressão é aplicada nas versões localizadas da página inicial.
+Não foi adicionada uma lista artificial de meta keywords: o foco é usar o
+termo naturalmente em títulos, descrições e dados estruturados. Isso ajuda os
+mecanismos de busca a compreender a associação, mas não garante indexação ou
+posicionamento para a consulta.
