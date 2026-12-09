@@ -24208,3 +24208,9 @@ dialog.betv-browser-notice {
   .community-level-coming h2,
   .community-store-coming h2{font-size:17px!important}
 }
+
+
+/* Lightweight ambient particles: limit work on desktop, tablet and mobile. */
+.particle{filter:none!important;}
+.particles.is-paused .particle{animation-play-state:paused!important;}
+@media(prefers-reduced-motion:reduce){.particles{display:none!important;}}
