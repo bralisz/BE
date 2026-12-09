@@ -731,35 +731,35 @@
   var xpCopy={
     'pt-br':{missions:'Missões',level:'Nível {n}',levelShort:'Nv {n}',xpAmount:'{n} XP',toNext:'{n} XP para o nível {m}',streakOne:'{n} dia seguido',streakMany:'{n} dias seguidos',resets:'Novas missões em {t}',
       missionsTitle:'Missões diárias',missionsSub:'5 missões variáveis todos os dias, renovadas à meia-noite no seu horário local.',doneCount:'{a}/{b} concluídas',bonusTitle:'Bônus do dia',bonusSub:'Conclua as 5 missões de hoje',bonusDone:'Recebido',
-      storeTitle:'Loja de tags',storeSub:'Tags exclusivas inspiradas na Billie. Cada uma pede XP e dias ativos, então volte todo dia para desbloquear.',
+      storeTitle:'Loja de tags',storeSub:'Tags exclusivas inspiradas na Billie. Cada uma pede XP e dias ativos, então volte todo dia para desbloquear.',storeNext:'Próxima rotação em',
       owned:'Desbloqueada',inUse:'Em uso',use:'Usar no perfil',unlock:'Desbloquear',locked:'Bloqueada',needXp:'Faltam {n} XP',needDays:'Faltam {n} dias ativos',needDay:'Falta 1 dia ativo',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} dias ativos',
       guestTitle:'Entre para ganhar XP',guestText:'Faça login para receber 5 missões por dia, subir de nível e desbloquear tags da Billie.',login:'Entrar',loading:'Carregando missões…',error:'Não foi possível carregar suas missões agora.',retry:'Tentar novamente',
       rankTitle:'Ranking de XP',rankSub:'Os fãs mais ativos da comunidade. Complete missões para subir.',rankEmpty:'Ainda não há fãs com XP neste ranking.',rankHidden:'Você não está participando dos rankings públicos.',rankNone:'Complete uma missão para entrar no ranking.',yourXp:'Seu XP',guestXp:'Entre para ganhar XP',
       go:'Ir',share:'Compartilhar',copied:'Link do perfil copiado',tagLocked:'Essa tag ainda está bloqueada.',tagError:'Não foi possível concluir agora. Tente novamente.',tagUnlocked:'Tag desbloqueada!',tagEquipped:'Tag aplicada ao seu perfil.',tagRemoved:'Tag removida do perfil.'},
     'en-us':{missions:'Missions',level:'Level {n}',levelShort:'Lv {n}',xpAmount:'{n} XP',toNext:'{n} XP to level {m}',streakOne:'{n} day streak',streakMany:'{n} day streak',resets:'New missions in {t}',
       missionsTitle:'Daily missions',missionsSub:'5 rotating missions every day, refreshed at midnight in your local time zone.',doneCount:'{a}/{b} done',bonusTitle:'Daily bonus',bonusSub:'Finish all 5 missions today',bonusDone:'Received',
-      storeTitle:'Tag store',storeSub:'Exclusive Billie-inspired tags. Each one needs XP and active days, so come back every day to unlock them.',
+      storeTitle:'Tag store',storeSub:'Exclusive Billie-inspired tags. Each one needs XP and active days, so come back every day to unlock them.',storeNext:'Next rotation in',
       owned:'Unlocked',inUse:'In use',use:'Use on profile',unlock:'Unlock',locked:'Locked',needXp:'{n} XP to go',needDays:'{n} active days to go',needDay:'1 active day to go',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} active days',
       guestTitle:'Sign in to earn XP',guestText:'Log in to get 5 missions a day, level up and unlock Billie tags.',login:'Sign in',loading:'Loading missions…',error:'We couldn’t load your missions right now.',retry:'Try again',
       rankTitle:'XP ranking',rankSub:'The most active fans in the community. Complete missions to climb.',rankEmpty:'There are no fans with XP in this ranking yet.',rankHidden:'You are not taking part in the public rankings.',rankNone:'Complete a mission to join the ranking.',yourXp:'Your XP',guestXp:'Sign in to earn XP',
       go:'Go',share:'Share',copied:'Profile link copied',tagLocked:'This tag is still locked.',tagError:'We couldn’t finish that right now. Try again.',tagUnlocked:'Tag unlocked!',tagEquipped:'Tag applied to your profile.',tagRemoved:'Tag removed from your profile.'},
     es:{missions:'Misiones',level:'Nivel {n}',levelShort:'Nv {n}',xpAmount:'{n} XP',toNext:'{n} XP para el nivel {m}',streakOne:'{n} día seguido',streakMany:'{n} días seguidos',resets:'Nuevas misiones en {t}',
       missionsTitle:'Misiones diarias',missionsSub:'5 misiones variables cada día, renovadas a medianoche en tu hora local.',doneCount:'{a}/{b} completadas',bonusTitle:'Bono del día',bonusSub:'Completa las 5 misiones de hoy',bonusDone:'Recibido',
-      storeTitle:'Tienda de etiquetas',storeSub:'Etiquetas exclusivas inspiradas en Billie. Cada una pide XP y días activos, así que vuelve cada día para desbloquearlas.',
+      storeTitle:'Tienda de etiquetas',storeSub:'Etiquetas exclusivas inspiradas en Billie. Cada una pide XP y días activos, así que vuelve cada día para desbloquearlas.',storeNext:'Próxima rotación en',
       owned:'Desbloqueada',inUse:'En uso',use:'Usar en el perfil',unlock:'Desbloquear',locked:'Bloqueada',needXp:'Faltan {n} XP',needDays:'Faltan {n} días activos',needDay:'Falta 1 día activo',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} días activos',
       guestTitle:'Inicia sesión para ganar XP',guestText:'Entra para recibir 5 misiones al día, subir de nivel y desbloquear etiquetas de Billie.',login:'Entrar',loading:'Cargando misiones…',error:'No pudimos cargar tus misiones ahora.',retry:'Reintentar',
       rankTitle:'Clasificación de XP',rankSub:'Los fans más activos de la comunidad. Completa misiones para subir.',rankEmpty:'Aún no hay fans con XP en esta clasificación.',rankHidden:'No participas en las clasificaciones públicas.',rankNone:'Completa una misión para entrar en la clasificación.',yourXp:'Tu XP',guestXp:'Inicia sesión para ganar XP',
       go:'Ir',share:'Compartir',copied:'Enlace del perfil copiado',tagLocked:'Esta etiqueta aún está bloqueada.',tagError:'No pudimos completarlo ahora. Inténtalo de nuevo.',tagUnlocked:'¡Etiqueta desbloqueada!',tagEquipped:'Etiqueta aplicada a tu perfil.',tagRemoved:'Etiqueta quitada de tu perfil.'},
     fr:{missions:'Missions',level:'Niveau {n}',levelShort:'Niv {n}',xpAmount:'{n} XP',toNext:'{n} XP pour le niveau {m}',streakOne:'{n} jour d’affilée',streakMany:'{n} jours d’affilée',resets:'Nouvelles missions dans {t}',
       missionsTitle:'Missions du jour',missionsSub:'5 missions variables chaque jour, renouvelées à minuit selon votre heure locale.',doneCount:'{a}/{b} terminées',bonusTitle:'Bonus du jour',bonusSub:'Terminez les 5 missions du jour',bonusDone:'Reçu',
-      storeTitle:'Boutique de tags',storeSub:'Des tags exclusifs inspirés de Billie. Chacun demande de l’XP et des jours actifs : revenez chaque jour pour les débloquer.',
+      storeTitle:'Boutique de tags',storeSub:'Des tags exclusifs inspirés de Billie. Chacun demande de l’XP et des jours actifs : revenez chaque jour pour les débloquer.',storeNext:'Prochaine rotation dans',
       owned:'Débloqué',inUse:'Utilisé',use:'Utiliser sur le profil',unlock:'Débloquer',locked:'Verrouillé',needXp:'Encore {n} XP',needDays:'Encore {n} jours actifs',needDay:'Encore 1 jour actif',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} jours actifs',
       guestTitle:'Connectez-vous pour gagner de l’XP',guestText:'Connectez-vous pour recevoir 5 missions par jour, monter de niveau et débloquer les tags de Billie.',login:'Se connecter',loading:'Chargement des missions…',error:'Impossible de charger vos missions pour le moment.',retry:'Réessayer',
       rankTitle:'Classement XP',rankSub:'Les fans les plus actifs de la communauté. Terminez des missions pour monter.',rankEmpty:'Aucun fan avec de l’XP dans ce classement pour l’instant.',rankHidden:'Vous ne participez pas aux classements publics.',rankNone:'Terminez une mission pour entrer au classement.',yourXp:'Votre XP',guestXp:'Connectez-vous pour gagner de l’XP',
       go:'Aller',share:'Partager',copied:'Lien du profil copié',tagLocked:'Ce tag est encore verrouillé.',tagError:'Impossible de terminer pour le moment. Réessayez.',tagUnlocked:'Tag débloqué !',tagEquipped:'Tag appliqué à votre profil.',tagRemoved:'Tag retiré de votre profil.'},
     it:{missions:'Missioni',level:'Livello {n}',levelShort:'Liv {n}',xpAmount:'{n} XP',toNext:'{n} XP al livello {m}',streakOne:'{n} giorno di fila',streakMany:'{n} giorni di fila',resets:'Nuove missioni tra {t}',
       missionsTitle:'Missioni giornaliere',missionsSub:'5 nuove missioni ogni giorno. Si completano da sole mentre usi il sito.',doneCount:'{a}/{b} completate',bonusTitle:'Bonus del giorno',bonusSub:'Completa le 5 missioni di oggi',bonusDone:'Ricevuto',
-      storeTitle:'Negozio di tag',storeSub:'Tag esclusivi ispirati a Billie. Ognuno richiede XP e giorni attivi, quindi torna ogni giorno per sbloccarli.',
+      storeTitle:'Negozio di tag',storeSub:'Tag esclusivi ispirati a Billie. Ognuno richiede XP e giorni attivi, quindi torna ogni giorno per sbloccarli.',storeNext:'Prossima rotazione tra',
       owned:'Sbloccato',inUse:'In uso',use:'Usa nel profilo',unlock:'Sblocca',locked:'Bloccato',needXp:'Mancano {n} XP',needDays:'Mancano {n} giorni attivi',needDay:'Manca 1 giorno attivo',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} giorni attivi',
       guestTitle:'Accedi per guadagnare XP',guestText:'Accedi per ricevere 5 missioni al giorno, salire di livello e sbloccare i tag di Billie.',login:'Accedi',loading:'Caricamento missioni…',error:'Non siamo riusciti a caricare le tue missioni.',retry:'Riprova',
       rankTitle:'Classifica XP',rankSub:'I fan più attivi della community. Completa missioni per salire.',rankEmpty:'Non ci sono ancora fan con XP in questa classifica.',rankHidden:'Non partecipi alle classifiche pubbliche.',rankNone:'Completa una missione per entrare in classifica.',yourXp:'I tuoi XP',guestXp:'Accedi per guadagnare XP',
@@ -816,6 +816,7 @@
       '.xp-level-badge b{display:block;font-size:26px;letter-spacing:-.03em}',
       '.xp-level-badge{position:relative;isolation:isolate;overflow:hidden;border-color:rgba(255,255,255,.24);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(10,132,255,.18) 48%,rgba(255,255,255,.055));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -12px 22px rgba(10,132,255,.08),0 10px 28px rgba(0,0,0,.18)}.xp-level-badge:before{content:"";position:absolute;inset:0 0 52%;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent);pointer-events:none}',
       '.xp-tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}',
+      '.xp-store-countdown{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px!important;color:rgba(255,255,255,.58)!important;font-size:12px!important}.xp-store-countdown strong{color:#9bcfff;font-variant-numeric:tabular-nums;letter-spacing:.02em}',
       '.xp-tag-card{min-width:0;min-height:100%;gap:15px;padding:18px;border-radius:21px;border-color:rgba(255,255,255,.105);background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 55%,rgba(10,132,255,.035));-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.13)}.xp-tag-card:before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}',
       '.xp-tag-card.is-owned{border-color:rgba(48,209,88,.3);background:linear-gradient(155deg,rgba(48,209,88,.09),rgba(255,255,255,.025))}.xp-tag-card.is-ready{border-color:rgba(10,132,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(10,132,255,.1),0 14px 32px rgba(10,132,255,.08)}',
       '.xp-tag-top{align-items:flex-start;flex-wrap:wrap;min-height:34px}.xp-tag-chip{min-height:30px!important;padding:0 12px!important;border-radius:999px!important;font-size:12px!important;box-shadow:0 4px 14px rgba(0,0,0,.12)}.xp-tag-state{padding:6px 9px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.055);font-size:9px;letter-spacing:.055em}',
@@ -919,6 +920,29 @@
     var host=document.getElementById('communityXpHub');
     return host&&host.isConnected?host:null;
   }
+  function xpStoreLocalParts(){
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+    var out={};parts.forEach(function(part){if(part.type!=='literal')out[part.type]=Number(part.value);});
+    return out;
+  }
+  function xpStoreCycle(){
+    var p=xpStoreLocalParts();
+    var months=(p.year-2026)*12+(p.month-12);
+    return Math.max(0,months-(p.day<11?1:0));
+  }
+  function xpNextStoreReset(){
+    var p=xpStoreLocalParts(),year=p.year,month=p.month;
+    if(p.day>=11){month+=1;if(month>12){month=1;year+=1;}}
+    return new Date(year+'-'+String(month).padStart(2,'0')+'-11T00:00:00-03:00').getTime();
+  }
+  function xpStoreCountdown(){
+    var seconds=Math.max(0,Math.ceil((xpNextStoreReset()-Date.now())/1000));
+    var days=Math.floor(seconds/86400);seconds%=86400;
+    var hours=Math.floor(seconds/3600);seconds%=3600;
+    var minutes=Math.floor(seconds/60);var secs=seconds%60;
+    var pad=function(n){return String(n).padStart(2,'0');};
+    return days+'d '+pad(hours)+':'+pad(minutes)+':'+pad(secs);
+  }
   function xpCountdown(){
     if(!xpUi.resetAt)return '--:--';
     var secs=Math.max(0,Math.round((xpUi.resetAt-Date.now())/1000));
@@ -931,6 +955,8 @@
     if(!host||host.closest('[hidden]')){return;}
     var node=host.querySelector('[data-xp-reset]');
     if(node)node.textContent=xpText('resets',{t:xpCountdown()});
+    var storeNode=host.querySelector('[data-xp-store-reset]');
+    if(storeNode)storeNode.textContent=xpStoreCountdown();
   }
   function xpStartTimer(){
     if(xpUi.timer)return;
@@ -1010,7 +1036,8 @@
     var missions=Array.isArray(state.missions)?state.missions:[];
     var doneCount=Number(state.completed)||missions.filter(function(m){return m.done;}).length;
     var bonus=state.bonus||{};
-    var tags=(Array.isArray(state.tags)?state.tags:[]).slice();
+    var cycle=xpStoreCycle();
+    var tags=(Array.isArray(state.tags)?state.tags:[]).filter(function(item,index){return !!item.owned||((index-cycle+8)%8)<4;});
     var html='';
     html+='<section class="xp-card xp-summary" aria-label="XP">'
       +'<div class="xp-level-badge" aria-hidden="true">'+xpEscape(xpText('level',{n:'\u0000'}).split('\u0000')[0].trim()||'Nv')+'<b>'+level+'</b></div>'
@@ -1026,7 +1053,7 @@
       +'<div class="xp-bonus'+(bonus.done?' is-done':'')+'"><span class="xp-mission-icon">'+xpIcon('bonus',21)+'</span><span><strong>'+xpEscape(xpText('bonusTitle'))+'</strong><span class="xp-sub">'+xpEscape(bonus.done?xpText('bonusDone'):xpText('bonusSub'))+'</span></span><span class="xp-reward">+'+xpEscape(xpText('xpAmount',{n:xpNumber(bonus.xp||55)}))+'</span></div>'
       +'<div class="xp-note" data-xp-note role="status"></div></section>';
     html+='<section class="xp-card xp-section" aria-label="'+xpEscape(xpText('storeTitle'))+'">'
-      +'<div class="xp-section-head"><div><h2>'+xpEscape(xpText('storeTitle'))+'</h2><p>'+xpEscape(xpText('storeSub'))+'</p></div></div>'
+      +'<div class="xp-section-head"><div><h2>'+xpEscape(xpText('storeTitle'))+'</h2><p>'+xpEscape(xpText('storeSub'))+'</p><p class="xp-store-countdown">'+xpEscape(xpText('storeNext'))+' <strong data-xp-store-reset>'+xpEscape(xpStoreCountdown())+'</strong></p></div></div>'
       +'<div class="xp-tags">'+tags.map(function(item){return xpTagCardMarkup(item,state);}).join('')+'</div></section>';
     host.innerHTML=html;
     if(justUnlocked){var card=host.querySelector('[data-xp-tag-card="'+justUnlocked+'"]');if(card)card.classList.add('is-just-unlocked');}
