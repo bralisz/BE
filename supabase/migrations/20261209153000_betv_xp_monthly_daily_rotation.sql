@@ -9,6 +9,14 @@ language sql stable set search_path='' as $$
     where m.active
     group by m.slot
   ),
+  counts as (
+    select
+      max(n) filter (where slot=1) as n1,
+      max(n) filter (where slot=2) as n2,
+      max(n) filter (where slot=3) as n3,
+      max(n) filter (where slot=4) as n4
+    from slot_counts
+  ),
   seed as (
     select (((extract(year from p_day)::integer - 2000) * 12
       + extract(month from p_day)::integer - 1) * 31
@@ -16,15 +24,16 @@ language sql stable set search_path='' as $$
   ),
   slot_picks as (
     select s.slot, s.n,
-      mod(
-        (seed.code / coalesce((
-          select product(previous.n)::bigint
-          from slot_counts previous
-          where previous.slot < s.slot
-        ), 1)),
-        s.n
-      )::integer as pick_index
+      case s.slot
+        when 1 then 1::bigint
+        when 2 then c.n1::bigint
+        when 3 then (c.n1 * c.n2)::bigint
+        when 4 then (c.n1 * c.n2 * c.n3)::bigint
+        else (c.n1 * c.n2 * c.n3 * c.n4)::bigint
+      end as divisor,
+      seed.code
     from slot_counts s
+    cross join counts c
     cross join seed
   )
   select picks.slot, chosen.key, chosen.kind, chosen.target, chosen.xp
@@ -34,7 +43,7 @@ language sql stable set search_path='' as $$
     from public.betv_xp_missions m
     where m.slot = picks.slot and m.active
     order by md5(m.key || ':' || picks.slot::text), m.key
-    offset picks.pick_index
+    offset mod(picks.code / picks.divisor, picks.n)
     limit 1
   ) chosen
   order by picks.slot
