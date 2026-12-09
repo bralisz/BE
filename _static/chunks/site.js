@@ -6098,7 +6098,6 @@ window.BE_SUPABASE_CONFIG = window.BE_SUPABASE_CONFIG || Object.freeze({
     if (tag === 'billie_fan') return { label: localizedUiText('Fã da Billie'), className: 'is-billie-fan' };
     if (tag === 'boaf') return { label: 'BOAF', className: 'is-boaf' };
     if (tag === 'happier_than_ever') return { label: 'Happier Than Ever', className: 'is-happier-than-ever' };
-    if (window.BETVXP && window.BETVXP.tagMeta) { const xpMeta = window.BETVXP.tagMeta(tag); if (xpMeta) return xpMeta; }
     return null;
   }
 

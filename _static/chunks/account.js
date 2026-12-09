@@ -1388,7 +1388,7 @@ const userDropdown=document.getElementById('userDropdown');
         featuredFavorites:uniqueSyncStrings(source.featuredFavorites),
         savedContents:uniqueSyncRecords(source.savedContents),
         profileTopFavorites:uniqueSyncRecords(source.profileTopFavorites,4),
-        profileLovedAlbums:uniqueSyncRecords(source.profileLovedAlbums,3),
+        profileLovedAlbums:uniqueSyncRecords(source.profileLovedAlbums,4),
         profileSocialLinks:normalizeProfileSocialLinks(source.profileSocialLinks),
         profileColor:normalizeProfileColorValue(source.profileColor),
         profileAvatarBorderColor:normalizeProfileColorValue(source.profileAvatarBorderColor),
@@ -1507,7 +1507,7 @@ const userDropdown=document.getElementById('userDropdown');
         },80);
       }
       profileFavoritesItems=data.profileTopFavorites.slice(0,4);
-      profileLovedAlbumsItems=data.profileLovedAlbums.slice(0,3);
+      profileLovedAlbumsItems=data.profileLovedAlbums.slice(0,4);
       if(auth.currentUser&&auth.currentUser.uid===userId){
         currentProfile={...(currentProfile||{}),socialLinks:data.profileSocialLinks,profileColor:data.profileColor,avatarBorderColor:data.profileAvatarBorderColor};
         applyOwnAvatarBorder(currentProfile,userId);
@@ -2074,7 +2074,7 @@ const userDropdown=document.getElementById('userDropdown');
       }catch(_){return [];}
     }
     function writeProfileLovedAlbums(items){
-      var normalized=(Array.isArray(items)?items:[]).map(normalizeProfileFavorite).map(function(item){item.collection='albums';return item;}).slice(0,3);
+      var normalized=(Array.isArray(items)?items:[]).map(normalizeProfileFavorite).map(function(item){item.collection='albums';return item;}).slice(0,4);
       localStorage.setItem(profileLovedAlbumsStorageKey(),JSON.stringify(normalized));
       try{localStorage.setItem('beSyncedUserData:'+(auth.currentUser&&auth.currentUser.uid?auth.currentUser.uid:'guest'),JSON.stringify({data:captureCrossDeviceData(auth.currentUser&&auth.currentUser.uid)}));}catch(_){ }
       if(typeof window.beScheduleUserDataSync==='function')window.beScheduleUserDataSync('profile-albums');
@@ -2119,11 +2119,11 @@ const userDropdown=document.getElementById('userDropdown');
       var publicReady=viewedProfileStatus==='ready'&&viewedProfile;
       profileLovedAlbumsSection.hidden=!publicReady;
       if(!publicReady){profileLovedAlbumsItems=[];profileLovedAlbumsContent.innerHTML='';if(profileLovedAlbumsEdit)profileLovedAlbumsEdit.hidden=true;return;}
-      profileLovedAlbumsItems=ownProfile?readProfileLovedAlbums():(Array.isArray(viewedProfile.lovedAlbums)?viewedProfile.lovedAlbums.map(normalizeProfileFavorite).slice(0,3):[]);
+      profileLovedAlbumsItems=ownProfile?readProfileLovedAlbums():(Array.isArray(viewedProfile.lovedAlbums)?viewedProfile.lovedAlbums.map(normalizeProfileFavorite).slice(0,4):[]);
       profileLovedAlbumsItems.forEach(function(item){item.collection='albums';});
       if(profileLovedAlbumsEdit)profileLovedAlbumsEdit.hidden=!ownProfile||profileLovedAlbumsItems.length===0;
       if(ownProfile&&profileLovedAlbumsItems.length===0){
-        profileLovedAlbumsContent.innerHTML='<button class="profile-favorites-empty" id="profileLovedAlbumsAdd" type="button"><span class="profile-favorites-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><strong>Adicionar álbuns</strong><span>Escolha de 1 a 3 álbuns que você ama.</span></button>';
+        profileLovedAlbumsContent.innerHTML='<button class="profile-favorites-empty" id="profileLovedAlbumsAdd" type="button"><span class="profile-favorites-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><strong>Adicionar álbuns</strong><span>Escolha de 1 a 4 álbuns que você ama.</span></button>';
         var addButton=document.getElementById('profileLovedAlbumsAdd');if(addButton)addButton.addEventListener('click',openProfileLovedAlbumsPicker);return;
       }
       if(!profileLovedAlbumsItems.length){
@@ -2168,8 +2168,8 @@ const userDropdown=document.getElementById('userDropdown');
             +'</button>';
         }).join('')+'</div><p class="profile-favorites-search-hint"><strong>Não achou o álbum?</strong><span>Pesquise pelo nome na barra acima.</span></p>';
       }
-      if(profileLovedAlbumsSelectionCount)profileLovedAlbumsSelectionCount.textContent=profileLovedAlbumsDraft.length+' de 3';
-      var ready=profileLovedAlbumsDraft.length>=1&&profileLovedAlbumsDraft.length<=3;
+      if(profileLovedAlbumsSelectionCount)profileLovedAlbumsSelectionCount.textContent=profileLovedAlbumsDraft.length+' de 4';
+      var ready=profileLovedAlbumsDraft.length>=1&&profileLovedAlbumsDraft.length<=4;
       if(profileLovedAlbumsSave)profileLovedAlbumsSave.disabled=!ready;
       if(profileLovedAlbumsHeaderSave)profileLovedAlbumsHeaderSave.disabled=!ready;
     }
@@ -2177,7 +2177,7 @@ const userDropdown=document.getElementById('userDropdown');
       if(!profileLovedAlbumsPicker)return;
       if(event&&event.currentTarget)profileLovedAlbumsLastFocus=event.currentTarget;else profileLovedAlbumsLastFocus=document.activeElement;
       profileLovedAlbumsItems=readProfileLovedAlbums();
-      profileLovedAlbumsDraft=profileLovedAlbumsItems.slice(0,3);
+      profileLovedAlbumsDraft=profileLovedAlbumsItems.slice(0,4);
       if(profileLovedAlbumsSearch)profileLovedAlbumsSearch.value='';
       profileLovedAlbumsReturnPath=location.pathname+(location.search||'');
       profileLovedAlbumsPicker.hidden=false;
@@ -2213,15 +2213,15 @@ const userDropdown=document.getElementById('userDropdown');
       var identity=profileFavoriteIdentity(item);
       var selectedIndex=profileLovedAlbumsDraft.findIndex(function(current){return profileFavoriteIdentity(current)===identity;});
       if(selectedIndex>=0)profileLovedAlbumsDraft.splice(selectedIndex,1);
-      else if(profileLovedAlbumsDraft.length<3)profileLovedAlbumsDraft.push(item);
+      else if(profileLovedAlbumsDraft.length<4)profileLovedAlbumsDraft.push(item);
       else{
-        if(profileLovedAlbumsSelectionCount){profileLovedAlbumsSelectionCount.textContent='Limite de 3 álbuns';profileLovedAlbumsSelectionCount.classList.add('limit');setTimeout(function(){profileLovedAlbumsSelectionCount.classList.remove('limit');profileLovedAlbumsSelectionCount.textContent=profileLovedAlbumsDraft.length+' de 3';},900);}
+        if(profileLovedAlbumsSelectionCount){profileLovedAlbumsSelectionCount.textContent='Limite de 4 álbuns';profileLovedAlbumsSelectionCount.classList.add('limit');setTimeout(function(){profileLovedAlbumsSelectionCount.classList.remove('limit');profileLovedAlbumsSelectionCount.textContent=profileLovedAlbumsDraft.length+' de 4';},900);}
         if(navigator.vibrate)navigator.vibrate(20);return;
       }
       renderProfileLovedAlbumsPicker();restoreProfileLovedAlbumsContext();requestAnimationFrame(restoreProfileLovedAlbumsContext);setTimeout(restoreProfileLovedAlbumsContext,80);
     }
     function saveProfileLovedAlbums(){
-      if(profileLovedAlbumsDraft.length<1||profileLovedAlbumsDraft.length>3)return;
+      if(profileLovedAlbumsDraft.length<1||profileLovedAlbumsDraft.length>4)return;
       writeProfileLovedAlbums(profileLovedAlbumsDraft);closeProfileLovedAlbumsPicker();renderProfileLovedAlbums();
     }
     function bindProfileLovedAlbums(){
@@ -2472,7 +2472,7 @@ const userDropdown=document.getElementById('userDropdown');
 
     function normalizeProfileCommunityTag(value){
       var normalized=String(value||'').trim().toLowerCase();
-      return normalized==='avocado'||normalized==='eyelash'||normalized==='blohsh'||normalized==='billie_fan'||normalized==='boaf'||normalized==='happier_than_ever'||(window.BETVXP&&window.BETVXP.isTag&&window.BETVXP.isTag(normalized))?normalized:'';
+      return normalized==='avocado'||normalized==='eyelash'||normalized==='blohsh'||normalized==='billie_fan'||normalized==='boaf'||normalized==='happier_than_ever'?normalized:'';
     }
     function profileCommunityTagMeta(value){
       var tag=normalizeProfileCommunityTag(value);
@@ -2482,7 +2482,6 @@ const userDropdown=document.getElementById('userDropdown');
       if(tag==='billie_fan')return {label:localizedProfileText('Fã da Billie'),className:'is-billie-fan'};
       if(tag==='boaf')return {label:'BOAF',className:'is-boaf'};
       if(tag==='happier_than_ever')return {label:'Happier Than Ever',className:'is-happier-than-ever'};
-      if(window.BETVXP&&window.BETVXP.tagMeta){var xpMeta=window.BETVXP.tagMeta(tag);if(xpMeta)return {label:xpMeta.label,className:xpMeta.className};}
       return null;
     }
     function renderProfileAwardTags(profile){
