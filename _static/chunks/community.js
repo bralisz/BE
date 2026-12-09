@@ -1038,7 +1038,7 @@
     var doneCount=Number(state.completed)||missions.filter(function(m){return m.done;}).length;
     var bonus=state.bonus||{};
     var cycle=xpStoreCycle();
-    var tags=(Array.isArray(state.tags)?state.tags:[]).filter(function(item,index){return !!item.owned||((index-cycle+8)%8)<4;});
+    var tags=(Array.isArray(state.tags)?state.tags:[]).filter(function(item,index){return !!item.owned||(index>=cycle*4&&index<cycle*4+4);});
     var html='';
     html+='<section class="xp-card xp-summary" aria-label="XP">'
       +'<div class="xp-level-badge" aria-hidden="true">'+xpEscape(xpText('level',{n:'\u0000'}).split('\u0000')[0].trim()||'Nv')+'<b>'+level+'</b></div>'
