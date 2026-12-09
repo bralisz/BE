@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   // Build-generated content revision prevents long-lived caches from serving outdated modules.
-  const buildRevision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'betv-xp-11-day-store-v18');
+  const buildRevision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'betv-xp-welcome-top50-v19');
   const revisions = {account:buildRevision,community:buildRevision};
   const pending = new Map();
   const ready = new Set();
@@ -381,7 +381,7 @@
       }
     } catch (_) {}
   }
-  function ranking(limit) { return rpc('get_betv_xp_ranking', {p_limit: limit || 50}); }
+  function ranking(limit) { return rpc('get_betv_xp_ranking', {p_limit: Math.min(50, Math.max(1, Number(limit) || 50))}); }
 
   // --------------------------------------------- detecção automática de ações
   // Observa respostas OK das chamadas já existentes do site (comentar, curtir, seguir,
