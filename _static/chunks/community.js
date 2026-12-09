@@ -953,7 +953,7 @@
     if(done)side+='<span class="xp-check" aria-hidden="true">'+xpIcon('check',16)+'</span>';
     else if(m.kind!=='store')side+='<button type="button" class="xp-go" data-xp-go="'+xpEscape(m.kind)+'">'+xpEscape(m.kind==='share'?xpText('share'):xpText('go'))+xpIcon('chevron',14)+'</button>';
     return '<li class="xp-mission'+(done?' is-done':'')+'" data-mission="'+xpEscape(m.key)+'">'
-      +'<span class="xp-mission-icon">'+xpIcon(m.kind==='bonus'?'bonus':m.kind,21)+'</span>'
+      +'<span class="xp-mission-icon" role="img" aria-label="'+xpEscape(X&&X.text?X.text(done?'missionDone':'missionPending'):(done?'Mission completed':'Mission in progress'))+'">'+xpIcon(m.kind==='bonus'?'bonus':m.kind,21)+'</span>'
       +'<span class="xp-mission-copy"><span class="xp-mission-title notranslate" translate="no">'+xpEscape(title)+'</span>'
       +'<span class="xp-mission-progress"><span class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+(Number(m.target)||1)+'" aria-valuenow="'+(Number(m.progress)||0)+'"><i style="width:'+pct+'%"></i></span><small>'+(Number(m.progress)||0)+'/'+(Number(m.target)||1)+'</small></span></span>'
       +'<span class="xp-mission-side">'+side+'</span></li>';
