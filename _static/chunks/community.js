@@ -814,6 +814,23 @@
       '.xp-summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:20px 22px}',
       '.xp-level-badge{display:grid;place-items:center;width:68px;height:68px;border:1px solid rgba(10,132,255,.28);border-radius:21px;background:linear-gradient(145deg,rgba(10,132,255,.25),rgba(10,132,255,.10));color:#8fc7ff;font-size:11px;font-weight:800;letter-spacing:.035em;text-transform:uppercase;line-height:1.05;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 24px rgba(0,0,0,.12)}',
       '.xp-level-badge b{display:block;font-size:26px;letter-spacing:-.03em}',
+      '.xp-level-badge{position:relative;isolation:isolate;overflow:hidden;border-color:rgba(255,255,255,.24);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(10,132,255,.18) 48%,rgba(255,255,255,.055));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -12px 22px rgba(10,132,255,.08),0 10px 28px rgba(0,0,0,.18)}.xp-level-badge:before{content:"";position:absolute;inset:0 0 52%;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent);pointer-events:none}',
+      '.xp-tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}',
+      '.xp-tag-card{min-width:0;min-height:100%;gap:15px;padding:18px;border-radius:21px;border-color:rgba(255,255,255,.105);background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 55%,rgba(10,132,255,.035));-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.13)}.xp-tag-card:before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}',
+      '.xp-tag-card.is-owned{border-color:rgba(48,209,88,.3);background:linear-gradient(155deg,rgba(48,209,88,.09),rgba(255,255,255,.025))}.xp-tag-card.is-ready{border-color:rgba(10,132,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(10,132,255,.1),0 14px 32px rgba(10,132,255,.08)}',
+      '.xp-tag-top{align-items:flex-start;flex-wrap:wrap;min-height:34px}.xp-tag-chip{min-height:30px!important;padding:0 12px!important;border-radius:999px!important;font-size:12px!important;box-shadow:0 4px 14px rgba(0,0,0,.12)}.xp-tag-state{padding:6px 9px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.055);font-size:9px;letter-spacing:.055em}',
+      '.xp-tag-reqs{gap:12px}.xp-req-top{font-size:11px}.xp-req .xp-bar{height:7px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.075)}.xp-tag-need{min-height:30px;line-height:1.45}.xp-tag-btn{min-height:42px;border-radius:14px;background:rgba(255,255,255,.075);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.xp-tag-btn.is-primary{background:linear-gradient(135deg,#0a84ff,#4aa3ff);color:#fff;box-shadow:0 7px 18px rgba(10,132,255,.22)}.xp-tag-btn.is-active{border-color:rgba(48,209,88,.3);background:rgba(48,209,88,.12)}',
+      '@media(max-width:980px){.xp-tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}',
+      '@media(max-width:560px){.xp-tags{grid-template-columns:minmax(0,1fr);gap:10px}.xp-tag-card{padding:15px;border-radius:18px;gap:12px}.xp-tag-top{align-items:center}.xp-tag-need{min-height:0}.xp-tag-btn{min-height:44px}}',
+      '.community-xp-ranking .community-ranking-card{display:block;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:22px;background:rgba(10,13,19,.68);box-shadow:0 18px 45px rgba(0,0,0,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:0}',
+      '.community-xp-ranking .xp-rank-row{position:relative;isolation:isolate;min-height:76px;grid-template-columns:34px 44px minmax(0,1fr) auto;gap:12px;padding:12px 16px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.075);border-radius:0;box-shadow:none}',
+      '.community-xp-ranking .xp-rank-row:last-child{border-bottom:0}.community-xp-ranking .xp-rank-row.has-rank-banner:hover{background:transparent}',
+      '.community-xp-ranking .xp-rank-value{display:flex;flex-direction:row;align-items:center;gap:9px;white-space:nowrap}',
+      '.community-xp-ranking .xp-rank-level{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 9px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.065));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);color:#d5eaff;font-size:10px;font-weight:850;white-space:nowrap}',
+      '.community-xp-ranking .xp-rank-xp{font-size:13px;font-weight:850;color:#9bcfff;font-variant-numeric:tabular-nums}',
+      '.community-xp-ranking .xp-ranking-own-wrap{margin-top:10px;padding:0;border:0;border-radius:18px;background:transparent;overflow:hidden}.community-xp-ranking .xp-ranking-own-wrap .xp-rank-row{border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden}',
+      '.community-xp-stat .community-xp-stat-value{display:flex;align-items:center;gap:9px;margin-top:12px}.community-xp-stat .community-xp-stat-level{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.055));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);color:#d5eaff;font-size:11px;font-weight:850;white-space:nowrap}.community-xp-stat strong.is-xp{font-size:20px;font-weight:900;color:#9bcfff;font-variant-numeric:tabular-nums}.community-xp-stat .xp-stat-bar,.community-xp-stat small{display:none!important}',
+      '@media(max-width:760px){.community-xp-ranking .xp-rank-row{min-height:68px;grid-template-columns:26px 38px minmax(0,1fr) auto;gap:8px;padding:10px 11px}.community-xp-ranking .xp-rank-row .community-rank-avatar{width:38px;height:38px}.community-xp-ranking .xp-rank-row .community-rank-number{font-size:12px}.community-xp-ranking .xp-rank-row .community-rank-name-line{gap:5px}.community-xp-ranking .xp-rank-row .community-rank-name-line strong{font-size:12px}.community-xp-ranking .xp-rank-row .community-rank-handle{font-size:10px}.community-xp-ranking .xp-rank-value{gap:6px}.community-xp-ranking .xp-rank-level{min-height:25px;padding:3px 7px;font-size:9px}.community-xp-ranking .xp-rank-xp{font-size:11px}.community-xp-stat .community-xp-stat-value{gap:6px}.community-xp-stat .community-xp-stat-level{min-height:25px;padding:4px 7px;font-size:9px}.community-xp-stat strong.is-xp{font-size:16px}}',
       '.xp-summary-copy{min-width:0;display:flex;flex-direction:column;gap:7px}',
       '.xp-summary-copy strong{font-size:24px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}',
       '.xp-summary-copy span{font-size:12.500px;color:rgba(255,255,255,.62)}',
@@ -1106,12 +1123,21 @@
   function xpRankRowNode(item,own){
     var row=document.createElement(own?'div':'button');
     if(!own)row.type='button';
-    row.className='xp-rank-row'+(own?' is-own':'');
-    var copy=document.createElement('span');copy.className='xp-rank-copy';
-    var name=document.createElement('strong');name.className='xp-rank-name';
-    name.textContent=String(item.displayName||item.username||'Usuário');
-    copy.appendChild(name);row.appendChild(copy);
-    var value=document.createElement('span');value.className='xp-rank-value';
+    row.className='community-ranking-row xp-rank-row'+rankToneClass(item)+(own?' is-own':'');
+    var pos=document.createElement('span');pos.className='community-rank-number';
+    pos.textContent='#'+String(item.position||'—');row.appendChild(pos);
+    row.appendChild(createRankAvatar(item.avatarUrl,item.displayName,item.avatarBorderColor||item.avatar_border_color,item.username));
+    var copy=document.createElement('span');copy.className='community-rank-copy';
+    var nameLine=document.createElement('span');nameLine.className='community-rank-name-line';
+    var name=document.createElement('strong');name.textContent=String(item.displayName||item.username||'Usuário');
+    nameLine.appendChild(name);
+    var tagMarkup=communityTagMarkup(item&&item.communityTag);
+    if(tagMarkup){var tag=document.createElement('span');tag.className='community-rank-tag';tag.innerHTML=tagMarkup;nameLine.appendChild(tag);}
+    copy.appendChild(nameLine);
+    var handle=document.createElement('span');handle.className='community-rank-handle';
+    handle.textContent='@'+String(item.username||'usuario').replace(/^@/,'');copy.appendChild(handle);
+    row.appendChild(copy);
+    var value=document.createElement('span');value.className='community-rank-value xp-rank-value';
     var level=document.createElement('span');level.className='xp-rank-level';
     level.textContent=xpText('levelShort',{n:item.level||1});
     var xp=document.createElement('strong');xp.className='xp-rank-xp';
@@ -1124,6 +1150,7 @@
         if(window.BETVPublicRoutes&&typeof window.BETVPublicRoutes.go==='function')window.BETVPublicRoutes.go(route);else location.assign(route);
       });
     }
+    applyRankBanner(row,item);
     return row;
   }
   function renderXpRanking(data){
@@ -1133,7 +1160,7 @@
     host.innerHTML='';
     var rows=data&&Array.isArray(data.ranking)?data.ranking:[];
     if(!rows.length){var empty=document.createElement('div');empty.className='community-ranking-empty';empty.textContent=xpText('rankEmpty');host.appendChild(empty);}
-    else rows.forEach(function(item){host.appendChild(xpRankRowNode(item,false));});
+    else {rows.forEach(function(item){host.appendChild(xpRankRowNode(item,false));});hydrateRankingAvatarRings(host);}
     if(!own)return;
     own.innerHTML='';
     var user=currentUser();
@@ -1143,7 +1170,7 @@
     own.hidden=false;
     if(data&&data.visible===false){own.className='community-ranking-own is-message';own.textContent=xpText('rankHidden');return;}
     if(!me||!me.position){own.className='community-ranking-own is-message';own.textContent=xpText('rankNone');return;}
-    own.className='community-ranking-own';
+    own.className='community-ranking-own xp-ranking-own-wrap';
     own.appendChild(xpRankRowNode(me,true));
   }
   async function refreshXpRanking(){
@@ -1162,17 +1189,15 @@
   function renderXpStat(){
     var node=document.getElementById('communityXpStat');if(!node)return;
     var X=window.BETVXP;var state=X&&X.state;
-    var strong=node.querySelector('strong');var small=node.querySelector('small');var bar=node.querySelector('.xp-stat-bar i');
+    var strong=node.querySelector('strong');var levelChip=node.querySelector('.community-xp-stat-level');
     if(!currentUser()||!state){
       if(strong)strong.textContent=currentUser()?'…':xpText('guestXp');
-      if(small)small.textContent='';if(bar)bar.style.width='0%';
+      if(levelChip)levelChip.textContent=xpText('levelShort',{n:1});
       return;
     }
-    var level=Number(state.level)||1,base=X.levelBase(level),next=X.levelNext(level);
-    var pct=Math.max(0,Math.min(100,Math.round(((Number(state.xp)||0)-base)/Math.max(1,next-base)*100)));
+    var level=Number(state.level)||1;
     if(strong)strong.textContent=xpText('xpAmount',{n:xpNumber(state.xp)});
-    if(small)small.textContent=xpText('level',{n:level})+' · '+xpText('toNext',{n:xpNumber(Math.max(0,next-(Number(state.xp)||0))),m:level+1});
-    if(bar)bar.style.width=pct+'%';
+    if(levelChip)levelChip.textContent=xpText('levelShort',{n:level});
   }
   function xpRankingVisible(){
     var panel=page&&page.querySelector('[data-community-panel="ranking"]');
@@ -1258,7 +1283,7 @@
       panels.ranking.appendChild(rankingSection);
       var stats=document.createElement('div');
       stats.className='community-ranking-stats';
-      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span></div><div class="community-ranking-stat community-xp-stat" id="communityXpStat"><span class="community-ranking-stat-label">'+xpText('yourXp')+'</span><strong class="is-xp">…</strong><small></small><div class="xp-bar xp-stat-bar"><i style="width:0%"></i></div></div>';
+      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span></div><div class="community-ranking-stat community-xp-stat" id="communityXpStat"><span class="community-ranking-stat-label">'+xpText('yourXp')+'</span><div class="community-xp-stat-value"><span class="community-xp-stat-level">Nv. 1</span><strong class="is-xp">…</strong></div></div>';
       rankingSection.insertBefore(stats,rankingSection.querySelector('.community-featured-head')||rankingSection.firstChild);
       var ownPosition=page.querySelector('#communityOwnProfile');
       var positionCard=stats.querySelector('.community-ranking-stat');
