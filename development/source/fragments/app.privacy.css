@@ -6106,3 +6106,29 @@ body.login-mode .login-brand img{
   background:#168cff!important;
   border-color:#168cff!important;
 }
+
+
+/* BETV: unified award-tag system across profiles, community and comments. */
+.community-award-tag,
+.profile-award-tag,
+.profile-page-award-tags .profile-award-tag,
+.detail-comment-award-tag {
+  box-sizing:border-box!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:22px!important;
+  height:22px!important;
+  padding:0 9px!important;
+  border-width:1px!important;
+  border-style:solid!important;
+  border-radius:7px!important;
+  font-family:inherit!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  letter-spacing:-.01em!important;
+  white-space:nowrap!important;
+  vertical-align:middle!important;
+  box-shadow:none!important;
+}
