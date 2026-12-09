@@ -932,7 +932,8 @@
   }
   function xpNextStoreReset(){
     var anchor=Date.parse('2027-01-11T00:00:00-03:00');
-    var cycle=Math.max(0,Math.floor((Date.now()-anchor)/(11*86400000)));
+    if(Date.now()<anchor)return anchor;
+    var cycle=Math.floor((Date.now()-anchor)/(11*86400000));
     return anchor+(cycle+1)*11*86400000;
   }
   function xpStoreCountdown(){
