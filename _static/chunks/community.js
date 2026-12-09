@@ -837,7 +837,7 @@
       '.community-xp-ranking .xp-rank-level{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 9px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.065));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);color:#d5eaff;font-size:10px;font-weight:850;white-space:nowrap}',
       '.community-xp-ranking .xp-rank-xp{font-size:13px;font-weight:850;color:#9bcfff;font-variant-numeric:tabular-nums}',
       '.community-xp-ranking .xp-ranking-own-wrap{margin-top:10px;padding:0;border:0;border-radius:18px;background:transparent;overflow:hidden}.community-xp-ranking .xp-ranking-own-wrap .xp-rank-row{border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden}',
-      '.community-xp-stat .community-xp-stat-value{display:flex;align-items:center;gap:9px;margin-top:12px}.community-xp-stat .community-xp-stat-level{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.055));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);color:#d5eaff;font-size:11px;font-weight:850;white-space:nowrap}.community-xp-stat strong.is-xp{font-size:20px;font-weight:900;color:#9bcfff;font-variant-numeric:tabular-nums}.community-xp-stat .xp-stat-bar,.community-xp-stat small{display:none!important}',
+      '.community-xp-stat .community-xp-stat-value{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}.community-xp-stat .community-xp-stat-level{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.055));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);color:#d5eaff;font-size:11px;font-weight:850;white-space:nowrap}.community-xp-stat strong.is-xp{font-size:20px;font-weight:900;color:#9bcfff;font-variant-numeric:tabular-nums}.community-xp-stat .community-xp-stat-position{display:block;flex-basis:100%;margin-top:1px;color:rgba(255,255,255,.62);font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}.community-xp-stat .xp-stat-bar,.community-xp-stat small{display:none!important}',
       '@media(max-width:760px){.community-xp-ranking .xp-rank-row{min-height:68px;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;padding:10px 11px}.community-xp-ranking .xp-rank-row .community-rank-avatar{width:38px;height:38px}.community-xp-ranking .xp-rank-row .community-rank-number{font-size:12px}.community-xp-ranking .xp-rank-row .community-rank-name-line{gap:5px}.community-xp-ranking .xp-rank-row .community-rank-name-line strong{font-size:12px}.community-xp-ranking .xp-rank-row .community-rank-handle{font-size:10px}.community-xp-ranking .xp-rank-value{gap:6px}.community-xp-ranking .xp-rank-level{min-height:25px;padding:3px 7px;font-size:9px}.community-xp-ranking .xp-rank-xp{font-size:11px}.community-xp-stat .community-xp-stat-value{gap:6px}.community-xp-stat .community-xp-stat-level{min-height:25px;padding:4px 7px;font-size:9px}.community-xp-stat strong.is-xp{font-size:16px}}',
       '.xp-summary-copy{min-width:0;display:flex;flex-direction:column;gap:7px}',
       '.xp-summary-copy strong{font-size:24px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}',
@@ -1218,6 +1218,7 @@
       if(token!==xpUi.rankingToken)return;
       xpUi.rankingData=data||{ranking:[],me:null,visible:true};
       renderXpRanking(xpUi.rankingData);
+      renderXpStat();
     }catch(_){
       if(token!==xpUi.rankingToken)return;
       renderXpRanking({ranking:[],me:null,visible:true});
@@ -1227,14 +1228,18 @@
     var node=document.getElementById('communityXpStat');if(!node)return;
     var X=window.BETVXP;var state=X&&X.state;
     var strong=node.querySelector('strong');var levelChip=node.querySelector('.community-xp-stat-level');
+    var position=node.querySelector('.community-xp-stat-position');
     if(!currentUser()||!state){
       if(strong)strong.textContent=currentUser()?'…':xpText('guestXp');
       if(levelChip)levelChip.textContent=xpText('levelShort',{n:1});
+      if(position)position.textContent='#—';
       return;
     }
     var level=Number(state.level)||1;
     if(strong)strong.textContent=xpText('xpAmount',{n:xpNumber(state.xp)});
     if(levelChip)levelChip.textContent=xpText('levelShort',{n:level});
+    var me=xpUi.rankingData&&xpUi.rankingData.me;
+    if(position)position.textContent=me&&Number(me.position)>0?'#'+String(me.position):'#—';
   }
   function xpRankingVisible(){
     var panel=page&&page.querySelector('[data-community-panel="ranking"]');
@@ -1320,7 +1325,7 @@
       panels.ranking.appendChild(rankingSection);
       var stats=document.createElement('div');
       stats.className='community-ranking-stats';
-      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span></div><div class="community-ranking-stat community-xp-stat" id="communityXpStat"><span class="community-ranking-stat-label">'+xpText('yourXp')+'</span><div class="community-xp-stat-value"><span class="community-xp-stat-level">Nv. 1</span><strong class="is-xp">…</strong></div></div>';
+      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span></div><div class="community-ranking-stat community-xp-stat" id="communityXpStat"><span class="community-ranking-stat-label">'+xpText('yourXp')+'</span><div class="community-xp-stat-value"><span class="community-xp-stat-level">Nv. 1</span><strong class="is-xp">…</strong><span class="community-xp-stat-position">#—</span></div></div>';
       rankingSection.insertBefore(stats,rankingSection.querySelector('.community-featured-head')||rankingSection.firstChild);
       var ownPosition=page.querySelector('#communityOwnProfile');
       var positionCard=stats.querySelector('.community-ranking-stat');
