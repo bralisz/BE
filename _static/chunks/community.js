@@ -868,6 +868,7 @@
       '.xp-bonus.is-done .xp-mission-icon{background:rgba(48,209,88,.15);color:#63df8b}',
       '.xp-bonus strong{display:block;font-size:14px;font-weight:750;letter-spacing:-.01em}.xp-bonus span.xp-sub{display:block;margin-top:3px;font-size:12px;color:rgba(255,255,255,.58)}',
       '.xp-tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px}',
+      '.xp-tags{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1320px;width:100%;margin-inline:auto;justify-content:center}',
       '.xp-tag-card{position:relative;display:flex;flex-direction:column;gap:13px;padding:16px;border:1px solid rgba(255,255,255,.11);border-radius:18px;background:rgba(8,10,16,.45);overflow:hidden;transition:border-color .2s,transform .2s}',
       '.xp-tag-card.is-owned{border-color:rgba(52,199,89,.35)}',
       '.xp-tag-card.is-ready{border-color:rgba(255,204,0,.55);box-shadow:0 0 0 1px rgba(255,204,0,.15),0 12px 30px rgba(255,204,0,.08)}',
@@ -926,16 +927,13 @@
     return out;
   }
   function xpStoreCycle(){
-    var p=xpStoreLocalParts();
-    var months=(p.year-2026)*12+(p.month-12);
-    return Math.max(0,months-(p.day<11?1:0));
+    var anchor=Date.parse('2027-01-11T00:00:00-03:00');
+    return Math.max(0,Math.floor((Date.now()-anchor)/(11*86400000)));
   }
   function xpNextStoreReset(){
-    var p=xpStoreLocalParts(),year=p.year,month=p.month;
-    var beforeFirstReset=year<2027||(year===2027&&month===1&&p.day<11);
-    if(beforeFirstReset){year=2027;month=1;}
-    else if(p.day>=11){month+=1;if(month>12){month=1;year+=1;}}
-    return new Date(year+'-'+String(month).padStart(2,'0')+'-11T00:00:00-03:00').getTime();
+    var anchor=Date.parse('2027-01-11T00:00:00-03:00');
+    var cycle=Math.max(0,Math.floor((Date.now()-anchor)/(11*86400000)));
+    return anchor+(cycle+1)*11*86400000;
   }
   function xpStoreCountdown(){
     var seconds=Math.max(0,Math.ceil((xpNextStoreReset()-Date.now())/1000));
