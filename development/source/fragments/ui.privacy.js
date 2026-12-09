@@ -3,19 +3,26 @@
 
   
   var field = document.getElementById('particles');
-  var COUNT = window.innerWidth < 600 ? 14 : 26;
-  for (var i = 0; i < COUNT; i++){
-    var p = document.createElement('div');
-    p.className = 'particle';
-    var size = 1 + Math.random() * 2.2;
-    p.style.width = size + 'px';
-    p.style.height = size + 'px';
-    p.style.left = Math.random() * 100 + 'vw';
-    p.style.bottom = (-10 - Math.random() * 20) + 'vh';
-    var dur = 14 + Math.random() * 18;
-    p.style.animationDuration = dur + 's';
-    p.style.animationDelay = (-Math.random() * dur) + 's';
-    field.appendChild(p);
+  // Keep the ambient effect lightweight on every screen size.
+  var COUNT = window.innerWidth < 600 ? 6 : 7;
+  if (field) {
+    for (var i = 0; i < COUNT; i++){
+      var p = document.createElement('div');
+      p.className = 'particle';
+      var size = 1 + Math.random() * 2.2;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.bottom = (-10 - Math.random() * 20) + 'vh';
+      var dur = 14 + Math.random() * 18;
+      p.style.animationDuration = dur + 's';
+      p.style.animationDelay = (-Math.random() * dur) + 's';
+      field.appendChild(p);
+    }
+    // CSS animations do not need to keep running in a background tab.
+    var syncParticleVisibility = function(){field.classList.toggle('is-paused', document.hidden);};
+    syncParticleVisibility();
+    document.addEventListener('visibilitychange', syncParticleVisibility);
   }
 
   var topbar = document.getElementById('topbar');
