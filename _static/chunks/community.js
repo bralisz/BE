@@ -1337,12 +1337,52 @@
         positionCard.appendChild(ownPosition);
         ownPosition.hidden=false;
       }
+      var switchNav=document.createElement('div');
+      switchNav.className='community-ranking-switch';
+      switchNav.setAttribute('role','tablist');
+      switchNav.setAttribute('aria-label',xpText('rankTitle'));
+      switchNav.innerHTML='<button type="button" class="community-ranking-switch-btn is-active" role="tab" aria-selected="true" data-ranking-view="xp">Ranking de XP</button><button type="button" class="community-ranking-switch-btn" role="tab" aria-selected="false" data-ranking-view="profiles">Perfis em destaque</button>';
+      stats.insertAdjacentElement('afterend',switchNav);
+      var rankingContent=document.createElement('div');
+      rankingContent.className='community-ranking-switch-content';
+      switchNav.insertAdjacentElement('afterend',rankingContent);
+      var featuredHead=rankingSection.querySelector('.community-featured-head');
+      var featuredWrap=rankingSection.querySelector('.community-ranking-wrap');
+      var featuredPanel=document.createElement('div');
+      featuredPanel.className='community-ranking-view community-ranking-view-profiles';
+      featuredPanel.dataset.rankingPanel='profiles';
+      featuredPanel.hidden=true;
+      if(featuredHead)featuredPanel.appendChild(featuredHead);
+      if(featuredWrap)featuredPanel.appendChild(featuredWrap);
+      rankingContent.appendChild(featuredPanel);
       var xpRankSection=document.createElement('section');
-      xpRankSection.className='community-section community-xp-ranking';
+      xpRankSection.className='community-section community-xp-ranking community-ranking-view community-ranking-view-xp';
       xpRankSection.id='communityXpRankingSection';
+      xpRankSection.dataset.rankingPanel='xp';
       xpRankSection.innerHTML='<div class="community-section-head community-featured-head"><div class="community-section-title"><h2>'+xpText('rankTitle')+'</h2><p class="community-section-subtitle">'+xpText('rankSub')+'</p></div></div><div class="community-ranking-wrap"><div class="community-ranking-card" id="communityXpRanking"></div><div class="community-ranking-own" id="communityXpOwn" hidden></div></div>';
-      panels.ranking.appendChild(xpRankSection);
-      ensureXpStyle();renderXpStat();
+      rankingContent.appendChild(xpRankSection);
+      switchNav.addEventListener('click',function(event){
+        var button=event.target.closest('[data-ranking-view]');
+        if(!button)return;
+        var selected=button.dataset.rankingView;
+        switchNav.querySelectorAll('[data-ranking-view]').forEach(function(item){
+          var active=item===button;
+          item.classList.toggle('is-active',active);
+          item.setAttribute('aria-selected',active?'true':'false');
+        });
+        rankingContent.querySelectorAll('[data-ranking-panel]').forEach(function(panel){
+          panel.hidden=panel.dataset.rankingPanel!==selected;
+        });
+        if(selected==='xp')refreshXpRanking();
+        else refreshCommunity(false);
+      });
+      ensureXpStyle();renderXpStat();refreshXpRanking();
+      if(!document.getElementById('communityRankingSwitchStyle')){
+        var switchStyle=document.createElement('style');
+        switchStyle.id='communityRankingSwitchStyle';
+        switchStyle.textContent='.community-ranking-switch{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;margin:0 0 18px;padding:4px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}.community-ranking-switch-btn{appearance:none;border:0;border-radius:10px;padding:9px 14px;background:transparent;color:rgba(255,255,255,.62);font:650 12px/1.2 inherit;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}.community-ranking-switch-btn.is-active{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.14)}.community-ranking-view[hidden]{display:none!important}.community-ranking-switch-content>.community-ranking-view{min-width:0}@media(max-width:600px){.community-ranking-switch{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px;margin-bottom:15px}.community-ranking-switch-btn{padding:10px 8px;font-size:11px;white-space:nowrap}}@media(prefers-reduced-motion:reduce){.community-ranking-switch-btn{transition:none}}';
+        document.head.appendChild(switchStyle);
+      }
     }
     var xpHubHost=document.createElement('div');
     xpHubHost.className='xp-hub';
