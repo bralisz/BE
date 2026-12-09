@@ -966,5 +966,9 @@
   "A Watch Party permite assistir junto com outros fãs. Quem comprou o acesso pode enviar um presente +1. A outra pessoa recebe uma notificação e escolhe aceitar ou recusar; o acesso só é liberado após a aceitação.": "Watch Party lets you watch with other fans. If you bought access, you can send a +1 gift. The recipient can accept or decline the notification. Their access starts once they accept.",
   "7. Watch Party e pagamentos": "7. Watch Party and payments",
   "O acesso à Watch Party é oferecido mediante pagamento único, com moeda e preço apresentados antes da compra. O acesso só é ativado após confirmação pelo provedor de pagamento escolhido, Stripe ou Mercado Pago (Pix no Brasil), conforme disponibilidade.": "Watch Party access requires a one-time payment. The price and currency appear before purchase. Access starts once the selected payment provider, Stripe or Mercado Pago (Pix in Brazil), confirms payment. Provider availability may vary.",
-  "Compradores elegíveis podem enviar um presente +1 a outro fã; o destinatário precisa aceitar a notificação para ter acesso. Informações de transações realizadas anteriormente permanecem preservadas quando exigidas para cumprimento de obrigações legais.": "Eligible buyers can send a +1 gift to another fan, who must accept the notification to gain access. We retain records of past transactions when required by law."
+  "Compradores elegíveis podem enviar um presente +1 a outro fã; o destinatário precisa aceitar a notificação para ter acesso. Informações de transações realizadas anteriormente permanecem preservadas quando exigidas para cumprimento de obrigações legais.": "Eligible buyers can send a +1 gift to another fan, who must accept the notification to gain access. We retain records of past transactions when required by law.",
+  "Banner da comunidade": "Community banner",
+  "Ver posts anteriores": "View previous posts",
+  "Posts recentes do Instagram": "Recent Instagram posts",
+  "Ver mais posts": "View more posts"
 }
