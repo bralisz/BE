@@ -231,6 +231,7 @@
 
   // ---------------------------------------------------------------- backend
   function currentUser() { return window.beBackend && window.beBackend.auth ? window.beBackend.auth.currentUser : null; }
+  function userTimezone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'; } catch (_) { return 'America/Sao_Paulo'; } }
   async function getClient() {
     try { if (window.beBackend && window.beBackend.ready) await window.beBackend.ready; } catch (_) {}
     const client = window.beBackend && window.beBackend.client;
@@ -326,7 +327,7 @@
   function sync() {
     if (!currentUser()) { state = null; emit(); return Promise.resolve(null); }
     if (syncing) { syncAgain = true; return syncing; }
-    syncing = rpc('betv_xp_sync').then(data => {
+    syncing = rpc('betv_xp_sync', {p_timezone: userTimezone()}).then(data => {
       if (!data || typeof data !== 'object') return state;
       state = data;
       lastSyncAt = Date.now();
@@ -351,7 +352,7 @@
     if (reported.has(cacheKey)) return Promise.resolve(false);
     reported.add(cacheKey);
     if (reported.size > 400) reported.clear();
-    return rpc('betv_xp_report', {p_kind: kind, p_ref: String(ref || '')}).then(() => { schedule(500); return true; }).catch(() => { reported.delete(cacheKey); return false; });
+    return rpc('betv_xp_report', {p_kind: kind, p_ref: String(ref || ''), p_timezone: userTimezone()}).then(() => { schedule(500); return true; }).catch(() => { reported.delete(cacheKey); return false; });
   }
   async function unlockTag(tag) {
     const data = await rpc('betv_xp_unlock_tag', {p_tag: tag});
