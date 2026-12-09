@@ -5,16 +5,16 @@
   var field = document.getElementById('particles');
   var COUNT = window.innerWidth < 600 ? 14 : 26;
   for (var i = 0; i < COUNT; i++){
-      var p = document.createElement('div');
-      p.className = 'particle';
-      var size = 1 + Math.random() * 2.2;
-      p.style.width = size + 'px';
-      p.style.height = size + 'px';
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.bottom = (-10 - Math.random() * 20) + 'vh';
-      var dur = 14 + Math.random() * 18;
-      p.style.animationDuration = dur + 's';
-      p.style.animationDelay = (-Math.random() * dur) + 's';
+    var p = document.createElement('div');
+    p.className = 'particle';
+    var size = 1 + Math.random() * 2.2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.bottom = (-10 - Math.random() * 20) + 'vh';
+    var dur = 14 + Math.random() * 18;
+    p.style.animationDuration = dur + 's';
+    p.style.animationDelay = (-Math.random() * dur) + 's';
     field.appendChild(p);
   }
 
