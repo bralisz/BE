@@ -6132,9 +6132,3 @@ body.login-mode .login-brand img{
   vertical-align:middle!important;
   box-shadow:none!important;
 }
-
-
-/* Lightweight ambient particles: limit work on desktop, tablet and mobile. */
-.particle{filter:none!important;}
-.particles.is-paused .particle{animation-play-state:paused!important;}
-@media(prefers-reduced-motion:reduce){.particles{display:none!important;}}
