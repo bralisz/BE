@@ -932,7 +932,9 @@
   }
   function xpNextStoreReset(){
     var p=xpStoreLocalParts(),year=p.year,month=p.month;
-    if(p.day>=11){month+=1;if(month>12){month=1;year+=1;}}
+    var beforeFirstReset=year<2027||(year===2027&&month===1&&p.day<11);
+    if(beforeFirstReset){year=2027;month=1;}
+    else if(p.day>=11){month+=1;if(month>12){month=1;year+=1;}}
     return new Date(year+'-'+String(month).padStart(2,'0')+'-11T00:00:00-03:00').getTime();
   }
   function xpStoreCountdown(){
