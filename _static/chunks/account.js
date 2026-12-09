@@ -2472,7 +2472,7 @@ const userDropdown=document.getElementById('userDropdown');
 
     function normalizeProfileCommunityTag(value){
       var normalized=String(value||'').trim().toLowerCase();
-      return normalized==='avocado'||normalized==='eyelash'||normalized==='blohsh'||normalized==='billie_fan'||normalized==='boaf'||normalized==='happier_than_ever'?normalized:'';
+      return normalized==='avocado'||normalized==='eyelash'||normalized==='blohsh'||normalized==='billie_fan'||normalized==='boaf'||normalized==='happier_than_ever'||(window.BETVXP&&window.BETVXP.isTag&&window.BETVXP.isTag(normalized))?normalized:'';
     }
     function profileCommunityTagMeta(value){
       var tag=normalizeProfileCommunityTag(value);
@@ -2482,6 +2482,7 @@ const userDropdown=document.getElementById('userDropdown');
       if(tag==='billie_fan')return {label:localizedProfileText('Fã da Billie'),className:'is-billie-fan'};
       if(tag==='boaf')return {label:'BOAF',className:'is-boaf'};
       if(tag==='happier_than_ever')return {label:'Happier Than Ever',className:'is-happier-than-ever'};
+      if(window.BETVXP&&window.BETVXP.tagMeta){var xpMeta=window.BETVXP.tagMeta(tag);if(xpMeta)return {label:xpMeta.label,className:xpMeta.className};}
       return null;
     }
     function renderProfileAwardTags(profile){
