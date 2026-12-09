@@ -152,7 +152,7 @@
     {key:'what_was_i_made_for', label:'What Was I Made For?', xp:8000, days:30},
     {key:'lamour_de_ma_vie', label:"L'Amour de Ma Vie", xp:11000, days:40},
     {key:'nda', label:'NDA', xp:12500, days:16},
-    {key:'happier_than_ever', label:'Happier Than Ever', xp:14500, days:18},
+    {key:'the_diner', label:'The Diner', xp:14500, days:18},
     {key:'your_power', label:'Your Power', xp:16500, days:20},
     {key:'everything_i_wanted', label:'everything i wanted', xp:18500, days:22}
   ];
@@ -180,7 +180,7 @@
       ['what-was-i-made-for', '#ffb0d1', 'linear-gradient(135deg,#3d0f26,#7a1c4b)', 'rgba(255,176,209,.48)'],
       ['lamour-de-ma-vie', '#ffe2c4', 'linear-gradient(135deg,#3a0610,#7d1022 55%,#b3541f)', 'rgba(255,226,196,.55)'],
       ['nda', '#c7d6ff', 'linear-gradient(135deg,#101a38,#263d78)', 'rgba(160,184,255,.48)'],
-      ['happier-than-ever', '#ffd3a1', 'linear-gradient(135deg,#3b2411,#79502b)', 'rgba(255,211,161,.48)'],
+      ['the-diner', '#d5e5ff', 'linear-gradient(135deg,#101c32,#29476b)', 'rgba(170,205,255,.48)'],
       ['your-power', '#b8e6ff', 'linear-gradient(135deg,#102b3c,#1c5870)', 'rgba(184,230,255,.48)'],
       ['everything-i-wanted', '#e2c8ff', 'linear-gradient(135deg,#25143e,#513178)', 'rgba(226,200,255,.48)']
     ];
