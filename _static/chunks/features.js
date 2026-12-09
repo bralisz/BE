@@ -251,19 +251,19 @@
     if (document.getElementById('betvXpToastStyle')) return;
     const style = document.createElement('style');
     style.id = 'betvXpToastStyle';
-    style.textContent = '.betv-xp-toasts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;display:flex;flex-direction:column;gap:8px;width:min(92vw,380px);pointer-events:none}'
-      + '@media(max-width:760px){.betv-xp-toasts{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}'
-      + '.betv-xp-toast{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;background:rgba(22,24,30,.94);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.12);color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:betvXpToastIn .34s cubic-bezier(.2,.9,.3,1.15) both}'
+    style.textContent = '.betv-xp-toasts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483000;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px);pointer-events:none}'
+      + '@media(max-width:760px){.betv-xp-toasts{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(94vw,420px)}}'
+      + '.betv-xp-toast{width:100%;min-height:82px;padding:11px 10px;border-radius:18px;display:grid;grid-template-columns:40px minmax(0,1fr) 24px;align-items:center;gap:11px;background:rgba(22,24,30,.96);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.12);color:#fff;box-shadow:0 14px 40px rgba(0,0,0,.45);animation:betvXpToastIn .34s cubic-bezier(.2,.9,.3,1.15) both}'
       + '.betv-xp-toast.is-out{animation:betvXpToastOut .24s ease both}'
-      + '.betv-xp-toast-icon{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(52,199,89,.16);color:#34c759}'
-      + '.betv-xp-toast.is-bonus .betv-xp-toast-icon{background:rgba(255,204,0,.16);color:#ffcc00}'
+      + '.betv-xp-toast-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:rgba(41,151,255,.14);color:#5eacff}'
+      + '.betv-xp-toast.is-bonus .betv-xp-toast-icon{background:rgba(255,204,0,.14);color:#ffcc33}'
       + '.betv-xp-toast.is-level .betv-xp-toast-icon{background:rgba(10,132,255,.18);color:#4aa3ff}'
-      + '.betv-xp-toast-icon svg{width:19px;height:19px}'
-      + '.betv-xp-toast-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}'
-      + '.betv-xp-toast-copy strong{font-size:13.5px;font-weight:800;line-height:1.2}'
-      + '.betv-xp-toast-copy small{font-size:12px;line-height:1.25;color:rgba(255,255,255,.66);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-      + '.betv-xp-toast-xp{flex:none;font-size:13px;font-weight:850;color:#34c759;font-variant-numeric:tabular-nums}'
-      + '.betv-xp-toast.is-bonus .betv-xp-toast-xp{color:#ffcc00}'
+      + '.betv-xp-toast-icon svg{width:23px;height:23px}'
+      + '.betv-xp-toast-copy{min-width:0;display:grid;gap:3px}'
+      + '.betv-xp-toast-copy strong{overflow:hidden;color:#f5f5f7;font-size:14px;font-weight:800;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}'
+      + '.betv-xp-toast-copy small{display:-webkit-box;overflow:hidden;color:#a1a1a6;font-size:12px;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:2}'
+      + '.betv-xp-toast-arrow{width:24px;height:24px;display:grid;place-items:center;color:#636366}'
+      + '.betv-xp-toast-arrow svg{width:16px;height:16px}'
       + '@keyframes betvXpToastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}'
       + '@keyframes betvXpToastOut{to{opacity:0;transform:translateY(8px) scale(.97)}}'
       + '@media(prefers-reduced-motion:reduce){.betv-xp-toast,.betv-xp-toast.is-out{animation:none}}';
@@ -290,9 +290,11 @@
     const icon = document.createElement('span'); icon.className = 'betv-xp-toast-icon'; icon.innerHTML = TOAST_ICONS[tone || 'done'] || TOAST_ICONS.done;
     const copy = document.createElement('span'); copy.className = 'betv-xp-toast-copy';
     const strong = document.createElement('strong'); strong.textContent = title; copy.appendChild(strong);
-    if (sub) { const small = document.createElement('small'); small.textContent = sub; copy.appendChild(small); }
-    node.appendChild(icon); node.appendChild(copy);
-    if (xpLabel) { const amount = document.createElement('span'); amount.className = 'betv-xp-toast-xp'; amount.textContent = xpLabel; node.appendChild(amount); }
+    const detail = [sub, xpLabel].filter(Boolean).join(' · ');
+    if (detail) { const small = document.createElement('small'); small.textContent = detail; copy.appendChild(small); }
+    const arrow = document.createElement('span'); arrow.className = 'betv-xp-toast-arrow'; arrow.setAttribute('aria-hidden','true');
+    arrow.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
+    node.appendChild(icon); node.appendChild(copy); node.appendChild(arrow);
     toastHost.appendChild(node);
     setTimeout(() => { node.classList.add('is-out'); setTimeout(() => node.remove(), 260); }, 4600);
   }
