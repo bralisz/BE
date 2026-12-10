@@ -1043,7 +1043,7 @@
     if(done)side+='<span class="xp-check" aria-hidden="true">'+xpIcon('check',16)+'</span>';
     else if(m.kind!=='store')side+='<button type="button" class="xp-go" data-xp-go="'+xpEscape(m.kind)+'">'+xpEscape(m.kind==='share'?xpText('share'):xpText('go'))+xpIcon('chevron',14)+'</button>';
     return '<li class="xp-mission'+(done?' is-done':'')+'" data-kind="'+xpEscape(m.kind)+'" data-mission="'+xpEscape(m.key)+'">'
-      +'<span class="xp-mission-icon" role="img" aria-label="'+xpEscape(X&&X.text?X.text(done?'missionDone':'missionPending'):(done?'Mission completed':'Mission in progress'))+'">'+xpIcon(m.kind==='bonus'?'bonus':m.kind,21)+'</span>'
+      +'<span class="xp-mission-icon" role="img" aria-label="'+xpEscape(X&&X.text?X.text(done?'missionDone':'missionPending'):(done?'Mission completed':'Mission in progress'))+'">'+xpIcon(m.kind==='bonus'?'bonus':m.kind==='play_featured'?'play':m.kind,21)+'</span>'
       +'<span class="xp-mission-copy"><span class="xp-mission-title notranslate" translate="no">'+xpEscape(title)+'</span>'
       +'<span class="xp-mission-progress"><span class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+(Number(m.target)||1)+'" aria-valuenow="'+(Number(m.progress)||0)+'"><i style="width:'+pct+'%"></i></span><small>'+(Number(m.progress)||0)+'/'+(Number(m.target)||1)+'</small></span></span>'
       +'<span class="xp-mission-side">'+side+'</span></li>';
@@ -1155,6 +1155,11 @@
     if(kind==='community'||kind==='profile_like'||kind==='follow'){tab('community');return;}
     if(kind==='ranking'){tab('ranking');return;}
     if(kind==='share'){xpShareProfile();return;}
+    if(kind==='play_featured'){
+      var featuredPath='/entrevista/a-mesma-entrevista-no-decimo-ano';
+      var featuredUrl=window.BETVLocaleURL?window.BETVLocaleURL(featuredPath):('/pt-br'+featuredPath);
+      location.assign(featuredUrl);return;
+    }
     // play, view, save, comment, comment_like: leva para o catálogo
     tab('home');
     try{closeCommunity(true,'home');}catch(_){}
