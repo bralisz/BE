@@ -7,13 +7,13 @@
  const user=()=>window.beBackend?.auth?.currentUser;
  const locale=()=>String(window.BETVLocale?.slug||'pt-br').toLowerCase();
  const words={
-  'pt-br':['Último conteúdo assistido','Privacidade','Mostrar meu último conteúdo reproduzido','Outras pessoas poderão ver seu último conteúdo reproduzido, inclusive álbuns e singles. Desative para manter isso privado.','Salvando…','Preferência salva.','Não foi possível salvar sua preferência.','Filme','Série','Vídeo','Assistiu por último','Álbum','Single'],
+  'pt-br':['Último conteúdo assistido','Privacidade','Mostrar meu último conteúdo reproduzido','Outras pessoas poderão ver seu último conteúdo reproduzido, inclusive álbuns e singles. Desative para manter isso privado.','Salvando…','Preferência salva.','Não foi possível salvar sua preferência.','Filme','Série','Vídeo','Visto por último','Álbum','Single'],
   'en-us':['Last watched','Privacy','Show my last played content','Others can see your last played content, including albums and singles. Turn this off to keep it private.','Saving…','Preference saved.','Could not save your preference.','Movie','Series','Video','Last watched','Album','Single'],
-  es:['Último contenido visto','Privacidad','Mostrar mi último contenido reproducido','Otras personas podrán ver tu último contenido reproducido, incluidos álbumes y singles. Desactívalo para mantenerlo privado.','Guardando…','Preferencia guardada.','No se pudo guardar.','Película','Serie','Vídeo','Último contenido visto','Álbum','Single'],
+  es:['Último contenido visto','Privacidad','Mostrar mi último contenido reproducido','Otras personas podrán ver tu último contenido reproducido, incluidos álbumes y singles. Desactívalo para mantenerlo privado.','Guardando…','Preferencia guardada.','No se pudo guardar.','Película','Serie','Vídeo','Visto por última vez','Álbum','Single'],
   fr:['Dernier contenu regardé','Confidentialité','Afficher mon dernier contenu lu','Les autres peuvent voir votre dernier contenu lancé, y compris les albums et singles. Désactivez pour garder cette activité privée.','Enregistrement…','Préférence enregistrée.','Enregistrement impossible.','Film','Série','Vidéo','Dernier visionnage','Album','Single'],
-  it:['Ultimo contenuto visto','Privacy','Mostra il mio ultimo contenuto riprodotto','Gli altri possono vedere il tuo ultimo contenuto riprodotto, inclusi album e singoli. Disattiva per mantenere privata l’attività.','Salvataggio…','Preferenza salvata.','Impossibile salvare.','Film','Serie','Video','Ultimo contenuto visto','Album','Singolo']
+  it:['Ultimo contenuto visto','Privacy','Mostra il mio ultimo contenuto riprodotto','Gli altri possono vedere il tuo ultimo contenuto riprodotto, inclusi album e singoli. Disattiva per mantenere privata l’attività.','Salvataggio…','Preferenza salvata.','Impossibile salvare.','Film','Serie','Video','Ultima visualizzazione','Album','Singolo']
  };
- const t=i=>(words[locale()]||words['pt-br'])[i];
+ const t=i=>(words[locale()]||words[locale().split('-')[0]]||words['pt-br'])[i];
  let card=null,displayed=null,request=0,queued=false,settingsRequest=0,displayedKey='',renderedKey='';
  const cache=new Map(),TTL=90000;
  let watchWrites=Promise.resolve();
@@ -27,7 +27,8 @@
   const hero=document.querySelector('#profilePage .profile-page-hero');
   if(!favorites)return;
   const desktop=window.matchMedia('(min-width:761px)').matches&&Boolean(hero);
-  const row=desktop?null:$('profilePageActionsRow');
+  const copy=desktop?null:document.querySelector('#profilePage .profile-page-copy');
+  const row=desktop||copy?null:$('profilePageActionsRow');
   const parent=desktop?hero:favorites.parentElement;
   if(!card||!card.isConnected){
    card=document.createElement('section');card.id='profileRecentWatchCard';card.className='profile-recent-watch-card';
@@ -36,8 +37,11 @@
   card.setAttribute('aria-label',t(0));
   if(desktop){
    if(card.parentElement!==parent)parent.appendChild(card);
+  }else if(copy){
+   // Mobile: compact card on the right of the "likes received" line, label above it.
+   if(card.parentElement!==copy||copy.lastElementChild!==card)copy.appendChild(card);
   }else if(row){
-   // Mobile: compact pill at the start of the action row, beside Share.
+   // Fallback: compact pill at the start of the action row, beside Share.
    if(card.parentElement!==row||row.firstElementChild!==card)row.prepend(card);
   }else if(card.nextElementSibling!==favorites||card.parentElement!==parent){
    favorites.before(card);

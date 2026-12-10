@@ -31,7 +31,7 @@ const source=fs.readFileSync('assets/js/profile-activity.js','utf8');
   assert.equal(card.querySelector('.profile-recent-watch-title').textContent,'New film','update before server resolves');
   assert.equal(card.querySelector('.profile-recent-watch-tag').textContent,'Filme');
   assert(card.querySelector('img'));assert(!card.querySelector('.profile-recent-watch-head'));
-  for(const [slug,label] of [['pt-br','Assistiu por último'],['en-us','Last watched'],['es','Último contenido visto'],['fr','Dernier visionnage'],['it','Ultimo contenuto visto']]){
+  for(const [slug,label] of [['pt-br','Visto por último'],['en-us','Last watched'],['es','Visto por última vez'],['es-419','Visto por última vez'],['fr','Dernier visionnage'],['it','Ultima visualizzazione']]){
    w.BETVLocale={slug};w.dispatchEvent(new w.Event('be:i18n-ready'));
    assert.equal(card.firstElementChild.textContent,label);
    assert.equal(card.firstElementChild.tagName,'H2');
