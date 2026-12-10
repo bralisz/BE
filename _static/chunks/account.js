@@ -2496,18 +2496,18 @@ const userDropdown=document.getElementById('userDropdown');
 
     function normalizeProfileCommunityTag(value){
       var normalized=String(value||'').trim().toLowerCase();
-      return normalized==='avocado'||normalized==='eyelash'||normalized==='blohsh'||normalized==='billie_fan'||normalized==='boaf'||normalized==='happier_than_ever'||(window.BETVXP&&window.BETVXP.isTag&&window.BETVXP.isTag(normalized))?normalized:'';
+      return ['avocado','eyelash','blohsh','billie_fan','boaf','happier_than_ever','ocean_eyes','bellyache','bad_guy','lovely','lunch','chihiro','what_was_i_made_for','lamour_de_ma_vie','nda','the_diner','your_power','everything_i_wanted'].indexOf(normalized)!==-1?normalized:'';
     }
     function profileCommunityTagMeta(value){
       var tag=normalizeProfileCommunityTag(value);
-      if(tag==='avocado')return {label:'Avocado',className:'is-avocado'};
-      if(tag==='eyelash')return {label:'Eyelash',className:'is-eyelash'};
-      if(tag==='blohsh')return {label:'Blohsh',className:'is-blohsh'};
-      if(tag==='billie_fan')return {label:localizedProfileText('Fã da Billie'),className:'is-billie-fan'};
-      if(tag==='boaf')return {label:'BOAF',className:'is-boaf'};
-      if(tag==='happier_than_ever')return {label:'Happier Than Ever',className:'is-happier-than-ever'};
-      if(window.BETVXP&&window.BETVXP.tagMeta){var xpMeta=window.BETVXP.tagMeta(tag);if(xpMeta)return {label:xpMeta.label,className:xpMeta.className};}
-      return null;
+      var labels={
+        avocado:'Avocado',eyelash:'Eyelash',blohsh:'Blohsh',billie_fan:localizedProfileText('Fã da Billie'),
+        boaf:'BOAF',happier_than_ever:'Happier Than Ever',ocean_eyes:'Ocean Eyes',bellyache:'Bellyache',
+        bad_guy:'Bad Guy',lovely:'Lovely',lunch:'Lunch',chihiro:'Chihiro',
+        what_was_i_made_for:'What Was I Made For?',lamour_de_ma_vie:"L'Amour de Ma Vie",
+        nda:'NDA',the_diner:'The Diner',your_power:'Your Power',everything_i_wanted:'everything i wanted'
+      };
+      return tag?{label:labels[tag],className:'is-'+tag.replace(/_/g,'-')}:null;
     }
     function renderProfileAwardTags(profile){
       if(!profilePageAwardTags)return;
