@@ -1,4 +1,7 @@
--- Restore the featured-video mission in the Dec 10 daily rotation.
+-- Allow a sixth daily mission for the featured video.
+alter table public.betv_xp_missions drop constraint if exists betv_xp_missions_slot_check;
+alter table public.betv_xp_missions add constraint betv_xp_missions_slot_check check (slot >= 1 and slot <= 6);
+
 insert into public.betv_xp_missions (key,slot,kind,target,xp,active)
 values ('play_featured_interview',6,'play_featured',1,40,true)
 on conflict (key) do update
