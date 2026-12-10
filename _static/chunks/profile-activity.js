@@ -27,6 +27,7 @@
   const hero=document.querySelector('#profilePage .profile-page-hero');
   if(!favorites)return;
   const desktop=window.matchMedia('(min-width:761px)').matches&&Boolean(hero);
+  const row=desktop?null:$('profilePageActionsRow');
   const parent=desktop?hero:favorites.parentElement;
   if(!card||!card.isConnected){
    card=document.createElement('section');card.id='profileRecentWatchCard';card.className='profile-recent-watch-card';
@@ -35,6 +36,9 @@
   card.setAttribute('aria-label',t(0));
   if(desktop){
    if(card.parentElement!==parent)parent.appendChild(card);
+  }else if(row){
+   // Mobile: compact pill at the start of the action row, beside Share.
+   if(card.parentElement!==row||row.firstElementChild!==card)row.prepend(card);
   }else if(card.nextElementSibling!==favorites||card.parentElement!==parent){
    favorites.before(card);
   }
