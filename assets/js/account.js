@@ -2511,19 +2511,14 @@ const userDropdown=document.getElementById('userDropdown');
     }
     function renderProfileAwardTags(profile){
       if(!profilePageAwardTags)return;
-      var owned=ownedProfileCommunityTags(profile||{});
       var active=profile&&(profile.communityTag||profile.community_tag)||'';
       if(isOwnProfileView()&&auth.currentUser&&auth.currentUser.uid){
         try{active=localStorage.getItem('beCommunityTag:'+String(auth.currentUser.uid))||active;}catch(_){ }
       }
       active=normalizeProfileCommunityTag(active);
-      if(active&&owned.indexOf(active)===-1)owned.unshift(active);
-      var badges=owned.map(function(tag){
-        var meta=profileCommunityTagMeta(tag);
-        return meta?'<span class="profile-award-tag '+meta.className+' notranslate" translate="no">'+escapePublic(meta.label)+'</span>':'';
-      }).filter(Boolean);
-      if(!badges.length){profilePageAwardTags.innerHTML='';profilePageAwardTags.hidden=true;profilePageAwardTags.setAttribute('hidden','');return;}
-      profilePageAwardTags.innerHTML=badges.join('');
+      var meta=profileCommunityTagMeta(active);
+      if(!meta){profilePageAwardTags.innerHTML='';profilePageAwardTags.hidden=true;profilePageAwardTags.setAttribute('hidden','');return;}
+      profilePageAwardTags.innerHTML='<span class="profile-award-tag '+meta.className+' notranslate" translate="no">'+escapePublic(meta.label)+'</span>';
       profilePageAwardTags.hidden=false;profilePageAwardTags.removeAttribute('hidden');
     }
 
