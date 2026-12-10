@@ -180,6 +180,7 @@
         }else throw error;
       }
       if(!shared){sharePromotionStatus('error');return;}
+      try{if(window.BETVXP)window.BETVXP.report('share');}catch(_){}
       var ownedTag=String(profile&&((profile.communityTag||profile.community_tag))||'').toLowerCase()==='billie_fan'
         ||(Array.isArray(profile&&(profile.communityTags||profile.community_tags))&&(profile.communityTags||profile.community_tags).some(function(tag){return String(tag).toLowerCase()==='billie_fan';}));
       if(!ownedTag){
@@ -225,7 +226,7 @@
 
   function normalizeCommunityTag(value){
     var normalized=String(value||'').trim().toLowerCase();
-    return normalized==='avocado'||normalized==='eyelash'||normalized==='blohsh'||normalized==='billie_fan'||normalized==='boaf'||normalized==='happier_than_ever'?normalized:'';
+    return normalized==='avocado'||normalized==='eyelash'||normalized==='blohsh'||normalized==='billie_fan'||normalized==='boaf'||normalized==='happier_than_ever'||(window.BETVXP&&window.BETVXP.isTag&&window.BETVXP.isTag(normalized))?normalized:'';
   }
   function communityTagMeta(value){
     var tag=normalizeCommunityTag(value);
@@ -235,6 +236,7 @@
     if(tag==='billie_fan')return {key:'billie_fan',label:t('Fã da Billie'),className:'is-billie-fan'};
     if(tag==='boaf')return {key:'boaf',label:'BOAF',className:'is-boaf'};
     if(tag==='happier_than_ever')return {key:'happier_than_ever',label:'Happier Than Ever',className:'is-happier-than-ever'};
+    if(window.BETVXP&&window.BETVXP.tagMeta){var xpMeta=window.BETVXP.tagMeta(tag);if(xpMeta)return xpMeta;}
     return null;
   }
   function communityTagMarkup(value){
@@ -659,13 +661,12 @@
     });
   }
 
-
   var communityTabsCopy={
-    'pt-br':{fans:'Fãs',community:'Comunidade',ranking:'Ranking',store:'Loja',aria:'Seções da comunidade',introTitle:'Seu universo Billie',introText:'Continue assistindo e descubra o que os fãs estão salvando e amando.',continue:'Continue assistindo',favorites:'Favoritos dos fãs',rankingPosition:'Sua posição',positionUpdated:'Atualizada no ranking',likedRanking:'Ranking de perfis mais curtidos',xp:'Seu XP',xpDetail:'Experiência acumulada',progress:'PROGRESSÃO',level:'Ranking de nível',levelText:'Em breve, acompanhe seu nível e sua experiência na comunidade.',soon:'Em breve',storeTitle:'Loja BETV',storeText:'Novidades, itens especiais e recompensas para a comunidade.'},
-    'en-us':{fans:'Fans',community:'Community',ranking:'Ranking',store:'Store',aria:'Community sections',introTitle:'Your Billie world',introText:'Pick up where you left off and see what fans are saving and loving.',continue:'Continue watching',favorites:'Fan favorites',rankingPosition:'Your position',positionUpdated:'Updated in the ranking',likedRanking:'Most-liked profiles',xp:'Your XP',xpDetail:'Earned experience',progress:'PROGRESSION',level:'Level ranking',levelText:'Track your level and community experience here soon.',soon:'Coming soon',storeTitle:'BETV Store',storeText:'News, special items and rewards for the community.'},
-    es:{fans:'Fans',community:'Comunidad',ranking:'Clasificación',store:'Tienda',aria:'Secciones de la comunidad',introTitle:'Tu mundo Billie',introText:'Retoma lo que estabas viendo y descubre lo que los fans guardan y más les gusta.',continue:'Seguir viendo',favorites:'Favoritos de los fans',rankingPosition:'Tu posición',positionUpdated:'Actualizada en la clasificación',likedRanking:'Perfiles con más Me gusta',xp:'Tu XP',xpDetail:'Experiencia acumulada',progress:'PROGRESO',level:'Clasificación por nivel',levelText:'Muy pronto podrás seguir tu nivel y tu experiencia en la comunidad.',soon:'Muy pronto',storeTitle:'Tienda BETV',storeText:'Novedades, artículos especiales y recompensas para la comunidad.'},
-    fr:{fans:'Fans',community:'Communauté',ranking:'Classement',store:'Boutique',aria:'Sections de la communauté',introTitle:'Votre univers Billie',introText:'Reprenez votre visionnage et découvrez les contenus que les fans enregistrent et préfèrent.',continue:'Reprendre le visionnage',favorites:'Favoris des fans',rankingPosition:'Votre position',positionUpdated:'Mise à jour du classement',likedRanking:'Profils les plus aimés',xp:'Votre XP',xpDetail:'Expérience cumulée',progress:'PROGRESSION',level:'Classement par niveau',levelText:'Suivez bientôt votre niveau et votre expérience au sein de la communauté.',soon:'Bientôt disponible',storeTitle:'Boutique BETV',storeText:'Actualités, articles exclusifs et récompenses pour la communauté.'},
-    it:{fans:'Fan',community:'Community',ranking:'Classifica',store:'Negozio',aria:'Sezioni della community',introTitle:'Il tuo mondo Billie',introText:'Riprendi da dove avevi lasciato e scopri cosa i fan salvano e apprezzano di più.',continue:'Continua a guardare',favorites:'Preferiti dei fan',rankingPosition:'La tua posizione',positionUpdated:'Classifica aggiornata',likedRanking:'Profili con più Mi piace',xp:'I tuoi XP',xpDetail:'Esperienza accumulata',progress:'PROGRESSIONE',level:'Classifica per livello',levelText:'Presto potrai seguire il tuo livello e l’esperienza nella community.',soon:'Prossimamente',storeTitle:'Negozio BETV',storeText:'Novità, articoli speciali e premi per la community.'}
+    'pt-br':{fans:'Fãs',community:'Comunidade',ranking:'Ranking',store:'Missões',aria:'Seções da comunidade',introTitle:'Seu universo Billie',introText:'Continue assistindo e descubra o que os fãs estão salvando e amando.',continue:'Continue assistindo',favorites:'Favoritos dos fãs',rankingPosition:'Sua posição',likedRanking:'Ranking de perfis mais curtidos',xp:'Seu XP',xpDetail:'Experiência acumulada',progress:'PROGRESSÃO',level:'Ranking de nível',levelText:'Em breve, acompanhe seu nível e sua experiência na comunidade.',soon:'Em breve',storeTitle:'Loja BETV',storeText:'Novidades, itens especiais e recompensas para a comunidade.'},
+    'en-us':{fans:'Fans',community:'Community',ranking:'Ranking',store:'Missions',aria:'Community sections',introTitle:'Your Billie world',introText:'Pick up where you left off and see what fans are saving and loving.',continue:'Continue watching',favorites:'Fan favorites',rankingPosition:'Your position',likedRanking:'Most-liked profiles',xp:'Your XP',xpDetail:'Earned experience',progress:'PROGRESSION',level:'Level ranking',levelText:'Track your level and community experience here soon.',soon:'Coming soon',storeTitle:'BETV Store',storeText:'News, special items and rewards for the community.'},
+    es:{fans:'Fans',community:'Comunidad',ranking:'Clasificación',store:'Misiones',aria:'Secciones de la comunidad',introTitle:'Tu mundo Billie',introText:'Retoma lo que estabas viendo y descubre lo que los fans guardan y más les gusta.',continue:'Seguir viendo',favorites:'Favoritos de los fans',rankingPosition:'Tu posición',likedRanking:'Perfiles con más Me gusta',xp:'Tu XP',xpDetail:'Experiencia acumulada',progress:'PROGRESO',level:'Clasificación por nivel',levelText:'Muy pronto podrás seguir tu nivel y tu experiencia en la comunidad.',soon:'Muy pronto',storeTitle:'Tienda BETV',storeText:'Novedades, artículos especiales y recompensas para la comunidad.'},
+    fr:{fans:'Fans',community:'Communauté',ranking:'Classement',store:'Missions',aria:'Sections de la communauté',introTitle:'Votre univers Billie',introText:'Reprenez votre visionnage et découvrez les contenus que les fans enregistrent et préfèrent.',continue:'Reprendre le visionnage',favorites:'Favoris des fans',rankingPosition:'Votre position',likedRanking:'Profils les plus aimés',xp:'Votre XP',xpDetail:'Expérience cumulée',progress:'PROGRESSION',level:'Classement par niveau',levelText:'Suivez bientôt votre niveau et votre expérience au sein de la communauté.',soon:'Bientôt disponible',storeTitle:'Boutique BETV',storeText:'Actualités, articles exclusifs et récompenses pour la communauté.'},
+    it:{fans:'Fan',community:'Community',ranking:'Classifica',store:'Missioni',aria:'Sezioni della community',introTitle:'Il tuo mondo Billie',introText:'Riprendi da dove avevi lasciato e scopri cosa i fan salvano e apprezzano di più.',continue:'Continua a guardare',favorites:'Preferiti dei fan',rankingPosition:'La tua posizione',likedRanking:'Profili con più Mi piace',xp:'I tuoi XP',xpDetail:'Esperienza accumulata',progress:'PROGRESSIONE',level:'Classifica per livello',levelText:'Presto potrai seguire il tuo livello e l’esperienza nella community.',soon:'Prossimamente',storeTitle:'Negozio BETV',storeText:'Novità, articoli speciali e premi per la community.'}
   };
   function communityTabsText(key){
     var raw=String(window.BETVI18n&&window.BETVI18n.slug||window.BETVLocale&&(window.BETVLocale.contentSlug||window.BETVLocale.slug)||document.documentElement.lang||'pt-br').toLowerCase();
@@ -726,6 +727,585 @@
     load();
   }
 
+  /* ===== BETV XP: aba Missões (missões diárias + loja de tags) e ranking de XP ===== */
+  var xpCopy={
+    'pt-br':{missions:'Missões',level:'Nível {n}',levelShort:'Nv {n}',xpAmount:'{n} XP',toNext:'{n} XP para o nível {m}',streakOne:'{n} dia seguido',streakMany:'{n} dias seguidos',resets:'Novas missões em {t}',
+      missionsTitle:'Missões diárias',missionsSub:'5 missões variáveis todos os dias, renovadas à meia-noite no seu horário local.',doneCount:'{a}/{b} concluídas',bonusTitle:'Bônus do dia',bonusSub:'Conclua as 5 missões de hoje',bonusDone:'Recebido',
+      storeTitle:'Loja de tags',storeSub:'Tags exclusivas inspiradas na Billie. Cada uma pede XP e dias ativos, então volte todo dia para desbloquear.',storeNext:'Próxima rotação em',
+      owned:'Desbloqueada',inUse:'Em uso',use:'Usar no perfil',unlock:'Desbloquear',locked:'Bloqueada',needXp:'Faltam {n} XP',needDays:'Faltam {n} dias ativos',needDay:'Falta 1 dia ativo',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} dias ativos',
+      guestTitle:'Entre para ganhar XP',guestText:'Faça login para receber 5 missões por dia, subir de nível e desbloquear tags da Billie.',login:'Entrar',loading:'Carregando missões…',error:'Não foi possível carregar suas missões agora.',retry:'Tentar novamente',
+      rankTitle:'Ranking de XP',rulesTitle:'Regras',rulesIntro:'O ranking reúne os fãs de acordo com a quantidade total de XP acumulada.',rulesMissions:'Ganhe XP concluindo as missões diárias. São 5 missões por dia, renovadas à meia-noite no seu horário local.',rulesBonus:'Ao concluir as 5 missões do dia, você recebe o bônus diário.',rulesLevels:'Seu XP também contribui para subir de nível e desbloquear tags na loja. Algumas tags exigem XP e dias ativos.',rulesRanking:'A classificação considera o XP acumulado. O ranking público exibe até 50 posições; se você estiver fora do top 50, sua posição continua indicada no widget Seu XP.',rulesVisibility:'Para aparecer no ranking público, sua participação nos rankings precisa estar ativada.',rankSub:'Os fãs mais ativos da comunidade. Complete missões para subir.',rankEmpty:'Ainda não há fãs com XP neste ranking.',rankHidden:'Você não está participando dos rankings públicos.',rankNone:'Complete uma missão para entrar no ranking.',yourXp:'Seu XP',guestXp:'Entre para ganhar XP',
+      go:'Ir',share:'Compartilhar',copied:'Link do perfil copiado',tagLocked:'Essa tag ainda está bloqueada.',tagError:'Não foi possível concluir agora. Tente novamente.',tagUnlocked:'Tag desbloqueada!',tagEquipped:'Tag aplicada ao seu perfil.',tagRemoved:'Tag removida do perfil.'},
+    'en-us':{missions:'Missions',level:'Level {n}',levelShort:'Lv {n}',xpAmount:'{n} XP',toNext:'{n} XP to level {m}',streakOne:'{n} day streak',streakMany:'{n} day streak',resets:'New missions in {t}',
+      missionsTitle:'Daily missions',missionsSub:'5 rotating missions every day, refreshed at midnight in your local time zone.',doneCount:'{a}/{b} done',bonusTitle:'Daily bonus',bonusSub:'Finish all 5 missions today',bonusDone:'Received',
+      storeTitle:'Tag store',storeSub:'Exclusive Billie-inspired tags. Each one needs XP and active days, so come back every day to unlock them.',storeNext:'Next rotation in',
+      owned:'Unlocked',inUse:'In use',use:'Use on profile',unlock:'Unlock',locked:'Locked',needXp:'{n} XP to go',needDays:'{n} active days to go',needDay:'1 active day to go',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} active days',
+      guestTitle:'Sign in to earn XP',guestText:'Log in to get 5 missions a day, level up and unlock Billie tags.',login:'Sign in',loading:'Loading missions…',error:'We couldn’t load your missions right now.',retry:'Try again',
+      rankTitle:'XP ranking',rulesTitle:'Rules',rulesIntro:'The ranking lists fans by their total accumulated XP.',rulesMissions:'Earn XP by completing daily missions. There are 5 missions per day, refreshed at midnight in your local time zone.',rulesBonus:'Complete all 5 missions of the day to receive the daily bonus.',rulesLevels:'Your XP also helps you level up and unlock tags in the store. Some tags require XP and active days.',rulesRanking:'The ranking is based on accumulated XP. The public leaderboard shows up to 50 places; if you are outside the top 50, your position remains shown in the Your XP widget.',rulesVisibility:'To appear in the public ranking, participation in public rankings must be enabled.',rankSub:'The most active fans in the community. Complete missions to climb.',rankEmpty:'There are no fans with XP in this ranking yet.',rankHidden:'You are not taking part in the public rankings.',rankNone:'Complete a mission to join the ranking.',yourXp:'Your XP',guestXp:'Sign in to earn XP',
+      go:'Go',share:'Share',copied:'Profile link copied',tagLocked:'This tag is still locked.',tagError:'We couldn’t finish that right now. Try again.',tagUnlocked:'Tag unlocked!',tagEquipped:'Tag applied to your profile.',tagRemoved:'Tag removed from your profile.'},
+    es:{missions:'Misiones',level:'Nivel {n}',levelShort:'Nv {n}',xpAmount:'{n} XP',toNext:'{n} XP para el nivel {m}',streakOne:'{n} día seguido',streakMany:'{n} días seguidos',resets:'Nuevas misiones en {t}',
+      missionsTitle:'Misiones diarias',missionsSub:'5 misiones variables cada día, renovadas a medianoche en tu hora local.',doneCount:'{a}/{b} completadas',bonusTitle:'Bono del día',bonusSub:'Completa las 5 misiones de hoy',bonusDone:'Recibido',
+      storeTitle:'Tienda de etiquetas',storeSub:'Etiquetas exclusivas inspiradas en Billie. Cada una pide XP y días activos, así que vuelve cada día para desbloquearlas.',storeNext:'Próxima rotación en',
+      owned:'Desbloqueada',inUse:'En uso',use:'Usar en el perfil',unlock:'Desbloquear',locked:'Bloqueada',needXp:'Faltan {n} XP',needDays:'Faltan {n} días activos',needDay:'Falta 1 día activo',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} días activos',
+      guestTitle:'Inicia sesión para ganar XP',guestText:'Entra para recibir 5 misiones al día, subir de nivel y desbloquear etiquetas de Billie.',login:'Entrar',loading:'Cargando misiones…',error:'No pudimos cargar tus misiones ahora.',retry:'Reintentar',
+      rankTitle:'Clasificación de XP',rulesTitle:'Reglas',rulesIntro:'La clasificación reúne a los fans según la cantidad total de XP acumulada.',rulesMissions:'Gana XP completando las misiones diarias. Hay 5 misiones al día, renovadas a medianoche según tu hora local.',rulesBonus:'Completa las 5 misiones del día para recibir el bono diario.',rulesLevels:'Tu XP también te ayuda a subir de nivel y desbloquear etiquetas en la tienda. Algunas etiquetas requieren XP y días activos.',rulesRanking:'La clasificación se basa en el XP acumulado. El ranking público muestra hasta 50 puestos; si estás fuera del top 50, tu posición seguirá apareciendo en el widget Tu XP.',rulesVisibility:'Para aparecer en la clasificación pública, debes tener activada tu participación en los rankings públicos.',rankSub:'Los fans más activos de la comunidad. Completa misiones para subir.',rankEmpty:'Aún no hay fans con XP en esta clasificación.',rankHidden:'No participas en las clasificaciones públicas.',rankNone:'Completa una misión para entrar en la clasificación.',yourXp:'Tu XP',guestXp:'Inicia sesión para ganar XP',
+      go:'Ir',share:'Compartir',copied:'Enlace del perfil copiado',tagLocked:'Esta etiqueta aún está bloqueada.',tagError:'No pudimos completarlo ahora. Inténtalo de nuevo.',tagUnlocked:'¡Etiqueta desbloqueada!',tagEquipped:'Etiqueta aplicada a tu perfil.',tagRemoved:'Etiqueta quitada de tu perfil.'},
+    fr:{missions:'Missions',level:'Niveau {n}',levelShort:'Niv {n}',xpAmount:'{n} XP',toNext:'{n} XP pour le niveau {m}',streakOne:'{n} jour d’affilée',streakMany:'{n} jours d’affilée',resets:'Nouvelles missions dans {t}',
+      missionsTitle:'Missions du jour',missionsSub:'5 missions variables chaque jour, renouvelées à minuit selon votre heure locale.',doneCount:'{a}/{b} terminées',bonusTitle:'Bonus du jour',bonusSub:'Terminez les 5 missions du jour',bonusDone:'Reçu',
+      storeTitle:'Boutique de tags',storeSub:'Des tags exclusifs inspirés de Billie. Chacun demande de l’XP et des jours actifs : revenez chaque jour pour les débloquer.',storeNext:'Prochaine rotation dans',
+      owned:'Débloqué',inUse:'Utilisé',use:'Utiliser sur le profil',unlock:'Débloquer',locked:'Verrouillé',needXp:'Encore {n} XP',needDays:'Encore {n} jours actifs',needDay:'Encore 1 jour actif',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} jours actifs',
+      guestTitle:'Connectez-vous pour gagner de l’XP',guestText:'Connectez-vous pour recevoir 5 missions par jour, monter de niveau et débloquer les tags de Billie.',login:'Se connecter',loading:'Chargement des missions…',error:'Impossible de charger vos missions pour le moment.',retry:'Réessayer',
+      rankTitle:'Classement XP',rulesTitle:'Règles',rulesIntro:'Le classement réunit les fans selon leur total de XP accumulé.',rulesMissions:'Gagnez de l’XP en terminant les missions quotidiennes. Il y a 5 missions par jour, renouvelées à minuit selon votre heure locale.',rulesBonus:'Terminez les 5 missions du jour pour recevoir le bonus quotidien.',rulesLevels:'Votre XP vous aide également à monter de niveau et à débloquer des tags dans la boutique. Certains tags exigent de l’XP et des jours actifs.',rulesRanking:'Le classement repose sur le total d’XP accumulé. Le classement public affiche jusqu’à 50 places ; si vous êtes au-delà du top 50, votre position reste indiquée dans le widget Votre XP.',rulesVisibility:'Pour apparaître dans le classement public, votre participation aux classements publics doit être activée.',rankSub:'Les fans les plus actifs de la communauté. Terminez des missions pour monter.',rankEmpty:'Aucun fan avec de l’XP dans ce classement pour l’instant.',rankHidden:'Vous ne participez pas aux classements publics.',rankNone:'Terminez une mission pour entrer au classement.',yourXp:'Votre XP',guestXp:'Connectez-vous pour gagner de l’XP',
+      go:'Aller',share:'Partager',copied:'Lien du profil copié',tagLocked:'Ce tag est encore verrouillé.',tagError:'Impossible de terminer pour le moment. Réessayez.',tagUnlocked:'Tag débloqué !',tagEquipped:'Tag appliqué à votre profil.',tagRemoved:'Tag retiré de votre profil.'},
+    it:{missions:'Missioni',level:'Livello {n}',levelShort:'Liv {n}',xpAmount:'{n} XP',toNext:'{n} XP al livello {m}',streakOne:'{n} giorno di fila',streakMany:'{n} giorni di fila',resets:'Nuove missioni tra {t}',
+      missionsTitle:'Missioni giornaliere',missionsSub:'5 missioni al giorno, rinnovate ogni giorno a mezzanotte secondo il tuo fuso orario locale.',doneCount:'{a}/{b} completate',bonusTitle:'Bonus del giorno',bonusSub:'Completa le 5 missioni di oggi',bonusDone:'Ricevuto',
+      storeTitle:'Negozio di tag',storeSub:'Tag esclusivi ispirati a Billie. Ognuno richiede XP e giorni attivi, quindi torna ogni giorno per sbloccarli.',storeNext:'Prossima rotazione tra',
+      owned:'Sbloccato',inUse:'In uso',use:'Usa nel profilo',unlock:'Sblocca',locked:'Bloccato',needXp:'Mancano {n} XP',needDays:'Mancano {n} giorni attivi',needDay:'Manca 1 giorno attivo',xpReq:'{a}/{b} XP',daysReq:'{a}/{b} giorni attivi',
+      guestTitle:'Accedi per guadagnare XP',guestText:'Accedi per ricevere 5 missioni al giorno, salire di livello e sbloccare i tag di Billie.',login:'Accedi',loading:'Caricamento missioni…',error:'Non siamo riusciti a caricare le tue missioni.',retry:'Riprova',
+      rankTitle:'Classifica XP',rulesTitle:'Regole',rulesIntro:'La classifica raccoglie i fan in base alla quantità totale di XP accumulati.',rulesMissions:'Ottieni XP completando le missioni giornaliere. Ci sono 5 missioni al giorno, rinnovate a mezzanotte nel tuo fuso orario locale.',rulesBonus:'Completa tutte e 5 le missioni del giorno per ricevere il bonus giornaliero.',rulesLevels:'Gli XP ti aiutano anche a salire di livello e a sbloccare tag nel negozio. Alcuni tag richiedono XP e giorni attivi.',rulesRanking:'La classifica si basa sugli XP accumulati. La classifica pubblica mostra fino a 50 posizioni; se sei fuori dalla top 50, la tua posizione resta visibile nel widget I tuoi XP.',rulesVisibility:'Per apparire nella classifica pubblica, la partecipazione alle classifiche pubbliche deve essere attiva.',rankSub:'I fan più attivi della community. Completa missioni per salire.',rankEmpty:'Non ci sono ancora fan con XP in questa classifica.',rankHidden:'Non partecipi alle classifiche pubbliche.',rankNone:'Completa una missione per entrare in classifica.',yourXp:'I tuoi XP',guestXp:'Accedi per guadagnare XP',
+      go:'Vai',share:'Condividi',copied:'Link del profilo copiato',tagLocked:'Questo tag è ancora bloccato.',tagError:'Non è stato possibile completare ora. Riprova.',tagUnlocked:'Tag sbloccato!',tagEquipped:'Tag applicato al tuo profilo.',tagRemoved:'Tag rimosso dal tuo profilo.'}
+  };
+  function xpSlug(){
+    var raw=String(window.BETVI18n&&window.BETVI18n.slug||window.BETVLocale&&(window.BETVLocale.contentSlug||window.BETVLocale.slug)||document.documentElement.lang||'pt-br').toLowerCase();
+    return raw.indexOf('en')===0?'en-us':raw.indexOf('es')===0?'es':raw.indexOf('fr')===0?'fr':raw.indexOf('it')===0?'it':'pt-br';
+  }
+  function xpText(key,vars){
+    var table=xpCopy[xpSlug()]||xpCopy['pt-br'];
+    var value=table[key]!=null?table[key]:(xpCopy['pt-br'][key]!=null?xpCopy['pt-br'][key]:key);
+    Object.keys(vars||{}).forEach(function(name){value=value.split('{'+name+'}').join(String(vars[name]));});
+    return value;
+  }
+  function xpNumber(value){
+    try{return new Intl.NumberFormat(String(window.BETVI18n&&window.BETVI18n.locale||document.documentElement.lang||'pt-BR')).format(Number(value)||0);}catch(_){return String(Number(value)||0);}
+  }
+  function xpEscape(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+  var XP_ICONS={
+    play:'<path d="M8 5.6v12.8a.6.6 0 0 0 .9.5l10.4-6.4a.6.6 0 0 0 0-1L8.900 5.100a.6.6 0 0 0-.9.500Z" fill="currentColor" stroke="none"/>',
+    view:'<path d="M2.5 12S6 5.5 12 5.5 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/>',
+    save:'<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/>',
+    comment:'<path d="M4 5.500A1.500 1.500 0 0 1 5.500 4h13A1.500 1.500 0 0 1 20 5.500v9a1.500 1.500 0 0 1-1.500 1.500H10l-4.500 4v-4h0A1.500 1.500 0 0 1 4 14.500v-9Z"/>',
+    comment_like:'<path d="M7 11v8H4.500a.5.500 0 0 1-.5-.5v-7a.5.500 0 0 1 .5-.5H7Zm0 0 3.200-6.200a1.600 1.600 0 0 1 3 .900L12.500 9H18a2 2 0 0 1 2 2.300l-.9 6A2 2 0 0 1 17.100 19H7"/>',
+    profile_like:'<path d="M20.500 8.600c0 5-8.500 10.400-8.500 10.400S3.500 13.600 3.500 8.600A4.500 4.500 0 0 1 12 6.700a4.500 4.500 0 0 1 8.500 1.900Z"/>',
+    follow:'<circle cx="10" cy="8.500" r="3.500"/><path d="M3.500 19.500a6.500 6.500 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/>',
+    community:'<circle cx="9" cy="8.500" r="3"/><path d="M3.500 19v-1a4.800 4.800 0 0 1 4.800-4.800h1.400A4.800 4.800 0 0 1 14.500 18v1"/><path d="M16 5.800a3 3 0 0 1 0 5.400M18.500 14.200A4.800 4.800 0 0 1 20.500 18v1"/>',
+    ranking:'<path d="M4 20v-9h4v9M10 20V5h4v15M16 20v-7h4v7"/>',
+    store:'<path d="m3.500 12.500 1.600 1.600 3-3.400"/><path d="m3.500 18.500 1.600 1.600 3-3.400"/><path d="M12 8h8.500M12 14h8.500M12 20h8.500"/><path d="m3.500 6.500 1.600 1.600 3-3.400"/>',
+    share:'<path d="M12 15V4.500M8 8l4-4 4 4"/><path d="M6 12.500H5.500A1.500 1.500 0 0 0 4 14v4.500A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V14a1.500 1.500 0 0 0-1.500-1.500H18"/>',
+    check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+    flame:'<path d="M12 21c-3.600 0-6-2.400-6-5.600 0-2.600 1.700-4.100 2.900-5.600.7-.9 1.100-1.800 1.100-3 2.700 1.200 4.500 3.600 4.600 6.100.9-.6 1.300-1.600 1.300-2.700 1.300 1.500 2.100 3.200 2.100 5.200 0 3.200-2.400 5.600-6 5.600Z"/>',
+    clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>',
+    lock:'<rect x="5" y="10.500" width="14" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
+    bonus:'<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900 6.800 19.700l1-5.900L3.500 9.700l5.900-.8L12 3.500Z"/>',
+    chevron:'<path d="m9 5.500 6.500 6.500L9 18.500"/>'
+  };
+  function xpIcon(name,size){
+    return '<svg viewBox="0 0 24 24" width="'+(size||20)+'" height="'+(size||20)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(XP_ICONS[name]||XP_ICONS.check)+'</svg>';
+  }
+
+  var xpUi={resetAt:0,timer:0,message:'',messageTone:'',busyTag:'',rankingToken:0,rankingData:null,hostCache:null,loadError:false,syncRequested:0};
+
+  function ensureXpStyle(){
+    if(document.getElementById('betvXpHubStyle'))return;
+    var style=document.createElement('style');style.id='betvXpHubStyle';
+    style.textContent=[
+      '.xp-hub{display:flex;flex-direction:column;gap:22px;margin:0 clamp(0px,2vw,34px) 34px;color:#fff}',
+      '.xp-card{border:1px solid rgba(255,255,255,.105);border-radius:24px;background:linear-gradient(155deg,rgba(35,39,48,.82),rgba(19,22,29,.78));box-shadow:0 12px 34px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(24px) saturate(1.35);backdrop-filter:blur(24px) saturate(1.35)}',
+      '.xp-summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:20px 22px}',
+      '.xp-level-badge{display:grid;place-items:center;width:68px;height:68px;border:1px solid rgba(10,132,255,.28);border-radius:21px;background:linear-gradient(145deg,rgba(10,132,255,.25),rgba(10,132,255,.10));color:#8fc7ff;font-size:11px;font-weight:800;letter-spacing:.035em;text-transform:uppercase;line-height:1.05;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 24px rgba(0,0,0,.12)}',
+      '.xp-level-badge b{display:block;font-size:26px;letter-spacing:-.03em}',
+      '.xp-level-badge{position:relative;isolation:isolate;overflow:hidden;border-color:rgba(255,255,255,.24);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(10,132,255,.18) 48%,rgba(255,255,255,.055));-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -12px 22px rgba(10,132,255,.08),0 10px 28px rgba(0,0,0,.18)}.xp-level-badge:before{content:"";position:absolute;inset:0 0 52%;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent);pointer-events:none}',
+      '.xp-tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}',
+      '.xp-store-countdown{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px!important;color:rgba(255,255,255,.58)!important;font-size:12px!important}.xp-store-countdown strong{color:#9bcfff;font-variant-numeric:tabular-nums;letter-spacing:.02em}',
+      '.xp-tag-card{min-width:0;min-height:100%;gap:15px;padding:18px;border-radius:21px;border-color:rgba(255,255,255,.105);background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 55%,rgba(10,132,255,.035));-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.13)}.xp-tag-card:before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}',
+      '.xp-tag-card.is-owned{border-color:rgba(48,209,88,.3);background:linear-gradient(155deg,rgba(48,209,88,.09),rgba(255,255,255,.025))}.xp-tag-card.is-ready{border-color:rgba(10,132,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(10,132,255,.1),0 14px 32px rgba(10,132,255,.08)}',
+      '.xp-tag-top{align-items:flex-start;flex-wrap:wrap;min-height:34px}.xp-tag-chip{min-height:30px!important;padding:0 12px!important;border-radius:999px!important;font-size:12px!important;box-shadow:0 4px 14px rgba(0,0,0,.12)}.xp-tag-state{padding:6px 9px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.055);font-size:9px;letter-spacing:.055em}',
+      '.xp-tag-reqs{gap:12px}.xp-req-top{font-size:11px}.xp-req .xp-bar{height:7px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.075)}.xp-tag-need{min-height:30px;line-height:1.45}.xp-tag-btn{min-height:42px;border-radius:14px;background:rgba(255,255,255,.075);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.xp-tag-btn.is-primary{background:linear-gradient(135deg,#0a84ff,#4aa3ff);color:#fff;box-shadow:0 7px 18px rgba(10,132,255,.22)}.xp-tag-btn.is-active{border-color:rgba(48,209,88,.3);background:rgba(48,209,88,.12)}',
+      '@media(max-width:980px){.xp-tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}',
+      '@media(max-width:560px){.xp-tags{grid-template-columns:minmax(0,1fr);gap:10px}.xp-tag-card{padding:15px;border-radius:18px;gap:12px}.xp-tag-top{align-items:center}.xp-tag-need{min-height:0}.xp-tag-btn{min-height:44px}}',
+      '.community-xp-stat .community-xp-stat-value{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}.community-xp-stat .community-xp-stat-level{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.055));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);color:#d5eaff;font-size:11px;font-weight:850;white-space:nowrap}.community-xp-stat strong.is-xp{font-size:20px;font-weight:900;color:#9bcfff;font-variant-numeric:tabular-nums}.community-xp-stat .community-xp-stat-position{display:block;flex-basis:100%;margin-top:1px;color:rgba(255,255,255,.62);font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}.community-xp-stat .xp-stat-bar,.community-xp-stat small{display:none!important}',
+      '@media(max-width:760px){.community-xp-stat .community-xp-stat-value{gap:6px}.community-xp-stat .community-xp-stat-level{min-height:25px;padding:4px 7px;font-size:9px}.community-xp-stat strong.is-xp{font-size:16px}}',
+      '.xp-summary-copy{min-width:0;display:flex;flex-direction:column;gap:7px}',
+      '.xp-summary-copy strong{font-size:24px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}',
+      '.xp-summary-copy span{font-size:12.500px;color:rgba(255,255,255,.62)}',
+      '.xp-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}',
+      '.xp-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#0a84ff,#64b5ff);transition:width .5s cubic-bezier(.2,.8,.2,1)}',
+      '.xp-chips{display:flex;flex-direction:column;gap:8px;align-items:flex-end}',
+      '.xp-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.06);font-size:12px;font-weight:750;white-space:nowrap;color:rgba(255,255,255,.86)}',
+      '.xp-chip.is-streak{color:#ffb454;border-color:rgba(255,180,84,.3);background:rgba(255,180,84,.1)}',
+      '.xp-section{padding:20px 22px 22px}',
+      '.xp-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}',
+      '.xp-section-head h2{margin:0;font-size:19px;font-weight:850;letter-spacing:-.02em}',
+      '.xp-section-head p{margin:5px 0 0;font-size:12.500px;line-height:1.4;color:rgba(255,255,255,.6);max-width:62ch}',
+      '.xp-count{flex:none;padding:7px 11px;border:1px solid rgba(10,132,255,.22);border-radius:999px;background:rgba(10,132,255,.12);color:#8fc7ff;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums}',
+      '.xp-missions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;border:0;border-radius:0;overflow:visible;background:transparent}',
+      '.xp-mission{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:13px;padding:13px 14px;border:1px solid rgba(255,255,255,.075);border-radius:17px;background:rgba(255,255,255,.035);transition:background .2s,border-color .2s,transform .2s}',
+      '.xp-mission:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.13)}.xp-mission:active{transform:scale(.995)}',
+      '.xp-mission-icon{position:relative;isolation:isolate;display:grid;place-items:center;width:44px;height:44px;overflow:hidden;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(10,132,255,.075) 58%,rgba(255,255,255,.035));color:rgba(220,232,246,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 14px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25)}.xp-mission-icon:before{content:"";position:absolute;inset:0 0 55%;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);pointer-events:none}.xp-mission-icon svg{display:block;width:21px;height:21px;stroke-width:1.9;flex:none}.xp-mission:not(.is-done) .xp-mission-icon{filter:saturate(.72)}.xp-mission.is-done .xp-mission-icon{border-color:rgba(48,209,88,.3);background:linear-gradient(145deg,rgba(48,209,88,.23),rgba(48,209,88,.09));color:#75e69a;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 5px 16px rgba(48,209,88,.08)}',
+      '.xp-mission:not(.is-done) .xp-mission-icon{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(10,132,255,.075) 58%,rgba(255,255,255,.035));color:rgba(220,232,246,.78)}.xp-mission.is-done .xp-mission-icon{background:linear-gradient(145deg,rgba(48,209,88,.23),rgba(48,209,88,.09));color:#75e69a;border-color:rgba(48,209,88,.3)}',
+      '.xp-mission-copy{min-width:0;display:flex;flex-direction:column;gap:7px}',
+      '.xp-mission-title{font-size:14px;font-weight:680;letter-spacing:-.012em;line-height:1.3;overflow-wrap:anywhere;color:rgba(255,255,255,.94)}',
+      '.xp-mission.is-done .xp-mission-title{color:rgba(255,255,255,.56);text-decoration:none}',
+      '.xp-mission-progress{display:flex;align-items:center;gap:9px}',
+      '.xp-mission-progress .xp-bar{flex:1;height:4px;background:rgba(255,255,255,.10)}',
+      '.xp-mission-progress small{font-size:11px;font-weight:800;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums;min-width:30px;text-align:right}',
+      '.xp-mission-side{display:flex;align-items:center;gap:9px}',
+      '.xp-reward{padding:6px 9px;border:1px solid rgba(255,255,255,.075);border-radius:10px;background:rgba(255,255,255,.055);color:#f4c96b;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}',
+      '.xp-mission.is-done .xp-reward{border-color:rgba(48,209,88,.16);background:rgba(48,209,88,.10);color:#75df91}',
+      '.xp-go{display:inline-flex;align-items:center;gap:3px;padding:7px 9px;border:1px solid rgba(10,132,255,.25);border-radius:999px;background:rgba(10,132,255,.12);color:#9acbff;font:inherit;font-size:11px;font-weight:750;cursor:pointer;transition:background .15s,transform .15s}',
+      '.xp-go:hover{background:rgba(255,255,255,.14)}.xp-go:active{transform:scale(.96)}',
+      '.xp-check{display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(48,209,88,.2);border-radius:50%;background:rgba(48,209,88,.16);color:#63df8b}',
+      '.xp-bonus{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:13px;margin-top:12px;padding:13px 14px;border:1px solid rgba(255,159,10,.18);border-radius:17px;background:linear-gradient(110deg,rgba(255,159,10,.085),rgba(255,255,255,.025))}',
+      '.xp-bonus.is-done{border-style:solid;border-color:rgba(52,199,89,.4);background:rgba(52,199,89,.08)}',
+      '.xp-bonus .xp-mission-icon{border-color:rgba(255,159,10,.16);background:rgba(255,159,10,.15);color:#ffc46b}',
+      '.xp-bonus.is-done .xp-mission-icon{background:rgba(48,209,88,.15);color:#63df8b}',
+      '.xp-bonus strong{display:block;font-size:14px;font-weight:750;letter-spacing:-.01em}.xp-bonus span.xp-sub{display:block;margin-top:3px;font-size:12px;color:rgba(255,255,255,.58)}',
+      '.xp-tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:12px}',
+      '.xp-tags{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1320px;width:100%;margin-inline:auto;justify-content:center}',
+      '.xp-tag-card{position:relative;display:flex;flex-direction:column;gap:13px;padding:16px;border:1px solid rgba(255,255,255,.11);border-radius:18px;background:rgba(8,10,16,.45);overflow:hidden;transition:border-color .2s,transform .2s}',
+      '.xp-tag-card.is-owned{border-color:rgba(52,199,89,.35)}',
+      '.xp-tag-card.is-ready{border-color:rgba(255,204,0,.55);box-shadow:0 0 0 1px rgba(255,204,0,.15),0 12px 30px rgba(255,204,0,.08)}',
+      '.xp-tag-card.is-just-unlocked{animation:xpPop .6s cubic-bezier(.2,.9,.3,1.2)}',
+      '.xp-tag-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}',
+      '.xp-tag-state{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.5)}',
+      '.xp-tag-card.is-owned .xp-tag-state{color:#4ddc78}.xp-tag-card.is-ready .xp-tag-state{color:#ffd45e}',
+      '.xp-tag-chip{display:inline-flex!important;min-height:28px!important;padding:0 13px!important;font-size:13px!important;border-radius:8px!important}',
+      '.xp-tag-reqs{display:flex;flex-direction:column;gap:9px}',
+      '.xp-req{display:flex;flex-direction:column;gap:5px}',
+      '.xp-req-top{display:flex;justify-content:space-between;gap:8px;font-size:11.500px;font-weight:750;color:rgba(255,255,255,.66)}',
+      '.xp-req.is-met .xp-req-top{color:#4ddc78}',
+      '.xp-req .xp-bar{height:6px}',
+      '.xp-req.is-met .xp-bar i{background:#34c759}',
+      '.xp-req:not(.is-met) .xp-bar i{background:linear-gradient(90deg,#3a7dff,#7aa9ff)}',
+      '.xp-tag-need{margin:0;font-size:11.500px;color:rgba(255,255,255,.55);min-height:15px}',
+      '.xp-tag-btn{width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:13px;font-weight:850;cursor:pointer;transition:background .15s,transform .15s,opacity .15s}',
+      '.xp-tag-btn:hover:not(:disabled){background:rgba(255,255,255,.16)}.xp-tag-btn:active:not(:disabled){transform:scale(.98)}',
+      '.xp-tag-btn:disabled{opacity:.45;cursor:not-allowed}',
+      '.xp-tag-btn.is-primary{border-color:transparent;background:linear-gradient(135deg,#ffcc33,#ff9f1a);color:#2b1700}',
+      '.xp-tag-btn.is-primary:hover:not(:disabled){background:linear-gradient(135deg,#ffd75c,#ffae3a)}',
+      '.xp-tag-btn.is-active{border-color:rgba(52,199,89,.5);background:rgba(52,199,89,.16);color:#4ddc78}',
+      '.xp-note{display:none;margin-top:12px;padding:10px 13px;border-radius:12px;font-size:12.500px;font-weight:700}',
+      '.xp-note.is-visible{display:block}.xp-note.is-success{background:rgba(52,199,89,.14);color:#4ddc78}.xp-note.is-error{background:rgba(255,69,58,.14);color:#ff7a70}',
+      '.xp-empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 22px;text-align:center;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:linear-gradient(155deg,rgba(35,39,48,.88),rgba(19,22,29,.9));box-shadow:0 14px 36px rgba(0,0,0,.18)}',
+      '.xp-empty-icon{display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(10,132,255,.32);border-radius:18px;background:linear-gradient(145deg,rgba(10,132,255,.25),rgba(10,132,255,.08));color:#8fc7ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.14)}',
+      '.xp-empty h2{margin:0;font-size:20px;font-weight:850}.xp-empty p{margin:0;max-width:46ch;font-size:13px;line-height:1.5;color:rgba(255,255,255,.64)}',
+      '.xp-empty .xp-tag-btn{width:auto;min-width:150px}',
+      '.xp-skeleton{height:170px;border-radius:22px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.04) 70%);background-size:300% 100%;animation:xpShimmer 1.4s linear infinite}',
+      '.community-xp-stat .xp-stat-bar{height:6px;margin-top:6px}',
+      '.community-xp-stat strong.is-xp{font-variant-numeric:tabular-nums}',
+      '@keyframes xpPop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}',
+      '@keyframes xpShimmer{to{background-position:-300% 0}}',
+      '@media(max-width:760px){.xp-hub{margin:0 0 28px;gap:14px}.xp-summary{grid-template-columns:auto minmax(0,1fr);padding:15px;gap:13px}.xp-chips{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.xp-level-badge{width:56px;height:56px;border-radius:17px}.xp-level-badge b{font-size:21px}.xp-summary-copy strong{font-size:20px}.xp-section{padding:14px}.xp-section-head{align-items:center;gap:9px}.xp-section-head h2{font-size:17px}.xp-section-head p{font-size:11.5px}.xp-mission{grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:11px;border-radius:15px}.xp-mission-icon{width:38px;height:38px;border-radius:12px}.xp-mission-side{grid-column:auto;justify-content:flex-end;gap:6px}.xp-reward{padding:5px 7px;font-size:10px}.xp-go{padding:6px 7px;font-size:10px}.xp-bonus{grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:11px}.xp-bonus .xp-mission-icon{width:38px;height:38px}.xp-bonus .xp-reward{grid-column:auto;justify-self:end}.xp-tags{grid-template-columns:1fr 1fr;gap:10px}.xp-tag-card{padding:13px}}',
+      '@media(max-width:430px){.xp-tags{grid-template-columns:1fr}}',
+      /* ---- Ranking de XP: mesmo layout de "Perfis em destaque" + medalhas ---- */
+      '.community-xp-ranking .xp-rank-row{position:relative;isolation:isolate}',
+      '.community-xp-ranking .xp-rank-value{display:flex;flex-direction:column;align-items:flex-end;gap:2px;max-width:none!important;text-align:right}',
+      '.community-xp-ranking .xp-rank-xp{font-size:13px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}',
+      '.community-xp-ranking .xp-rank-level{font-size:11px;font-weight:600;color:rgba(235,235,245,.55);white-space:nowrap}',
+      '.community-xp-ranking .xp-rank-row.rank-first:after,.community-xp-ranking .xp-rank-row.rank-second:after,.community-xp-ranking .xp-rank-row.rank-third:after{content:"";position:absolute;inset:5px 6px;z-index:2;border:1.5px solid var(--xp-medal);border-radius:16px;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 18px -6px var(--xp-medal),inset 0 0 14px -8px var(--xp-medal);pointer-events:none}',
+      '.community-xp-ranking .xp-rank-row.rank-first{--xp-medal:#e3b84f}.community-xp-ranking .xp-rank-row.rank-second{--xp-medal:#c9ced8}.community-xp-ranking .xp-rank-row.rank-third{--xp-medal:#b4744a}',
+      '.community-xp-ranking .xp-rank-row.rank-first .community-rank-number{color:#e3b84f}.community-xp-ranking .xp-rank-row.rank-second .community-rank-number{color:#c9ced8}.community-xp-ranking .xp-rank-row.rank-third .community-rank-number{color:#b4744a}',
+      '.community-xp-ranking .xp-rank-row.rank-first,.community-xp-ranking .xp-rank-row.rank-second,.community-xp-ranking .xp-rank-row.rank-third{border-bottom-color:transparent}',
+
+      /* ---- Missões e loja: estilo iOS, minimalista, sobre o fundo preto ---- */
+      '.xp-hub{--ios-bg:#000;--ios-card:#1c1c1e;--ios-fill:#2c2c2e;--ios-sep:rgba(84,84,88,.55);--ios-label:#fff;--ios-label2:rgba(235,235,245,.6);--ios-label3:rgba(235,235,245,.3);--ios-blue:#0a84ff;--ios-green:#30d158;--ios-orange:#ff9f0a;gap:30px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ios-label)}',
+      '.xp-hub .xp-card{border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      '.xp-hub .xp-summary{grid-template-columns:auto minmax(0,1fr) auto;gap:16px;padding:18px 20px;border-radius:22px;background:var(--ios-card)}',
+      '.xp-hub .xp-level-badge{width:60px;height:60px;border:0;border-radius:16px;background:linear-gradient(180deg,#3d9bff,#0a84ff);color:rgba(255,255,255,.8);font-size:9.5px;font-weight:600;letter-spacing:.06em;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      '.xp-hub .xp-level-badge:before{display:none}.xp-hub .xp-level-badge b{margin-top:1px;color:#fff;font-size:25px;font-weight:700;letter-spacing:-.02em}',
+      '.xp-hub .xp-summary-copy{gap:8px}.xp-hub .xp-summary-copy strong{font-size:26px;font-weight:700;letter-spacing:-.025em}.xp-hub .xp-summary-copy span{font-size:13px;color:var(--ios-label2)}',
+      '.xp-hub .xp-bar{height:6px;border:0;background:var(--ios-fill)}.xp-hub .xp-bar i{background:var(--ios-blue)}',
+      '.xp-hub .xp-chips{gap:6px}.xp-hub .xp-chip{gap:5px;padding:6px 11px;border:0;background:var(--ios-fill);color:var(--ios-label2);font-size:12.5px;font-weight:600}.xp-hub .xp-chip svg{width:14px;height:14px}.xp-hub .xp-chip [data-xp-reset]{font-variant-numeric:tabular-nums}',
+      '.xp-hub .xp-chip.is-streak{background:rgba(255,159,10,.16);color:var(--ios-orange)}',
+      '.xp-hub .xp-section{padding:0}',
+      '.xp-hub .xp-section-head{align-items:flex-end;margin:0 4px 12px}',
+      '.xp-hub .xp-section-head h2{font-size:24px;font-weight:700;letter-spacing:-.025em}',
+      '.xp-hub .xp-section-head p{margin-top:4px;font-size:13px;color:var(--ios-label2)}',
+      '.xp-hub .xp-count{padding:5px 11px;border:0;background:var(--ios-card);color:var(--ios-label2);font-size:13px;font-weight:600}',
+      '.xp-hub .xp-missions{gap:0;border-radius:18px;background:var(--ios-card);overflow:hidden}',
+      '.xp-hub .xp-mission{grid-template-columns:32px minmax(0,1fr) auto;gap:14px;padding:13px 16px;border:0;border-radius:0;background:transparent}',
+      '.xp-hub .xp-mission+.xp-mission:before{content:"";position:absolute;top:0;left:62px;right:0;height:1px;transform:scaleY(.5);transform-origin:top;background:var(--ios-sep)}',
+      '.xp-hub .xp-mission:hover{background:rgba(255,255,255,.035)}.xp-hub .xp-mission:active{transform:none;background:rgba(255,255,255,.06)}',
+      '.xp-hub .xp-mission-icon,.xp-hub .xp-mission:not(.is-done) .xp-mission-icon,.xp-hub .xp-mission.is-done .xp-mission-icon{width:32px;height:32px;border:0;border-radius:9px;background:var(--xp-tint,#8e8e93);color:#fff;box-shadow:none;filter:none;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      '.xp-hub .xp-mission-icon:before{display:none}.xp-hub .xp-mission-icon svg{width:18px!important;height:18px!important;stroke-width:2.1!important}',
+      '.xp-hub [data-kind="play"]{--xp-tint:#ff375f}.xp-hub [data-kind="view"]{--xp-tint:#5e5ce6}.xp-hub [data-kind="save"]{--xp-tint:#ff9f0a}.xp-hub [data-kind="comment"]{--xp-tint:#30d158}.xp-hub [data-kind="comment_like"]{--xp-tint:#64d2ff}.xp-hub [data-kind="profile_like"]{--xp-tint:#ff453a}.xp-hub [data-kind="follow"]{--xp-tint:#0a84ff}.xp-hub [data-kind="community"]{--xp-tint:#bf5af2}.xp-hub [data-kind="ranking"]{--xp-tint:#5856d6}.xp-hub [data-kind="store"]{--xp-tint:#ac8e68}.xp-hub [data-kind="share"]{--xp-tint:#32ade6}',
+      '.xp-hub .xp-mission-copy{gap:8px}',
+      '.xp-hub .xp-mission-title{font-size:15px;font-weight:500;letter-spacing:-.015em;color:var(--ios-label)}',
+      '.xp-hub .xp-mission.is-done .xp-mission-title{color:var(--ios-label2)}',
+      '.xp-hub .xp-mission-progress{gap:10px}.xp-hub .xp-mission-progress .xp-bar{height:3px}.xp-hub .xp-mission.is-done .xp-mission-progress .xp-bar i{background:var(--ios-green)}',
+      '.xp-hub .xp-mission-progress small{font-size:12px;font-weight:500;color:var(--ios-label2)}',
+      '.xp-hub .xp-mission-side{gap:10px}',
+      '.xp-hub .xp-reward,.xp-hub .xp-mission.is-done .xp-reward{padding:0;border:0;background:transparent;color:var(--ios-label2);font-size:13px;font-weight:600}',
+      '.xp-hub .xp-mission:not(.is-done) .xp-reward{color:var(--ios-orange)}',
+      '.xp-hub .xp-check{width:22px;height:22px;border:0;background:var(--ios-green);color:#fff}.xp-hub .xp-check svg{width:13px;height:13px;stroke-width:3}',
+      '.xp-hub .xp-go{gap:1px;padding:4px 0 4px 2px;border:0;background:transparent;color:var(--ios-blue);font-size:15px;font-weight:400}.xp-hub .xp-go:hover{background:transparent;opacity:.75}.xp-hub .xp-go svg{width:15px;height:15px;stroke-width:2.4;opacity:.55}',
+      '.xp-hub .xp-bonus{grid-template-columns:32px minmax(0,1fr) auto;gap:14px;margin-top:12px;padding:13px 16px;border:0;border-radius:18px;background:var(--ios-card)}',
+      '.xp-hub .xp-bonus .xp-mission-icon,.xp-hub .xp-bonus.is-done .xp-mission-icon{background:var(--ios-orange);color:#fff}',
+      '.xp-hub .xp-bonus.is-done{background:var(--ios-card)}.xp-hub .xp-bonus.is-done .xp-reward{color:var(--ios-green)}',
+      '.xp-hub .xp-bonus .xp-reward{color:var(--ios-orange)}',
+      '.xp-hub .xp-bonus strong{font-size:15px;font-weight:600}.xp-hub .xp-bonus span.xp-sub{font-size:13px;color:var(--ios-label2)}',
+      '.xp-hub .xp-note{border-radius:14px;font-weight:600}',
+      '.xp-hub .xp-store-countdown{margin-top:6px!important;color:var(--ios-label2)!important;font-size:13px!important}.xp-hub .xp-store-countdown strong{color:var(--ios-label);font-weight:600}',
+      '.xp-hub .xp-tags{gap:12px}',
+      '.xp-hub .xp-tag-card{gap:14px;padding:16px;border:0;border-radius:20px;background:var(--ios-card);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      '.xp-hub .xp-tag-card:before{display:none}',
+      '.xp-hub .xp-tag-card.is-owned{background:var(--ios-card)}',
+      '.xp-hub .xp-tag-card.is-ready{box-shadow:inset 0 0 0 1.5px var(--ios-blue)}',
+      '.xp-hub .xp-tag-top{align-items:center;min-height:30px}.xp-hub .xp-tag-chip{box-shadow:none}',
+      '.xp-hub .xp-tag-state{gap:4px;padding:0;border:0;background:transparent;color:var(--ios-label3);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}.xp-hub .xp-tag-state svg{width:13px;height:13px}',
+      '.xp-hub .xp-tag-card.is-owned .xp-tag-state{color:var(--ios-green)}.xp-hub .xp-tag-card.is-ready .xp-tag-state{color:var(--ios-blue)}',
+      '.xp-hub .xp-tag-reqs{gap:11px}.xp-hub .xp-req{gap:6px}.xp-hub .xp-req-top{font-size:12px;font-weight:500;color:var(--ios-label2)}.xp-hub .xp-req.is-met .xp-req-top{color:var(--ios-green)}',
+      '.xp-hub .xp-req .xp-bar{height:4px;border:0;background:var(--ios-fill)}.xp-hub .xp-req:not(.is-met) .xp-bar i{background:var(--ios-blue)}.xp-hub .xp-req.is-met .xp-bar i{background:var(--ios-green)}',
+      '.xp-hub .xp-tag-need{min-height:0;font-size:12px;color:var(--ios-label3)}',
+      '.xp-hub .xp-tag-btn{min-height:42px;margin-top:auto;border:0;border-radius:12px;background:var(--ios-fill);color:var(--ios-label);font-size:15px;font-weight:600;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}',
+      '.xp-hub .xp-tag-btn:hover:not(:disabled){background:#3a3a3c}',
+      '.xp-hub .xp-tag-btn.is-primary{background:var(--ios-blue);color:#fff;box-shadow:none}.xp-hub .xp-tag-btn.is-primary:hover:not(:disabled){background:#409cff}',
+      '.xp-hub .xp-tag-btn.is-active{background:rgba(48,209,88,.16);color:var(--ios-green)}',
+      '.xp-hub .xp-tag-btn:disabled{opacity:1;color:var(--ios-label3);background:var(--ios-fill)}',
+      '.xp-hub .xp-empty{border:0;border-radius:22px;background:var(--ios-card);box-shadow:none}',
+      '.xp-hub .xp-empty-icon{border:0;border-radius:14px;background:var(--ios-blue);color:#fff;box-shadow:none}',
+      '.xp-hub .xp-empty h2{font-weight:700;letter-spacing:-.02em}.xp-hub .xp-empty p{color:var(--ios-label2)}',
+      '.xp-hub .xp-skeleton{border-radius:20px;background:linear-gradient(100deg,#1c1c1e 30%,#2c2c2e 50%,#1c1c1e 70%);background-size:300% 100%}',
+      '@media(max-width:760px){.xp-hub{gap:24px}.xp-hub .xp-summary{padding:15px;gap:12px;border-radius:20px}.xp-hub .xp-level-badge{width:52px;height:52px;border-radius:14px}.xp-hub .xp-level-badge b{font-size:21px}.xp-hub .xp-summary-copy strong{font-size:22px}.xp-hub .xp-section-head{margin:0 2px 10px}.xp-hub .xp-section-head h2{font-size:21px}.xp-hub .xp-section-head p{font-size:12.5px}.xp-hub .xp-mission,.xp-hub .xp-bonus{grid-template-columns:30px minmax(0,1fr) auto;gap:12px;padding:12px 14px;border-radius:0}.xp-hub .xp-bonus{border-radius:16px}.xp-hub .xp-missions{border-radius:16px}.xp-hub .xp-mission+.xp-mission:before{left:56px}.xp-hub .xp-mission-icon,.xp-hub .xp-mission:not(.is-done) .xp-mission-icon,.xp-hub .xp-mission.is-done .xp-mission-icon,.xp-hub .xp-bonus .xp-mission-icon{width:30px;height:30px;border-radius:8px}.xp-hub .xp-mission-title{font-size:14.5px}.xp-hub .xp-reward{padding:0;font-size:12px}.xp-hub .xp-go{padding:4px 0;font-size:14px}.xp-hub .xp-tag-card{padding:14px;border-radius:18px}}',
+      '@media(max-width:760px){.community-xp-ranking .xp-rank-row.rank-first:after,.community-xp-ranking .xp-rank-row.rank-second:after,.community-xp-ranking .xp-rank-row.rank-third:after{inset:4px;border-radius:14px}}',
+      '@media(prefers-reduced-motion:reduce){.xp-tag-card.is-just-unlocked,.xp-skeleton{animation:none}.xp-bar i{transition:none}}'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  function xpHost(){
+    var host=document.getElementById('communityXpHub');
+    return host&&host.isConnected?host:null;
+  }
+  function xpStoreLocalParts(){
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+    var out={};parts.forEach(function(part){if(part.type!=='literal')out[part.type]=Number(part.value);});
+    return out;
+  }
+  function xpStoreCycle(){
+    var anchor=Date.parse('2027-01-11T00:00:00-03:00');
+    return Math.max(0,Math.floor((Date.now()-anchor)/(11*86400000)));
+  }
+  function xpNextStoreReset(){
+    var anchor=Date.parse('2027-01-11T00:00:00-03:00');
+    if(Date.now()<anchor)return anchor;
+    var cycle=Math.floor((Date.now()-anchor)/(11*86400000));
+    return anchor+(cycle+1)*11*86400000;
+  }
+  function xpStoreCountdown(){
+    var seconds=Math.max(0,Math.ceil((xpNextStoreReset()-Date.now())/1000));
+    var days=Math.floor(seconds/86400);seconds%=86400;
+    var hours=Math.floor(seconds/3600);seconds%=3600;
+    var minutes=Math.floor(seconds/60);var secs=seconds%60;
+    var pad=function(n){return String(n).padStart(2,'0');};
+    return days+'d '+pad(hours)+':'+pad(minutes)+':'+pad(secs);
+  }
+  function xpCountdown(){
+    if(!xpUi.resetAt)return '--:--';
+    var secs=Math.max(0,Math.round((xpUi.resetAt-Date.now())/1000));
+    var h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60);
+    var s=secs%60;
+    return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  }
+  function xpTick(){
+    var host=xpHost();
+    if(!host||host.closest('[hidden]')){return;}
+    var node=host.querySelector('[data-xp-reset]');
+    if(node)node.textContent=xpText('resets',{t:xpCountdown()});
+    var storeNode=host.querySelector('[data-xp-store-reset]');
+    if(storeNode)storeNode.textContent=xpStoreCountdown();
+  }
+  function xpStartTimer(){
+    if(xpUi.timer)return;
+    xpUi.timer=setInterval(function(){
+      if(!xpHost()){clearInterval(xpUi.timer);xpUi.timer=0;return;}
+      xpTick();
+      if(xpUi.resetAt&&Date.now()>xpUi.resetAt+2000){xpUi.resetAt=0;if(window.BETVXP)window.BETVXP.sync();}
+    },1000);
+  }
+
+  function xpGuestMarkup(){
+    return '<div class="xp-card xp-empty"><span class="xp-empty-icon" aria-hidden="true">'+xpIcon('bonus',24)+'</span><h2>'+xpEscape(xpText('guestTitle'))+'</h2><p>'+xpEscape(xpText('guestText'))+'</p><button type="button" class="xp-tag-btn is-primary" data-xp-login>'+xpEscape(xpText('login'))+'</button></div>';
+  }
+  function xpMissionRowMarkup(m){
+    var X=window.BETVXP;
+    var done=!!m.done;
+    var pct=Math.max(0,Math.min(100,Math.round((Number(m.progress)||0)/Math.max(1,Number(m.target)||1)*100)));
+    var title=X?X.missionTitle(m.kind,m.target):m.kind;
+    var side='<span class="xp-reward">+'+xpEscape(xpText('xpAmount',{n:xpNumber(m.xp)}))+'</span>';
+    if(done)side+='<span class="xp-check" aria-hidden="true">'+xpIcon('check',16)+'</span>';
+    else if(m.kind!=='store')side+='<button type="button" class="xp-go" data-xp-go="'+xpEscape(m.kind)+'">'+xpEscape(m.kind==='share'?xpText('share'):xpText('go'))+xpIcon('chevron',14)+'</button>';
+    return '<li class="xp-mission'+(done?' is-done':'')+'" data-kind="'+xpEscape(m.kind)+'" data-mission="'+xpEscape(m.key)+'">'
+      +'<span class="xp-mission-icon" role="img" aria-label="'+xpEscape(X&&X.text?X.text(done?'missionDone':'missionPending'):(done?'Mission completed':'Mission in progress'))+'">'+xpIcon(m.kind==='bonus'?'bonus':m.kind,21)+'</span>'
+      +'<span class="xp-mission-copy"><span class="xp-mission-title notranslate" translate="no">'+xpEscape(title)+'</span>'
+      +'<span class="xp-mission-progress"><span class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+(Number(m.target)||1)+'" aria-valuenow="'+(Number(m.progress)||0)+'"><i style="width:'+pct+'%"></i></span><small>'+(Number(m.progress)||0)+'/'+(Number(m.target)||1)+'</small></span></span>'
+      +'<span class="xp-mission-side">'+side+'</span></li>';
+  }
+  function xpTagCardMarkup(item,state){
+    var X=window.BETVXP;
+    var meta=X&&X.tagMeta(item.tag);
+    if(!meta)return '';
+    var xp=Number(state.xp)||0,days=Number(state.activeDays)||0;
+    var needXp=Math.max(0,(Number(item.xp)||0)-xp),needDays=Math.max(0,(Number(item.days)||0)-days);
+    var owned=!!item.owned,ready=!owned&&needXp===0&&needDays===0;
+    var active=String(state.activeTag||'').toLowerCase()===item.tag;
+    var xpPct=Math.min(100,Math.round(Math.min(xp,item.xp)/Math.max(1,item.xp)*100));
+    var dayPct=Math.min(100,Math.round(Math.min(days,item.days)/Math.max(1,item.days)*100));
+    var stateLabel=owned?xpText('owned'):ready?xpText('unlock'):xpText('locked');
+    var stateIcon=owned?xpIcon('check',13):ready?xpIcon('bonus',13):xpIcon('lock',13);
+    var need='';
+    if(!owned&&!ready){
+      var parts=[];
+      if(needXp>0)parts.push(xpText('needXp',{n:xpNumber(needXp)}));
+      if(needDays>0)parts.push(needDays===1?xpText('needDay'):xpText('needDays',{n:needDays}));
+      need=parts.join(' · ');
+    }
+    var button;
+    if(owned)button='<button type="button" class="xp-tag-btn'+(active?' is-active':'')+'" data-xp-equip="'+xpEscape(item.tag)+'"'+(xpUi.busyTag===item.tag?' disabled':'')+'>'+xpEscape(active?xpText('inUse'):xpText('use'))+'</button>';
+    else if(ready)button='<button type="button" class="xp-tag-btn is-primary" data-xp-unlock="'+xpEscape(item.tag)+'"'+(xpUi.busyTag===item.tag?' disabled':'')+'>'+xpEscape(xpText('unlock'))+'</button>';
+    else button='<button type="button" class="xp-tag-btn" disabled>'+xpEscape(xpText('locked'))+'</button>';
+    return '<article class="xp-tag-card'+(owned?' is-owned':'')+(ready?' is-ready':'')+'" data-xp-tag-card="'+xpEscape(item.tag)+'">'
+      +'<div class="xp-tag-top"><span class="community-award-tag profile-award-tag '+xpEscape(meta.className)+' xp-tag-chip notranslate" data-i18n-ignore translate="no">'+xpEscape(meta.label)+'</span><span class="xp-tag-state">'+stateIcon+xpEscape(stateLabel)+'</span></div>'
+      +(owned?'':'<div class="xp-tag-reqs">'
+        +'<div class="xp-req'+(needXp===0?' is-met':'')+'"><div class="xp-req-top"><span>'+xpEscape(xpText('xpReq',{a:xpNumber(Math.min(xp,item.xp)),b:xpNumber(item.xp)}))+'</span></div><span class="xp-bar"><i style="width:'+xpPct+'%"></i></span></div>'
+        +'<div class="xp-req'+(needDays===0?' is-met':'')+'"><div class="xp-req-top"><span>'+xpEscape(xpText('daysReq',{a:Math.min(days,item.days),b:item.days}))+'</span></div><span class="xp-bar"><i style="width:'+dayPct+'%"></i></span></div>'
+        +'</div><p class="xp-tag-need">'+xpEscape(need)+'</p>')
+      +button+'</article>';
+  }
+
+  function renderXpHub(justUnlocked){
+    var host=xpHost();if(!host)return;
+    ensureXpStyle();
+    var X=window.BETVXP;
+    var user=currentUser();
+    if(!X){host.innerHTML='<div class="xp-card xp-empty"><p>'+xpEscape(xpText('error'))+'</p></div>';return;}
+    if(!user){host.innerHTML=xpGuestMarkup();return;}
+    var state=X.state;
+    if(!state){
+      if(xpUi.loadError){host.innerHTML='<div class="xp-card xp-empty"><p>'+xpEscape(xpText('error'))+'</p><button type="button" class="xp-tag-btn" data-xp-retry>'+xpEscape(xpText('retry'))+'</button></div>';return;}
+      host.innerHTML='<div class="xp-skeleton" role="status" aria-label="'+xpEscape(xpText('loading'))+'"></div><div class="xp-skeleton"></div>';
+      return;
+    }
+    var level=Number(state.level)||1;
+    var base=X.levelBase(level),next=X.levelNext(level);
+    var pct=Math.max(0,Math.min(100,Math.round(((Number(state.xp)||0)-base)/Math.max(1,next-base)*100)));
+    var streak=Number(state.streak)||0;
+    var missions=Array.isArray(state.missions)?state.missions:[];
+    var doneCount=Number(state.completed)||missions.filter(function(m){return m.done;}).length;
+    var bonus=state.bonus||{};
+    var cycle=xpStoreCycle();
+    var tags=(Array.isArray(state.tags)?state.tags:[]).filter(function(item,index){return !!item.owned||(index>=cycle*4&&index<cycle*4+4);});
+    var html='';
+    html+='<section class="xp-card xp-summary" aria-label="XP">'
+      +'<div class="xp-level-badge" aria-hidden="true">'+xpEscape(xpText('level',{n:'\u0000'}).split('\u0000')[0].trim()||'Nv')+'<b>'+level+'</b></div>'
+      +'<div class="xp-summary-copy"><strong>'+xpEscape(xpText('xpAmount',{n:xpNumber(state.xp)}))+'</strong>'
+      +'<div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'
+      +'<span>'+xpEscape(xpText('toNext',{n:xpNumber(Math.max(0,next-(Number(state.xp)||0))),m:level+1}))+'</span></div>'
+      +'<div class="xp-chips">'
+      +(streak>0?'<span class="xp-chip is-streak">'+xpIcon('flame',15)+xpEscape(streak===1?xpText('streakOne',{n:streak}):xpText('streakMany',{n:streak}))+'</span>':'')
+      +'<span class="xp-chip">'+xpIcon('clock',15)+'<span data-xp-reset>'+xpEscape(xpText('resets',{t:xpCountdown()}))+'</span></span></div></section>';
+    html+='<section class="xp-card xp-section" aria-label="'+xpEscape(xpText('missionsTitle'))+'">'
+      +'<div class="xp-section-head"><div><h2>'+xpEscape(xpText('missionsTitle'))+'</h2><p>'+xpEscape(xpText('missionsSub'))+'</p></div><span class="xp-count">'+xpEscape(xpText('doneCount',{a:doneCount,b:missions.length||5}))+'</span></div>'
+      +'<ul class="xp-missions">'+missions.map(xpMissionRowMarkup).join('')+'</ul>'
+      +'<div class="xp-bonus'+(bonus.done?' is-done':'')+'"><span class="xp-mission-icon">'+xpIcon('bonus',21)+'</span><span><strong>'+xpEscape(xpText('bonusTitle'))+'</strong><span class="xp-sub">'+xpEscape(bonus.done?xpText('bonusDone'):xpText('bonusSub'))+'</span></span><span class="xp-reward">+'+xpEscape(xpText('xpAmount',{n:xpNumber(bonus.xp||55)}))+'</span></div>'
+      +'<div class="xp-note" data-xp-note role="status"></div></section>';
+    html+='<section class="xp-card xp-section" aria-label="'+xpEscape(xpText('storeTitle'))+'">'
+      +'<div class="xp-section-head"><div><h2>'+xpEscape(xpText('storeTitle'))+'</h2><p>'+xpEscape(xpText('storeSub'))+'</p><p class="xp-store-countdown">'+xpEscape(xpText('storeNext'))+' <strong data-xp-store-reset>'+xpEscape(xpStoreCountdown())+'</strong></p></div></div>'
+      +'<div class="xp-tags">'+tags.map(function(item){return xpTagCardMarkup(item,state);}).join('')+'</div></section>';
+    host.innerHTML=html;
+    if(justUnlocked){var card=host.querySelector('[data-xp-tag-card="'+justUnlocked+'"]');if(card)card.classList.add('is-just-unlocked');}
+    if(xpUi.message)xpShowNote(xpUi.message,xpUi.messageTone);
+    xpUi.resetAt=Date.now()+(Number(state.secondsToReset)||0)*1000;
+    xpTick();xpStartTimer();
+  }
+  function xpShowNote(message,tone){
+    xpUi.message=message;xpUi.messageTone=tone||'';
+    var host=xpHost();var note=host&&host.querySelector('[data-xp-note]');if(!note)return;
+    note.textContent=message;note.className='xp-note is-visible '+(tone==='error'?'is-error':'is-success');
+    clearTimeout(xpUi.noteTimer);xpUi.noteTimer=setTimeout(function(){xpUi.message='';var n=xpHost()&&xpHost().querySelector('[data-xp-note]');if(n)n.className='xp-note';},4200);
+  }
+
+  async function xpShareProfile(){
+    var user=currentUser();if(!user)return;
+    var username=String((user.profile&&user.profile.username)||user.username||'').replace(/^@/,'').trim();
+    if(!username){try{var prof=await window.beBackend.profiles.get(user.uid);username=String(prof&&prof.username||'').replace(/^@/,'').trim();}catch(_){}}
+    if(!username)return;
+    var path='/@'+encodeURIComponent(username);
+    var url=new URL(window.BETVLocaleURL?window.BETVLocaleURL(path):path,location.origin).href;
+    var shared=false,copied=false;
+    try{
+      if(navigator.share){await navigator.share({title:String(user.displayName||'Billie Eilish TV'),url:url});shared=true;}
+      else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);shared=true;copied=true;}
+    }catch(error){if(error&&error.name==='AbortError')return;}
+    if(!shared)return;
+    if(copied)xpShowNote(xpText('copied'),'success');
+    if(window.BETVXP)window.BETVXP.report('share');
+  }
+
+  function xpGoToMission(kind){
+    var nav=page&&page.querySelector('.community-glass-tabs');
+    function tab(name){var b=nav&&nav.querySelector('[data-community-tab="'+name+'"]');if(b)b.click();}
+    if(kind==='community'||kind==='profile_like'||kind==='follow'){tab('community');return;}
+    if(kind==='ranking'){tab('ranking');return;}
+    if(kind==='share'){xpShareProfile();return;}
+    // play, view, save, comment, comment_like: leva para o catálogo
+    tab('home');
+    try{closeCommunity(true,'home');}catch(_){}
+    try{window.scrollTo({top:0,behavior:'smooth'});}catch(_){}
+  }
+
+  async function xpOnTagAction(kind,tag){
+    var X=window.BETVXP;if(!X||xpUi.busyTag)return;
+    xpUi.busyTag=tag;renderXpHub();
+    var justUnlocked='';
+    try{
+      if(kind==='unlock'){
+        await X.unlockTag(tag);
+        justUnlocked=tag;
+        xpUi.message=xpText('tagUnlocked');xpUi.messageTone='success';
+        await X.sync();
+      }else{
+        var active=String((X.state&&X.state.activeTag)||'').toLowerCase()===tag;
+        await X.setTag(active?'':tag);
+        xpUi.message=active?xpText('tagRemoved'):xpText('tagEquipped');xpUi.messageTone='success';
+      }
+    }catch(error){
+      var code=String(error&&(error.message||error.code)||'');
+      xpUi.message=/tag_locked/.test(code)?xpText('tagLocked'):xpText('tagError');xpUi.messageTone='error';
+      try{await X.sync();}catch(_){}
+    }finally{
+      xpUi.busyTag='';
+      renderXpHub(justUnlocked);
+    }
+  }
+
+  function xpBindHub(host){
+    if(host.dataset.xpBound==='1')return;host.dataset.xpBound='1';
+    host.addEventListener('click',function(event){
+      var el=event.target.closest('[data-xp-login],[data-xp-retry],[data-xp-go],[data-xp-unlock],[data-xp-equip]');
+      if(!el||!host.contains(el))return;
+      if(el.hasAttribute('data-xp-login')){
+        if(window.BETVPublicRoutes&&typeof window.BETVPublicRoutes.go==='function')window.BETVPublicRoutes.go('/login');
+        else location.assign(window.BETVLocaleURL?window.BETVLocaleURL('/login'):'/login');
+      }else if(el.hasAttribute('data-xp-retry')){xpUi.loadError=false;renderXpHub();if(window.BETVXP)window.BETVXP.sync().then(function(s){if(!s){xpUi.loadError=true;renderXpHub();}});}
+      else if(el.hasAttribute('data-xp-go'))xpGoToMission(el.getAttribute('data-xp-go'));
+      else if(el.hasAttribute('data-xp-unlock'))xpOnTagAction('unlock',el.getAttribute('data-xp-unlock'));
+      else if(el.hasAttribute('data-xp-equip'))xpOnTagAction('equip',el.getAttribute('data-xp-equip'));
+    });
+  }
+
+  function xpStoreTabOpened(){
+    var X=window.BETVXP;if(!X)return;
+    renderXpHub();
+    if(currentUser()){
+      X.report('store');
+      X.sync().then(function(s){if(!s&&!X.state){xpUi.loadError=true;renderXpHub();}else{xpUi.loadError=false;}});
+    }
+  }
+
+  /* ---- Ranking de XP (mesmo visual do ranking de perfis em destaque) ---- */
+  function xpRankRowNode(item,own){
+    var row=document.createElement(own?'div':'button');
+    if(!own)row.type='button';
+    row.className=(own?'community-ranking-own-row':'community-ranking-row')+' xp-rank-row'+rankToneClass(item)+(own?' is-own':'')+(!own&&isCurrentProfilePerson(item)?' is-current-user':'');
+    var pos=document.createElement('span');pos.className='community-rank-number';
+    pos.textContent='#'+String(item.position||'—');row.appendChild(pos);
+    row.appendChild(createRankAvatar(item.avatarUrl,item.displayName,item.avatarBorderColor||item.avatar_border_color,item.username));
+    var copy=document.createElement('span');copy.className='community-rank-copy';
+    var nameLine=document.createElement('span');nameLine.className='community-rank-name-line';
+    var name=document.createElement('strong');name.textContent=String(item.displayName||item.username||'Usuário');
+    nameLine.appendChild(name);
+    var tagMarkup=communityTagMarkup(item&&item.communityTag);
+    if(tagMarkup){var tag=document.createElement('span');tag.className='community-rank-tag';tag.innerHTML=tagMarkup;nameLine.appendChild(tag);}
+    copy.appendChild(nameLine);
+    var handle=document.createElement('span');handle.className='community-rank-handle';
+    handle.textContent='@'+String(item.username||'usuario').replace(/^@/,'');copy.appendChild(handle);
+    row.appendChild(copy);
+    var value=document.createElement('span');value.className='community-rank-value xp-rank-value';
+    var xp=document.createElement('strong');xp.className='xp-rank-xp';
+    xp.textContent=xpText('xpAmount',{n:xpNumber(item.xp)});
+    var level=document.createElement('small');level.className='xp-rank-level';
+    level.textContent=xpText('levelShort',{n:item.level||1});
+    value.appendChild(xp);value.appendChild(level);row.appendChild(value);
+    if(!own&&item.username){
+      row.addEventListener('click',function(){
+        closeCommunity(false);
+        var route='/@'+encodeURIComponent(String(item.username).replace(/^@/,''));
+        if(window.BETVPublicRoutes&&typeof window.BETVPublicRoutes.go==='function')window.BETVPublicRoutes.go(route);else location.assign(route);
+      });
+    }
+    applyRankBanner(row,item);
+    return row;
+  }
+  function renderXpRanking(data){
+    var host=document.getElementById('communityXpRanking');
+    var own=document.getElementById('communityXpOwn');
+    if(!host)return;
+    host.innerHTML='';
+    var rows=data&&Array.isArray(data.ranking)?data.ranking:[];
+    if(!rows.length){var empty=document.createElement('div');empty.className='community-ranking-empty';empty.textContent=xpText('rankEmpty');host.appendChild(empty);}
+    else {rows.forEach(function(item){host.appendChild(xpRankRowNode(item,false));});hydrateRankingAvatarRings(host);}
+    if(!own)return;
+    own.innerHTML='';
+    var user=currentUser();
+    var me=data&&data.me;
+    var listed=!!(me&&rows.some(function(r){return sameRankingUser(r,me);}));
+    if(!user||listed){own.hidden=true;return;}
+    own.hidden=false;
+    if(data&&data.visible===false){own.className='community-ranking-own is-message';own.textContent=xpText('rankHidden');return;}
+    if(!me||!me.position){own.className='community-ranking-own is-message';own.textContent=xpText('rankNone');return;}
+    own.className='community-ranking-own';
+    own.appendChild(xpRankRowNode(me,true));
+  }
+  async function refreshXpRanking(){
+    var X=window.BETVXP;if(!X)return;
+    var token=++xpUi.rankingToken;
+    try{
+      var data=await X.ranking(50);
+      if(token!==xpUi.rankingToken)return;
+      xpUi.rankingData=data||{ranking:[],me:null,visible:true};
+      renderXpRanking(xpUi.rankingData);
+      renderXpStat();
+    }catch(_){
+      if(token!==xpUi.rankingToken)return;
+      renderXpRanking({ranking:[],me:null,visible:true});
+    }
+  }
+  function renderXpStat(){
+    var node=document.getElementById('communityXpStat');if(!node)return;
+    var X=window.BETVXP;var state=X&&X.state;
+    var strong=node.querySelector('strong');var levelChip=node.querySelector('.community-xp-stat-level');
+    var position=node.querySelector('.community-xp-stat-position');
+    if(!currentUser()||!state){
+      if(strong)strong.textContent=currentUser()?'…':xpText('guestXp');
+      if(levelChip)levelChip.textContent=xpText('levelShort',{n:1});
+      if(position)position.textContent='#—';
+      return;
+    }
+    var level=Number(state.level)||1;
+    if(strong)strong.textContent=xpText('xpAmount',{n:xpNumber(state.xp)});
+    if(levelChip)levelChip.textContent=xpText('levelShort',{n:level});
+    var me=xpUi.rankingData&&xpUi.rankingData.me;
+    if(position)position.textContent=me&&Number(me.position)>0?'#'+String(me.position):'#—';
+  }
+  function xpRankingVisible(){
+    var panel=page&&page.querySelector('[data-community-panel="ranking"]');
+    return !!(panel&&!panel.hidden&&document.body.classList.contains('community-page-active'));
+  }
+  function xpStoreVisible(){
+    var panel=page&&page.querySelector('[data-community-panel="store"]');
+    return !!(panel&&!panel.hidden&&document.body.classList.contains('community-page-active'));
+  }
+  var xpRankingDebounce=0;
+  window.addEventListener('betv:xp',function(){
+    renderXpStat();
+    if(xpStoreVisible()){xpUi.loadError=false;renderXpHub();}
+    else if(xpHost()&&!xpHost().querySelector('.xp-summary')&&window.BETVXP&&window.BETVXP.state)renderXpHub();
+    if(xpRankingVisible()){clearTimeout(xpRankingDebounce);xpRankingDebounce=setTimeout(refreshXpRanking,900);}
+  });
+  window.addEventListener('be:profile-refreshed',function(){if(xpStoreVisible())renderXpHub();});
+
+
   function setupCommunityGlassTabs(){
     if(!page||page.querySelector('.community-glass-tabs'))return;
     var instagram=page.querySelector('#communityInstagramSection');
@@ -734,11 +1314,34 @@
     var nav=document.createElement('nav');
     nav.className='community-glass-tabs';
     nav.setAttribute('aria-label',communityTabsText('aria'));
-    nav.innerHTML=''
-      +'<button type="button" class="community-glass-tab is-active" data-community-tab="home" aria-selected="true">'+communityTabsText('fans')+'</button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="community" aria-selected="false">'+communityTabsText('community')+'</button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="ranking" aria-selected="false">'+communityTabsText('ranking')+'</button>'
-      +'<button type="button" class="community-glass-tab" data-community-tab="store" aria-selected="false">'+communityTabsText('store')+'</button>';
+    var tabIcons={
+      home:'<svg viewBox="0 0 327 790" fill="currentColor" aria-hidden="true"><path d="M286,66 L271,65 L255,69 L235,79 L195,95 L189,99 L170,106 L163,110 L129,124 L127,126 L108,133 L99,138 L57,156 L35,171 L21,185 L10,201 L8,208 L5,212 L2,223 L2,230 L0,236 L0,435 L4,447 L10,455 L19,462 L26,465 L34,465 L35,466 L42,465 L53,460 L59,455 L64,448 L71,432 L73,424 L73,274 L75,272 L79,272 L83,276 L83,696 L82,697 L83,724 L82,725 L82,750 L85,762 L92,774 L107,786 L116,789 L135,788 L149,780 L156,772 L162,757 L162,750 L163,749 L163,686 L164,685 L164,672 L163,671 L164,651 L163,649 L164,648 L164,572 L165,571 L165,439 L166,438 L166,405 L168,403 L171,405 L171,678 L173,686 L179,698 L192,710 L205,715 L218,715 L226,713 L235,708 L244,699 L248,692 L251,682 L251,315 L252,314 L251,185 L254,183 L259,185 L259,364 L263,374 L275,386 L285,390 L299,390 L310,385 L317,379 L322,371 L325,362 L326,109 L322,97 L313,84 L300,73 L294,69 Z M94,0 L78,5 L62,17 L58,23 L56,24 L47,43 L45,52 L45,67 L49,82 L55,93 L72,110 L81,115 L90,118 L101,119 L102,120 L112,120 L125,117 L138,111 L153,98 L162,82 L165,71 L165,49 L162,38 L158,30 L151,20 L141,11 L131,5 L115,0 Z"/></svg>',
+      community:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V19"/></svg>',
+      ranking:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7"/><path d="M3 20.5h18"/></svg>',
+      store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.4 6.3 1.6 1.6 3.1-3.5"/><path d="m3.4 12.3 1.6 1.6 3.1-3.5"/><circle cx="5.7" cy="18.4" r="2"/><path d="M12 6.4h8.6"/><path d="M12 12.4h8.6"/><path d="M12 18.4h8.6"/></svg>'
+    };
+    function tabButton(key,active){
+      var label=communityTabsText(key==='home'?'fans':key);
+      return '<button type="button" class="community-glass-tab'+(active?' is-active':'')+'" data-community-tab="'+key+'" aria-label="'+label+'" title="'+label+'" aria-selected="'+(active?'true':'false')+'"><span class="community-glass-tab-icon" aria-hidden="true">'+tabIcons[key]+'</span><span class="community-glass-tab-label">'+label+'</span></button>';
+    }
+    nav.innerHTML=tabButton('home',true)+tabButton('community',false)+tabButton('ranking',false)+tabButton('store',false);
+    if(!document.getElementById('communityRankingWidgetLayout')){
+      var rankingStyle=document.createElement('style');
+      rankingStyle.id='communityRankingWidgetLayout';
+      rankingStyle.textContent='.community-ranking-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch;margin:0 0 24px}.community-ranking-stats>.community-ranking-stat{min-width:0;box-sizing:border-box}.community-ranking-stat-label{display:block}.community-ranking-stat #communityOwnProfile{display:block;width:100%;min-width:0;box-sizing:border-box;margin-top:12px}.community-ranking-stat #communityOwnProfile:not(.is-message){padding:12px;border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(255,255,255,.035)}.community-ranking-stat #communityOwnProfile:before,.community-ranking-stat #communityOwnProfile:after{display:none!important;content:none!important}.community-ranking-stat .community-ranking-own-row{display:grid;grid-template-columns:34px 42px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:5px 8px;width:100%;min-width:0;box-sizing:border-box}.community-ranking-stat .community-ranking-own-row .community-rank-number{grid-column:1;grid-row:1 / span 2;justify-self:center}.community-ranking-stat .community-ranking-own-row .community-rank-avatar{grid-column:2;grid-row:1 / span 2;width:42px;height:42px;flex:none}.community-ranking-stat .community-ranking-own-row .community-rank-copy{grid-column:3;grid-row:1;min-width:0}.community-ranking-stat .community-ranking-own-row .community-rank-name-line{display:flex;flex-wrap:wrap;gap:5px;min-width:0}.community-ranking-stat .community-ranking-own-row .community-rank-name-line strong{overflow-wrap:anywhere}.community-ranking-stat .community-ranking-own-row .community-rank-value{grid-column:3;grid-row:2;justify-self:start;font-size:12px}.community-ranking-stat .community-ranking-own-row .community-rank-tag{max-width:100%}@media(max-width:700px){.community-ranking-stats{gap:10px;margin-bottom:20px}.community-ranking-stat{padding:16px!important}.community-ranking-stat #communityOwnProfile{margin-top:10px;padding:10px!important}.community-ranking-stat .community-ranking-own-row{grid-template-columns:30px 36px minmax(0,1fr);gap:4px 6px}.community-ranking-stat .community-ranking-own-row .community-rank-avatar{width:36px;height:36px}.community-ranking-stat .community-ranking-own-row .community-rank-value{font-size:11px}.community-ranking-stat #communityOwnProfile.has-profile-banner{position:relative;overflow:hidden;background-image:linear-gradient(180deg,rgba(8,9,12,.50),rgba(8,9,12,.88)),var(--community-own-banner);background-size:cover;background-position:center;border-color:rgba(255,255,255,.18);min-height:118px;display:flex;align-items:center;justify-content:center}.community-ranking-stat .community-ranking-own-row{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;min-height:96px;padding:8px 4px}.community-ranking-stat .community-ranking-own-row .community-rank-copy{order:1;display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%;gap:1px}.community-ranking-stat .community-ranking-own-row .community-rank-avatar{order:0;width:30px;height:30px}.community-ranking-stat .community-ranking-own-row .community-rank-name-line{justify-content:center}.community-ranking-stat .community-ranking-own-row .community-rank-name-line strong{font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.community-ranking-own-handle{display:block;font-size:9px;line-height:1.1;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.community-ranking-stat .community-ranking-own-row .community-rank-number{order:2;font-size:19px;font-weight:850;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}.community-ranking-stat .community-ranking-own-row .community-rank-value{display:none}}';
+      document.head.appendChild(rankingStyle);
+    }
+    if(!document.getElementById('communityInstagramSixPosts')){
+      var instagramSixStyle=document.createElement('style');instagramSixStyle.id='communityInstagramSixPosts';
+      instagramSixStyle.textContent='@media(min-width:761px){.community-instagram-rail{gap:12px}.community-instagram-post{flex:0 0 calc((100% - 60px)/6);width:calc((100% - 60px)/6);min-width:0}.community-instagram-post-cover{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}}';
+      document.head.appendChild(instagramSixStyle);
+    }
+    if(!document.getElementById('communityGlassTabMobileIcons')){
+      var iconStyle=document.createElement('style');
+      iconStyle.id='communityGlassTabMobileIcons';
+      iconStyle.textContent='.community-glass-tab-icon{display:inline-flex;align-items:center;justify-content:center;flex:none}.community-glass-tab-icon svg{display:block;width:21px;height:21px}.community-glass-tab-label{display:none}@media(max-width:700px){.community-glass-tabs .community-glass-tab{min-width:0;display:flex;align-items:center;justify-content:center;gap:0;padding:10px 0}.community-glass-tab-label{display:none}.community-glass-tab-icon{display:inline-flex}.community-glass-tab-icon svg{width:22px;height:22px}.community-glass-tabs .community-glass-tab[data-community-tab=\"home\"] .community-glass-tab-icon svg{width:9px;height:22px;flex:none}}';
+      document.head.appendChild(iconStyle);
+    }
     instagram.insertAdjacentElement('afterend',nav);
     var panels={};
     ['home','community','ranking','store'].forEach(function(key){
@@ -769,23 +1372,66 @@
       panels.ranking.appendChild(rankingSection);
       var stats=document.createElement('div');
       stats.className='community-ranking-stats';
-      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span><strong>'+communityTabsText('positionUpdated')+'</strong></div><div class="community-ranking-stat community-xp-stat"><span class="community-ranking-stat-label">'+communityTabsText('xp')+'</span><strong>'+communityTabsText('soon')+'</strong></div>';
-      rankingSection.insertBefore(stats,rankingSection.querySelector('.community-ranking-wrap'));
+      stats.innerHTML='<div class="community-ranking-stat"><span class="community-ranking-stat-label">'+communityTabsText('rankingPosition')+'</span></div><div class="community-ranking-stat community-xp-stat" id="communityXpStat"><span class="community-ranking-stat-label">'+xpText('yourXp')+'</span><div class="community-xp-stat-value"><span class="community-xp-stat-level">Nv. 1</span><strong class="is-xp">…</strong><span class="community-xp-stat-position">#—</span></div></div>';
+      rankingSection.insertBefore(stats,rankingSection.querySelector('.community-featured-head')||rankingSection.firstChild);
       var ownPosition=page.querySelector('#communityOwnProfile');
       var positionCard=stats.querySelector('.community-ranking-stat');
       if(ownPosition&&positionCard){
         positionCard.appendChild(ownPosition);
         ownPosition.hidden=false;
       }
-      var level=document.createElement('section');
-      level.className='community-level-coming';
-      level.innerHTML='<h2>'+communityTabsText('level')+'</h2><span class="community-coming-pill">'+communityTabsText('soon')+'</span>';
-      panels.ranking.appendChild(level);
+      var switchNav=document.createElement('div');
+      switchNav.className='community-ranking-switch';
+      switchNav.setAttribute('role','tablist');
+      switchNav.setAttribute('aria-label',xpText('rankTitle'));
+      switchNav.innerHTML='<button type="button" class="community-ranking-switch-btn is-active" role="tab" aria-selected="true" data-ranking-view="xp">Ranking de XP</button><button type="button" class="community-ranking-switch-btn" role="tab" aria-selected="false" data-ranking-view="profiles">Perfis em destaque</button>';
+      stats.insertAdjacentElement('afterend',switchNav);
+      var rankingContent=document.createElement('div');
+      rankingContent.className='community-ranking-switch-content';
+      switchNav.insertAdjacentElement('afterend',rankingContent);
+      var featuredHead=rankingSection.querySelector('.community-featured-head');
+      var featuredWrap=rankingSection.querySelector('.community-ranking-wrap');
+      var featuredPanel=document.createElement('div');
+      featuredPanel.className='community-ranking-view community-ranking-view-profiles';
+      featuredPanel.dataset.rankingPanel='profiles';
+      featuredPanel.hidden=true;
+      if(featuredHead)featuredPanel.appendChild(featuredHead);
+      if(featuredWrap)featuredPanel.appendChild(featuredWrap);
+      rankingContent.appendChild(featuredPanel);
+      var xpRankSection=document.createElement('section');
+      xpRankSection.className='community-section community-xp-ranking community-ranking-view community-ranking-view-xp';
+      xpRankSection.id='communityXpRankingSection';
+      xpRankSection.dataset.rankingPanel='xp';
+      xpRankSection.innerHTML='<div class="community-section-head community-featured-head"><div class="community-section-title"><h2>'+xpText('rankTitle')+'</h2><p class="community-section-subtitle">'+xpText('rankSub')+'</p></div><details class="community-rules-details"><summary class="community-rules-button">'+xpText('rulesTitle')+'</summary><div class="community-rules-panel" id="communityXpRules"><p>'+xpText('rulesIntro')+'</p><p>'+xpText('rulesMissions')+'</p><p>'+xpText('rulesBonus')+'</p><p>'+xpText('rulesLevels')+'</p><p>'+xpText('rulesRanking')+'</p><p>'+xpText('rulesVisibility')+'</p></div></details></div><div class="community-ranking-wrap"><div class="community-ranking-card" id="communityXpRanking"></div><div class="community-ranking-own" id="communityXpOwn" hidden></div></div>';
+      rankingContent.appendChild(xpRankSection);
+      switchNav.addEventListener('click',function(event){
+        var button=event.target.closest('[data-ranking-view]');
+        if(!button)return;
+        var selected=button.dataset.rankingView;
+        switchNav.querySelectorAll('[data-ranking-view]').forEach(function(item){
+          var active=item===button;
+          item.classList.toggle('is-active',active);
+          item.setAttribute('aria-selected',active?'true':'false');
+        });
+        rankingContent.querySelectorAll('[data-ranking-panel]').forEach(function(panel){
+          panel.hidden=panel.dataset.rankingPanel!==selected;
+        });
+        if(selected==='xp')refreshXpRanking();
+        else refreshCommunity(false);
+      });
+      ensureXpStyle();renderXpStat();refreshXpRanking();
+      if(!document.getElementById('communityRankingSwitchStyle')){
+        var switchStyle=document.createElement('style');
+        switchStyle.id='communityRankingSwitchStyle';
+        switchStyle.textContent='.community-ranking-switch{display:flex;align-items:center;justify-content:center;gap:5px;width:max-content;max-width:100%;margin:0 auto 18px;padding:4px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}.community-ranking-switch-btn{appearance:none;border:0;border-radius:10px;padding:9px 14px;background:transparent;color:rgba(255,255,255,.62);font-family:inherit;font-size:12px;font-weight:650;line-height:1.2;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}.community-ranking-switch-btn.is-active{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.14)}.community-ranking-view[hidden]{display:none!important}.community-ranking-switch-content>.community-ranking-view{min-width:0}@media(max-width:600px){.community-ranking-switch{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px;margin-bottom:15px}.community-ranking-switch-btn{padding:10px 8px;font-size:11px;white-space:nowrap}}@media(prefers-reduced-motion:reduce){.community-ranking-switch-btn{transition:none}}';
+        document.head.appendChild(switchStyle);
+      }
     }
-    var store=document.createElement('section');
-    store.className='community-store-coming';
-    store.innerHTML='<h2>'+communityTabsText('storeTitle')+'</h2><span class="community-coming-pill">'+communityTabsText('soon')+'</span>';
-    panels.store.appendChild(store);
+    var xpHubHost=document.createElement('div');
+    xpHubHost.className='xp-hub';
+    xpHubHost.id='communityXpHub';
+    panels.store.appendChild(xpHubHost);
+    ensureXpStyle();xpBindHub(xpHubHost);renderXpHub();
     var ong=page.querySelector('#communityOngSpotlight');
     if(ong)panels.community.appendChild(ong);
     nav.addEventListener('click',function(event){
@@ -798,8 +1444,9 @@
         item.setAttribute('aria-selected',active?'true':'false');
       });
       Object.keys(panels).forEach(function(key){panels[key].hidden=key!==selected;});
-      if(selected==='community')scheduleSimilarFans();
-      if(selected==='ranking')refreshCommunity(false);
+      if(selected==='community'){scheduleSimilarFans();if(window.BETVXP)window.BETVXP.report('community');}
+      if(selected==='ranking'){refreshCommunity(false);if(window.BETVXP){window.BETVXP.report('ranking');window.BETVXP.sync();}refreshXpRanking();renderXpStat();}
+      if(selected==='store')xpStoreTabOpened();
     });
   }
 
@@ -811,12 +1458,12 @@
     page.id='communityPage';
     page.className='community-page';
     page.hidden=true;
-    page.setAttribute('aria-label','Comunidade dos Avocados');
+    page.setAttribute('aria-label',t('Comunidade dos Avocados'));
     page.innerHTML=''
       +'<div class="community-page-inner">'
-      +  '<section class="community-hero-banner" aria-label="Banner da comunidade" hidden><div class="community-hero-banner-frame"><img alt="Banner da comunidade" loading="eager" decoding="async" fetchpriority="high"><div class="community-hero-banner-overlay" aria-hidden="true"></div></div></section>'
+      +  '<section class="community-hero-banner" aria-label="'+t('Banner da comunidade')+'" hidden><div class="community-hero-banner-frame"><img alt="'+t('Banner da comunidade')+'" loading="eager" decoding="async" fetchpriority="high"><div class="community-hero-banner-overlay" aria-hidden="true"></div></div></section>'
       +  '<div class="community-content-shell">'
-      +    '<header class="community-page-heading"><h1>Comunidade dos Avocados</h1><p>Descubra o que os fãs estão assistindo, salvando e curtindo dentro do Billie Eilish TV.</p></header>'
+      +    '<header class="community-page-heading"><h1>'+t('Comunidade dos Avocados')+'</h1><p>'+t('Descubra o que os fãs estão assistindo, salvando e curtindo dentro do Billie Eilish TV.')+'</p></header>'
       +    '<section class="community-instagram-section" id="communityInstagramSection" aria-labelledby="communityInstagramTitle">'
       +      '<div class="community-instagram-card">'
       +        '<span class="community-instagram-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg></span>'
@@ -824,13 +1471,13 @@
       +        '<a class="community-instagram-follow" href="https://www.instagram.com/billieilishtv_/" target="_blank" rel="noopener noreferrer" aria-label="'+t('Seguir no Instagram')+' @billieilishtv_"><span>'+t('Seguir')+'</span></a>'
       +      '</div>'
       +      '<div class="video-rail-shell community-instagram-rail-shell">'
-      +        '<button class="video-rail-arrow prev" type="button" aria-label="Ver posts anteriores" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'
-      +        '<div id="communityLatestReel" class="community-instagram-rail" tabindex="0" role="region" aria-label="Posts recentes do Instagram"></div>'
-      +        '<button class="video-rail-arrow next" type="button" aria-label="Ver mais posts" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
+      +        '<button class="video-rail-arrow prev" type="button" aria-label="'+t('Ver posts anteriores')+'" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'
+      +        '<div id="communityLatestReel" class="community-instagram-rail" tabindex="0" role="region" aria-label="'+t('Posts recentes do Instagram')+'"></div>'
+      +        '<button class="video-rail-arrow next" type="button" aria-label="'+t('Ver mais posts')+'" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
       +      '</div>'
       +    '</section>'
-      +    '<section class="community-section" id="communityContinueSection"><div class="community-section-head"><h2>Continue assistindo</h2></div><div id="communityContinueContent"></div></section>'
-      +    '<section class="community-section"><div class="community-section-head"><h2>Favoritos dos fãs</h2></div><div id="communityFavoritesContent"></div></section>'
+      +    '<section class="community-section" id="communityContinueSection"><div class="community-section-head"><h2>'+t('Continue assistindo')+'</h2></div><div id="communityContinueContent"></div></section>'
+      +    '<section class="community-section"><div class="community-section-head"><h2>'+t('Favoritos dos fãs')+'</h2></div><div id="communityFavoritesContent"></div></section>'
 
       +    '<section class="community-section" id="communitySimilarSection" aria-labelledby="communitySimilarTitle"><div class="community-section-head community-featured-head"><div class="community-section-title"><h2 id="communitySimilarTitle">'+similarCopy('title')+'</h2><p class="community-section-subtitle">'+similarCopy('subtitle')+'</p></div></div><div id="communitySimilarContent" class="community-similar-list" role="status" aria-live="polite"></div></section>'
       +    '<section class="community-instagram-section community-share-section" id="communityShareSection" aria-labelledby="communityShareTitle">'
@@ -840,15 +1487,15 @@
       +        '<button class="community-instagram-follow community-share-action notranslate" id="communityShareAction" data-i18n-ignore translate="no" type="button"></button>'
       +      '</div>'
       +    '</section>'
-      +    '<section class="community-section"><div class="community-section-head community-featured-head"><div class="community-section-title"><h2>Perfis em destaque</h2><p class="community-section-subtitle">Compartilhe seu perfil para receber curtidas e aparecer no ranking.</p></div><details class="community-rules-details"><summary class="community-rules-button">Regras</summary><div class="community-rules-panel" id="communityProfileRules"><p>Este ranking mostra os perfis que mais receberam curtidas da comunidade. Compartilhe seu perfil com outros usuários para que eles conheçam sua página e possam curti-la.</p><p>No final de cada mês, o 1º, 2º e 3º lugar ganham uma tag especial no perfil:</p><div class="community-rules-tags"><div class="community-rules-tag-row"><span class="community-rules-place">1° lugar</span><span class="community-award-tag is-avocado notranslate" data-i18n-ignore translate="no">Avocado</span></div><div class="community-rules-tag-row"><span class="community-rules-place">2° lugar</span><span class="community-award-tag is-eyelash notranslate" data-i18n-ignore translate="no">Eyelash</span></div><div class="community-rules-tag-row"><span class="community-rules-place">3° lugar</span><span class="community-award-tag is-blohsh notranslate" data-i18n-ignore translate="no">Blohsh</span></div></div></div></details></div><div class="community-ranking-wrap"><div class="community-ranking-card" id="communityProfileRanking"></div><div class="community-ranking-own" id="communityOwnProfile" hidden></div></div></section>'
+       +    '<section class="community-section"><div class="community-section-head community-featured-head"><div class="community-section-title"><h2>'+t('Perfis em destaque')+'</h2><p class="community-section-subtitle">'+t('Compartilhe seu perfil para receber curtidas e aparecer no ranking.')+'</p></div><details class="community-rules-details"><summary class="community-rules-button">'+t('Regras')+'</summary><div class="community-rules-panel" id="communityProfileRules"><p>'+t('Este ranking mostra os perfis que mais receberam curtidas da comunidade. Compartilhe seu perfil com outros usuários para que eles conheçam sua página e possam curti-la.')+'</p><p>'+t('No final de cada mês, o 1º, 2º e 3º lugar ganham uma tag especial no perfil:')+'</p><div class="community-rules-tags"><div class="community-rules-tag-row"><span class="community-rules-place">'+t('1° lugar')+'</span><span class="community-award-tag is-avocado notranslate" data-i18n-ignore translate="no">Avocado</span></div><div class="community-rules-tag-row"><span class="community-rules-place">'+t('2° lugar')+'</span><span class="community-award-tag is-eyelash notranslate" data-i18n-ignore translate="no">Eyelash</span></div><div class="community-rules-tag-row"><span class="community-rules-place">'+t('3° lugar')+'</span><span class="community-award-tag is-blohsh notranslate" data-i18n-ignore translate="no">Blohsh</span></div></div></div></details></div><div class="community-ranking-wrap"><div class="community-ranking-card" id="communityProfileRanking"></div><div class="community-ranking-own" id="communityOwnProfile" hidden></div></div></section>'
       +    '<section class="community-section community-popular-albums-section" id="communityPopularAlbumsSection" aria-labelledby="communityPopularAlbumsTitle"><div class="community-section-head"><h2 id="communityPopularAlbumsTitle">'+albumCopy('title')+'</h2></div><div id="communityPopularAlbumsContent" aria-live="polite"></div></section>'
-      +    '<div class="community-supporters-cta-wrap"><button class="community-supporters-cta" id="communitySupportersButton" type="button">Ver fãs que apoiam o site</button></div>'
-      +    '<section class="community-ong-spotlight" id="communityOngSpotlight" hidden aria-label="Apoie uma ONG"><div class="community-ong-spotlight-frame"><img id="communityOngSpotlightImage" alt="Apoie uma ONG" loading="lazy" decoding="async" fetchpriority="low"><div class="community-ong-spotlight-overlay" aria-hidden="true"></div><a class="community-ong-spotlight-button" href="/ong" data-open-donate="true">Apoie uma ONG</a></div></section>'
+      +    '<div class="community-supporters-cta-wrap"><button class="community-supporters-cta" id="communitySupportersButton" type="button">'+t('Ver fãs que apoiam o site')+'</button></div>'
+      +    '<section class="community-ong-spotlight" id="communityOngSpotlight" hidden aria-label="'+t('Apoie uma ONG')+'"><div class="community-ong-spotlight-frame"><img id="communityOngSpotlightImage" alt="'+t('Apoie uma ONG')+'" loading="lazy" decoding="async" fetchpriority="low"><div class="community-ong-spotlight-overlay" aria-hidden="true"></div><a class="community-ong-spotlight-button" href="/ong" data-open-donate="true">'+t('Apoie uma ONG')+'</a></div></section>'
       +  '</div>'
       +'</div>';
     main.appendChild(page);
-    setupCommunityGlassTabs();
-    var similarRail=page.querySelector('#communitySimilarContent');
+         setupCommunityGlassTabs();
+var similarRail=page.querySelector('#communitySimilarContent');
     if(similarRail){
       var similarShell=document.createElement('div');
       similarRail.parentNode.insertBefore(similarShell,similarRail);
@@ -1744,6 +2391,71 @@
     }
   }
 
+  // Banner escolhido pela pessoa, usado como fundo dos cards do ranking.
+  var rankBannerCache=Object.create(null);
+  var rankBannerObserver=null;
+  function rankBannerUsername(item){return String(item&&item.username||'').replace(/^@/,'').trim().toLowerCase();}
+  function rankBannerDirect(item){
+    var raw=item&&(item.bannerUrl||item.banner_url||item.profileBannerUrl||item.profile_banner_url);
+    if(!raw&&item&&isCurrentProfilePerson(item)){
+      var me=currentUser();
+      raw=me&&((me.profile&&me.profile.bannerUrl)||me.bannerUrl);
+    }
+    return safeSimilarImage(raw);
+  }
+  function resolveRankBanner(item){
+    var direct=rankBannerDirect(item);
+    if(direct)return Promise.resolve(direct);
+    var key=rankBannerUsername(item);
+    if(!key)return Promise.resolve('');
+    if(rankBannerCache[key])return rankBannerCache[key];
+    rankBannerCache[key]=(async function(){
+      try{
+        await Promise.resolve(window.beBackend&&window.beBackend.ready);
+        var client=window.beBackend&&window.beBackend.client;
+        if(!client||typeof client.rpc!=='function')throw new Error('banner_backend_unavailable');
+        var result=await client.rpc('get_public_profile',{p_username:key});
+        if(result&&result.error)throw result.error;
+        var row=Array.isArray(result&&result.data)?result.data[0]:(result&&result.data);
+        return safeSimilarImage(row&&(row.banner_url||row.bannerUrl));
+      }catch(error){delete rankBannerCache[key];return '';}
+    })();
+    return rankBannerCache[key];
+  }
+  function paintRankBanner(container,item){
+    if(!container||container.dataset.rankBanner==='1')return;
+    resolveRankBanner(item).then(function(url){
+      if(!url||!container.isConnected||container.dataset.rankBanner==='1')return;
+      container.dataset.rankBanner='1';
+      var bg=document.createElement('span');bg.className='community-rank-banner';bg.setAttribute('aria-hidden','true');
+      var img=document.createElement('img');img.alt='';img.decoding='async';img.loading='lazy';
+      img.addEventListener('error',function(){bg.remove();container.classList.remove('has-rank-banner');delete container.dataset.rankBanner;},{once:true});
+      img.src=url;bg.appendChild(img);
+      container.insertBefore(bg,container.firstChild);
+      container.classList.add('has-rank-banner');
+    });
+  }
+  function applyRankBanner(container,item){
+    if(!container||!item)return;
+    if(rankBannerDirect(item)||typeof window.IntersectionObserver!=='function'){paintRankBanner(container,item);return;}
+    if(!rankBannerObserver){
+      rankBannerObserver=new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(!entry.isIntersecting)return;
+          rankBannerObserver.unobserve(entry.target);
+          var data=entry.target.__rankBannerItem;entry.target.__rankBannerItem=null;
+          if(data)paintRankBanner(entry.target,data);
+        });
+      },{rootMargin:'240px 0px'});
+    }
+    container.__rankBannerItem=item;
+    rankBannerObserver.observe(container);
+  }
+  function setOwnRankBanner(own,url){
+    own.style.setProperty('--community-own-banner','url("'+String(url).replace(/["\\]/g,'')+'")');
+    own.classList.add('has-profile-banner');
+  }
+
   function renderProfileRanking(rows){
     var host=document.getElementById('communityProfileRanking');if(!host)return;host.innerHTML='';
     if(!Array.isArray(rows)||!rows.length){var empty=document.createElement('div');empty.className='community-ranking-empty';empty.textContent=t('Ainda não há perfis suficientes para este ranking.');host.appendChild(empty);return;}
@@ -1755,20 +2467,32 @@
       var value=document.createElement('span');value.className='community-rank-value';value.textContent=Number(item.likes)===1?t('1 curtida'):t('{count} curtidas',{count:Number(item.likes)||0});button.appendChild(value);
       button.addEventListener('click',function(){closeCommunity(false);var route='/@'+encodeURIComponent(String(item.username||'').replace(/^@/,''));if(window.BETVPublicRoutes&&typeof window.BETVPublicRoutes.go==='function')window.BETVPublicRoutes.go(route);else location.assign(route);});
       host.appendChild(button);
+      applyRankBanner(button,item);
     });
     hydrateRankingAvatarRings(host);
   }
 
-  function renderOwnRanking(hostId,item,visibility,hideBecauseListed){
+  function renderOwnRanking(hostId,item,visibility){
     var own=document.getElementById(hostId);if(!own)return;own.innerHTML='';
-    if(!currentUser()||hideBecauseListed){own.hidden=true;return;}
+    // O widget da própria pessoa permanece visível mesmo quando ela também aparece na lista pública.
+    if(!currentUser()){own.hidden=true;return;}
     if(visibility===false){own.hidden=false;own.className='community-ranking-own is-message';own.textContent=t('Você não está participando dos rankings públicos.');return;}
     if(!item||!item.position){own.hidden=false;own.className='community-ranking-own is-message';own.textContent=t('Ainda não há perfis suficientes para este ranking.');return;}
     own.hidden=false;own.className='community-ranking-own';
+    // Banner escolhido pela pessoa: vem no item do ranking ou é buscado no perfil público.
+    var bannerToken=(own.__bannerToken=(own.__bannerToken||0)+1);
+    own.style.removeProperty('--community-own-banner');own.classList.remove('has-profile-banner');
+    var directBanner=rankBannerDirect(item);
+    if(directBanner)setOwnRankBanner(own,directBanner);
+    else resolveRankBanner(item).then(function(url){
+      if(!url||own.__bannerToken!==bannerToken||!own.isConnected||own.classList.contains('is-message'))return;
+      setOwnRankBanner(own,url);
+    });
     var row=document.createElement('div');row.className='community-ranking-own-row';
     var pos=document.createElement('span');pos.className='community-rank-number';pos.textContent='#'+String(item.position);row.appendChild(pos);
     row.appendChild(createRankAvatar(item.avatarUrl,item.displayName,item.avatarBorderColor||item.avatar_border_color,item.username));
-    var copy=document.createElement('span');copy.className='community-rank-copy';var nameLine=document.createElement('span');nameLine.className='community-rank-name-line';var strong=document.createElement('strong');strong.textContent=String(item.displayName||item.username||'Usuário');nameLine.appendChild(strong);var ownTagMarkup=communityTagMarkup(item&&item.communityTag);if(ownTagMarkup){var ownTag=document.createElement('span');ownTag.className='community-rank-tag';ownTag.innerHTML=ownTagMarkup;nameLine.appendChild(ownTag);}copy.appendChild(nameLine);row.appendChild(copy);
+    var copy=document.createElement('span');copy.className='community-rank-copy';var nameLine=document.createElement('span');nameLine.className='community-rank-name-line';var strong=document.createElement('strong');strong.textContent=String(item.displayName||item.username||'Usuário');nameLine.appendChild(strong);var ownTagMarkup=communityTagMarkup(item&&item.communityTag);if(ownTagMarkup){var ownTag=document.createElement('span');ownTag.className='community-rank-tag';ownTag.innerHTML=ownTagMarkup;nameLine.appendChild(ownTag);}copy.appendChild(nameLine);
+    var handle=document.createElement('small');handle.className='community-ranking-own-handle';handle.textContent='@'+String(item.username||'').replace(/^@/,'');copy.appendChild(handle);row.appendChild(copy);
     var value=document.createElement('span');value.className='community-rank-value';value.textContent=Number(item.likes)===1?t('1 curtida'):t('{count} curtidas',{count:Number(item.likes)||0});row.appendChild(value);
     own.appendChild(row);
     hydrateRankingAvatarRings(own);
@@ -1784,7 +2508,7 @@
     renderRail('communityFavoritesContent',payload.fanFavorites||[],t('Os favoritos da comunidade aparecerão aqui.'));
     var profileRows=payload.profileRanking||[];
     renderProfileRanking(profileRows);
-    renderOwnRanking('communityOwnProfile',payload.myProfilePosition,payload.rankingVisibility!==false,rankingContainsUser(profileRows,payload.myProfilePosition));
+    renderOwnRanking('communityOwnProfile',payload.myProfilePosition,payload.rankingVisibility!==false,false);
     if(user&&payload.rankingVisibility!==null&&payload.rankingVisibility!==undefined)writeRankingPreference(user.uid,payload.rankingVisibility!==false);
     ['communityContinueContent','communityFavoritesContent','communityProfileRanking','communityOwnProfile'].forEach(function(id){
       var updated=document.getElementById(id);if(updated)applyI18n(updated);
