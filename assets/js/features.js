@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   // Build-generated content revision prevents long-lived caches from serving outdated modules.
-  const buildRevision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'betv-xp-medal-border-v22');
+  const buildRevision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'betv-xp-medal-border-v22')+'-xp-featured-20261210';
   const revisions = {account:buildRevision,community:buildRevision};
   const pending = new Map();
   const ready = new Set();
@@ -195,6 +195,7 @@
   // Títulos das missões: [singular, plural] por idioma (pt-br, en-us, es, fr, it).
   const MISSION_TITLES = {
     play: [['Dê play em {n} conteúdo', 'Dê play em {n} conteúdos'], ['Play {n} title', 'Play {n} titles'], ['Dale play a {n} contenido', 'Dale play a {n} contenidos'], ['Lancez {n} contenu', 'Lancez {n} contenus'], ['Avvia {n} contenuto', 'Avvia {n} contenuti']],
+    play_featured: ['Assista ao vídeo em destaque', 'Play the featured video', 'Reproduce el video destacado', 'Lancez la vidéo à la une', 'Avvia il video in evidenza'],
     view: [['Abra {n} título do catálogo', 'Abra {n} títulos do catálogo'], ['Open {n} title from the catalog', 'Open {n} titles from the catalog'], ['Abre {n} título del catálogo', 'Abre {n} títulos del catálogo'], ['Ouvrez {n} titre du catalogue', 'Ouvrez {n} titres du catalogue'], ['Apri {n} titolo del catalogo', 'Apri {n} titoli del catalogo']],
     save: [['Salve {n} conteúdo nos favoritos', 'Salve {n} conteúdos nos favoritos'], ['Save {n} title to favorites', 'Save {n} titles to favorites'], ['Guarda {n} contenido en favoritos', 'Guarda {n} contenidos en favoritos'], ['Ajoutez {n} contenu aux favoris', 'Ajoutez {n} contenus aux favoris'], ['Salva {n} contenuto nei preferiti', 'Salva {n} contenuti nei preferiti']],
     comment: [['Comente em {n} vídeo', 'Comente em {n} vídeos'], ['Comment on {n} video', 'Comment on {n} videos'], ['Comenta en {n} video', 'Comenta en {n} videos'], ['Commentez {n} vidéo', 'Commentez {n} vidéos'], ['Commenta {n} video', 'Commenta {n} video']],
@@ -390,12 +391,17 @@
     post_video_comment: 1, toggle_video_comment_like: 1, toggle_profile_like: 1, set_profile_follow: 1,
     track_content_interactions_batch: 1, track_content_interaction: 1, record_community_watch: 1, record_profile_watch: 1
   };
+  const FEATURED_MISSION_CONTENT_ID = 'b007c6f9-899e-4968-bb1b-cb9b24e40ad0';
+  function reportPlay(id) {
+    report('play', id);
+    if (String(id || '').toLowerCase() === FEATURED_MISSION_CONTENT_ID) report('play_featured', id);
+  }
   function onRpc(name, body) {
     let payload = null;
     try { payload = body ? JSON.parse(body) : null; } catch (_) {}
     if (name === 'record_community_watch' || name === 'record_profile_watch') {
       const id = payload && payload.p_content_id;
-      if (id) report('play', id);
+      if (id) reportPlay(id);
     } else if (name === 'track_content_interactions_batch') {
       const events = payload && Array.isArray(payload.p_events) ? payload.p_events : [];
       events.forEach(event => {
@@ -403,14 +409,14 @@
         const id = event && event.contentId;
         if (!id) return;
         if (type === 'view') report('view', id);
-        else if (type === 'click') report('play', id);
+        else if (type === 'click') reportPlay(id);
         else if (type === 'save' && event.active) report('save', id);
       });
     } else if (name === 'track_content_interaction') {
       const type = String(payload && payload.p_event_type || '').toLowerCase();
       const id = payload && payload.p_content_id;
       if (id && type === 'view') report('view', id);
-      else if (id && type === 'click') report('play', id);
+      else if (id && type === 'click') reportPlay(id);
       else if (id && type === 'save' && payload.p_active) report('save', id);
     }
     schedule(1200);
