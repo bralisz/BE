@@ -973,6 +973,13 @@
     document.head.appendChild(style);
   }
 
+  function xpLevelPalette(level){
+    // Cor do nível: começa azul e muda a cada faixa de níveis.
+    var tiers=[[1,'#5eb1ff','#0a84ff'],[5,'#62e3e8','#0fa5b8'],[10,'#86e49a','#1fa855'],[15,'#ffe272','#d9a400'],[20,'#ffbb73','#ff7a00'],[25,'#ff9792','#ff3b30'],[30,'#ff8ccb','#e5337f'],[40,'#cda3ff','#7c3aed'],[50,'#fff0b3','#c9971c']];
+    var pick=tiers[0],n=Number(level)||1;
+    tiers.forEach(function(t){if(n>=t[0])pick=t;});
+    return [pick[1],pick[2]];
+  }
   function xpHost(){
     var host=document.getElementById('communityXpHub');
     return host&&host.isConnected?host:null;
@@ -1097,7 +1104,7 @@
     var tags=(Array.isArray(state.tags)?state.tags:[]).filter(function(item,index){return !!item.owned||(index>=cycle*4&&index<cycle*4+4);});
     var html='';
     html+='<section class="xp-card xp-summary" aria-label="XP">'
-      +'<div class="xp-level-badge" aria-hidden="true">'+xpEscape(xpText('level',{n:'\u0000'}).split('\u0000')[0].trim()||'Nv')+'<b>'+level+'</b></div>'
+      +'<div class="xp-level-badge" aria-hidden="true" style="--xp-lv-a:'+xpLevelPalette(level)[0]+';--xp-lv-b:'+xpLevelPalette(level)[1]+'">'+xpEscape(xpText('level',{n:'\u0000'}).split('\u0000')[0].trim()||'Nv')+'<b>'+level+'</b></div>'
       +'<div class="xp-summary-copy"><strong>'+xpEscape(xpText('xpAmount',{n:xpNumber(state.xp)}))+'</strong>'
       +'<div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'
       +'<span>'+xpEscape(xpText('toNext',{n:xpNumber(Math.max(0,next-(Number(state.xp)||0))),m:level+1}))+'</span></div>'
