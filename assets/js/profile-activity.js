@@ -22,6 +22,23 @@
  function remember(key,value){cache.delete(key);cache.set(key,{value,time:Date.now()});if(cache.size>80)cache.delete(cache.keys().next().value);}
  const cleanUrl=value=>{try{const url=new URL(String(value||''),location.origin);return url.protocol==='https:'&&url.origin===location.origin||url.protocol==='https:'&&!url.username&&!url.password?url.href:'';}catch(_){return '';}};
  function close(){if(card)card.hidden=true;}
+ // The card uses the viewed profile's banner as its background.
+ function syncBanner(){
+  if(!card)return;
+  const wrap=$('profilePageBanner'),img=$('profilePageBannerImg');
+  const raw=img&&wrap&&!wrap.hidden?String(img.getAttribute('src')?img.currentSrc||img.src:''):'';
+  const src=(raw?cleanUrl(raw):'').replace(/[\\"\r\n]/g,'');
+  if(src){card.style.setProperty('--recent-watch-banner','url(\"'+src+'\")');card.classList.add('has-banner');}
+  else{card.style.removeProperty('--recent-watch-banner');card.classList.remove('has-banner');}
+ }
+ // The whole block opens the content, not only the thumbnail.
+ function openFromCard(event){
+  if(event.defaultPrevented||event.button>0)return;
+  const link=card&&card.querySelector('a.profile-recent-watch-media');
+  if(!link||event.target.closest('a'))return;
+  event.preventDefault();
+  link.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,ctrlKey:event.ctrlKey,metaKey:event.metaKey,shiftKey:event.shiftKey,altKey:event.altKey}));
+ }
  function attach(){
   const favorites=$('profileFavoritesSection');
   const hero=document.querySelector('#profilePage .profile-page-hero');
@@ -33,6 +50,7 @@
   if(!card||!card.isConnected){
    card=document.createElement('section');card.id='profileRecentWatchCard';card.className='profile-recent-watch-card';
    card.hidden=true;renderedKey='';card.setAttribute('aria-label',t(0));
+   card.addEventListener('click',openFromCard);
   }
   card.setAttribute('aria-label',t(0));
   if(desktop){
@@ -46,6 +64,7 @@
   }else if(card.nextElementSibling!==favorites||card.parentElement!==parent){
    favorites.before(card);
   }
+  syncBanner();
  }
  function renderCard(item){
   if(!card)return;
@@ -191,6 +210,9 @@
   window.addEventListener('be:route-change',scheduleRefresh);
   window.addEventListener('be:profile-refreshed',()=>{cache.delete(profileState().key);scheduleRefresh();});
   window.addEventListener('be:i18n-ready',()=>{attach();if(displayed)renderCard(displayed);injectSettings();});
+  const bannerImg=$('profilePageBannerImg'),bannerWrap=$('profilePageBanner');
+  if(bannerImg){new MutationObserver(syncBanner).observe(bannerImg,{attributes:true,attributeFilter:['src']});bannerImg.addEventListener('load',syncBanner);}
+  if(bannerWrap)new MutationObserver(syncBanner).observe(bannerWrap,{attributes:true,attributeFilter:['hidden','style']});
   const handle=$('profilePageHandle');if(handle)new MutationObserver(scheduleRefresh).observe(handle,{childList:true,characterData:true,subtree:true});
   new MutationObserver(()=>{injectSettings();}).observe($('settingsPageBody')||document.body,{childList:true,subtree:false});
   let previousState=JSON.stringify(profileState());

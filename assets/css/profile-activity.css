@@ -125,3 +125,26 @@ body.profile-page-active #profileRecentWatchCard{margin-top:48px;overflow:visibl
   font-size:9px;line-height:1.15;letter-spacing:.02em;color:#a9a9ad;
  }
 }
+
+/* Last watched: the whole block is clickable and uses the profile banner as its background. */
+body.profile-page-active #profileRecentWatchCard{cursor:pointer;-webkit-tap-highlight-color:transparent}
+body.profile-page-active #profileRecentWatchCard.profile-recent-watch-card.has-banner{
+ background-color:rgba(21,22,24,.92)!important;
+ background-image:linear-gradient(90deg,rgba(10,10,12,.74),rgba(10,10,12,.46)),var(--recent-watch-banner)!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+body.profile-page-active #profileRecentWatchCard.has-banner .profile-recent-watch-title{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+body.profile-page-active #profileRecentWatchCard.has-banner .profile-recent-watch-tag{color:#d6d6da}
+
+/* Mobile: without received likes there is no line beside the card, so it sits a little lower. */
+@media(max-width:760px){
+ body.profile-page-active:has(#profilePageLikesReceived[hidden]) .profile-page-copy>#profileRecentWatchCard{bottom:-14px!important}
+}
+
+/* Mobile: slightly larger Favorites posters. Four items still fit in one row; up to three get more room. */
+@media(max-width:760px){
+ body.profile-page-active #profileFavoritesSection .profile-favorites-ranking:has(.profile-favorite-ranked-item:nth-child(4)){gap:6px!important;margin-inline:-8px!important;width:calc(100% + 16px)!important}
+ body.profile-page-active #profileFavoritesSection .profile-favorites-ranking:has(.profile-favorite-ranked-item:nth-child(4)) .profile-favorite-ranked-item{flex:0 0 calc((100% - 18px)/4)!important;width:calc((100% - 18px)/4)!important;max-width:calc((100% - 18px)/4)!important}
+ body.profile-page-active #profileFavoritesSection .profile-favorites-ranking:not(:has(.profile-favorite-ranked-item:nth-child(4))) .profile-favorite-ranked-item{flex:0 0 calc((100% - 16px)/3*.88)!important;width:calc((100% - 16px)/3*.88)!important;max-width:calc((100% - 16px)/3*.88)!important}
+ body.profile-page-active #profileFavoritesSection .profile-favorite-type{top:5px!important;right:5px!important;padding:3px 5px!important;font-size:8px!important}
+}
