@@ -24219,7 +24219,7 @@ html body.profile-page-active.profile-color-customized .profile-page-handle,html
   body.profile-page-active.profile-color-customized :is(#profileFavoritesEdit,#profileLovedAlbumsEdit):hover{border-color:color-mix(in srgb,var(--profile-mobile-ink,#fff) 55%,transparent)!important;background:color-mix(in srgb,var(--profile-mobile-ink,#fff) 16%,transparent)!important}
   html body.profile-page-active.profile-color-customized .profile-page-handle,html body.profile-page-active.profile-color-customized .profile-favorites-eyebrow{color:var(--profile-mobile-muted,rgba(255,255,255,.78))!important}
 
-  /* Mobile favorites and loved albums: four vertical posters in a row, Letterboxd style, keeping the tag and title. */
+  /* Mobile favorites: four vertical posters in a row, Letterboxd style, keeping the tag and title. */
   body.profile-page-active :is(#profileFavoritesSection,#profileLovedAlbumsSection) .profile-favorites-content{width:100%!important;margin-right:0!important}
   body.profile-page-active :is(#profileFavoritesSection,#profileLovedAlbumsSection) .profile-favorites-ranking{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;width:100%!important;padding:2px 0 18px!important;overflow:visible!important;scroll-snap-type:none!important}
   body.profile-page-active :is(#profileFavoritesSection,#profileLovedAlbumsSection) .profile-favorite-ranked-item{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important;min-height:0!important;padding:0!important;scroll-snap-align:none!important}
@@ -24228,4 +24228,64 @@ html body.profile-page-active.profile-color-customized .profile-page-handle,html
   body.profile-page-active :is(#profileFavoritesSection,#profileLovedAlbumsSection) .profile-favorite-poster img{object-position:center!important}
   body.profile-page-active :is(#profileFavoritesSection,#profileLovedAlbumsSection) .profile-favorite-type{top:4px!important;right:4px!important;padding:3px 4px!important;border-radius:3px!important;font-size:7px!important;line-height:1!important;letter-spacing:.02em!important}
   body.profile-page-active :is(#profileFavoritesSection,#profileLovedAlbumsSection) .profile-favorite-title{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;padding:22px 6px 6px!important;font-size:10px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88) 60%)!important}
+}
+
+/* Mobile XP: aligned position/XP widgets, consistent mission rows and compact store cards. */
+@media(max-width:760px){
+ body.community-page-active .community-ranking-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important;width:100%!important;max-width:none!important;margin:0 0 16px!important}
+ body.community-page-active .community-ranking-stat{display:flex!important;flex-direction:column!important;gap:8px!important;min-width:0!important;min-height:128px!important;padding:12px!important;border-radius:18px!important;box-sizing:border-box!important}
+ body.community-page-active .community-ranking-stat .community-ranking-stat-label{display:block!important;margin:0!important;font-size:12px!important;line-height:1.2!important;font-weight:750!important;color:rgba(255,255,255,.72)!important}
+ body.community-page-active .community-ranking-stat #communityOwnProfile,
+ body.community-page-active .community-ranking-stat .community-xp-stat-value{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:4px!important;width:100%!important;min-width:0!important;min-height:84px!important;margin:0!important;padding:10px!important;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:14px!important;background:rgba(255,255,255,.035)!important}
+ body.community-page-active .community-ranking-stat .community-ranking-own-row{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;grid-template-rows:24px auto auto!important;align-items:center!important;gap:4px 8px!important;width:100%!important;min-height:0!important;padding:0!important;background:none!important;border:0!important}
+ body.community-page-active .community-ranking-stat .community-rank-copy{display:contents!important}
+ body.community-page-active .community-ranking-stat .community-rank-avatar{grid-column:1!important;grid-row:1!important;width:24px!important;height:24px!important}
+ body.community-page-active .community-ranking-stat .community-rank-name-line{grid-column:2!important;grid-row:1!important;display:block!important;min-width:0!important}
+ body.community-page-active .community-ranking-stat .community-rank-name-line strong{display:block!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body.community-page-active .community-ranking-stat .community-rank-name-line .community-award-tag,
+ body.community-page-active .community-ranking-stat .community-rank-value{display:none!important}
+ body.community-page-active .community-ranking-stat .community-rank-number{grid-column:1/-1!important;grid-row:2!important;justify-self:start!important;font-size:20px!important;line-height:1.1!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+ body.community-page-active .community-ranking-stat .community-ranking-own-handle{grid-column:1/-1!important;grid-row:3!important;display:block!important;font-size:11px!important;line-height:1.2!important;color:rgba(255,255,255,.62)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body.community-page-active .community-xp-stat .community-xp-stat-level{order:1!important;align-self:flex-start!important;min-height:24px!important;padding:0 9px!important;font-size:11px!important}
+ body.community-page-active .community-xp-stat strong.is-xp{order:2!important;font-size:20px!important;line-height:1.1!important}
+ body.community-page-active .community-xp-stat .community-xp-stat-position{order:3!important;flex-basis:auto!important;margin:0!important;font-size:11px!important;line-height:1.2!important}
+
+ body.community-page-active .xp-hub{gap:14px!important;margin:0 0 28px!important}
+ body.community-page-active .xp-hub .xp-card{border-radius:20px!important}
+ body.community-page-active .xp-hub .xp-summary{grid-template-columns:auto minmax(0,1fr)!important;gap:14px!important;padding:16px!important}
+ body.community-page-active .xp-hub .xp-chips{grid-column:1/-1!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}
+ body.community-page-active .xp-hub .xp-section{padding:16px!important}
+ body.community-page-active .xp-hub .xp-section-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:10px!important;row-gap:6px!important;margin:0 0 14px!important}
+ body.community-page-active .xp-hub .xp-section-head>div{display:contents!important}
+ body.community-page-active .xp-hub .xp-section-head h2{grid-column:1!important;grid-row:1!important;margin:0!important;font-size:19px!important}
+ body.community-page-active .xp-hub .xp-section-head .xp-count{grid-column:2!important;grid-row:1!important}
+ body.community-page-active .xp-hub .xp-section-head p{grid-column:1/-1!important;margin:0!important;font-size:12.5px!important;line-height:1.45!important}
+ body.community-page-active .xp-hub .xp-section-head .xp-store-countdown{margin:2px 0 0!important}
+ body.community-page-active .xp-hub .xp-missions{background:none!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;gap:8px!important;border:0!important;border-radius:0!important;overflow:visible!important}
+ body.community-page-active .xp-hub .xp-mission,
+ body.community-page-active .xp-hub .xp-bonus{grid-template-columns:36px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;min-height:64px!important;padding:12px!important;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.075)!important;border-radius:16px!important;background:rgba(255,255,255,.035)!important}
+ body.community-page-active .xp-hub .xp-bonus{margin-top:8px!important;border-color:rgba(255,159,10,.2)!important;background:linear-gradient(110deg,rgba(255,159,10,.085),rgba(255,255,255,.025))!important}
+ body.community-page-active .xp-hub .xp-mission+.xp-mission:before{display:none!important}
+ body.community-page-active .xp-hub .xp-mission-icon,
+ body.community-page-active .xp-hub .xp-mission:not(.is-done) .xp-mission-icon,
+ body.community-page-active .xp-hub .xp-mission.is-done .xp-mission-icon,
+ body.community-page-active .xp-hub .xp-bonus .xp-mission-icon{width:36px!important;height:36px!important;border-radius:11px!important}
+ body.community-page-active .xp-hub .xp-mission-copy{gap:6px!important}
+ body.community-page-active .xp-hub .xp-mission-title{font-size:14px!important;line-height:1.3!important}
+ body.community-page-active .xp-hub .xp-mission-progress{gap:8px!important}
+ body.community-page-active .xp-hub .xp-mission-progress small{min-width:28px!important;text-align:right!important}
+ body.community-page-active .xp-hub .xp-mission-side{display:grid!important;justify-items:end!important;align-items:center!important;gap:4px!important;min-width:56px!important}
+ body.community-page-active .xp-hub .xp-reward{padding:0!important;font-size:12px!important;white-space:nowrap!important}
+ body.community-page-active .xp-hub .xp-go{padding:3px 0!important;font-size:12px!important}
+ body.community-page-active .xp-hub .xp-bonus .xp-reward{grid-column:auto!important;justify-self:end!important}
+ body.community-page-active .xp-hub .xp-tags{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;max-width:none!important}
+ body.community-page-active .xp-hub .xp-tag-card{gap:12px!important;padding:14px!important;border-radius:16px!important}
+ body.community-page-active .xp-hub .xp-tag-top{min-height:0!important;gap:8px!important}
+ body.community-page-active .xp-hub .xp-tag-reqs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ body.community-page-active .xp-hub .xp-tag-need{min-height:0!important;margin:0!important}
+ body.community-page-active .xp-hub .xp-tag-btn{min-height:44px!important}
+}
+@media(max-width:760px){
+ body.community-page-active .xp-hub .xp-section-head h2{font-size:18px!important}
+ body.community-page-active .xp-hub .xp-section-head .xp-count{white-space:nowrap!important;padding:6px 10px!important;font-size:11px!important}
 }
