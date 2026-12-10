@@ -1017,6 +1017,24 @@ const userDropdown=document.getElementById('userDropdown');
       if(!hex)return null;
       return {r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice(3,5),16),b:parseInt(hex.slice(5,7),16)};
     }
+    function profileColorLuminance(rgb){
+      var linear=[rgb.r,rgb.g,rgb.b].map(function(value){value/=255;return value<=.04045?value/12.92:Math.pow((value+.055)/1.055,2.4);});
+      return linear[0]*.2126+linear[1]*.7152+linear[2]*.0722;
+    }
+    function profileColorContrast(a,b){
+      var la=profileColorLuminance(a),lb=profileColorLuminance(b);
+      return (Math.max(la,lb)+.05)/(Math.min(la,lb)+.05);
+    }
+    // Lightens a color just enough to stay readable (WCAG 4.5:1) on the dark profile surfaces.
+    function profileReadableOnDark(rgb){
+      var dark={r:12,g:13,b:16};
+      for(var step=0;step<=20;step++){
+        var t=step/20;
+        var mixed={r:Math.round(rgb.r+(255-rgb.r)*t),g:Math.round(rgb.g+(255-rgb.g)*t),b:Math.round(rgb.b+(255-rgb.b)*t)};
+        if(profileColorContrast(mixed,dark)>=4.5)return 'rgb('+mixed.r+','+mixed.g+','+mixed.b+')';
+      }
+      return '#ffffff';
+    }
     function applyOwnAvatarBorder(profile,userId){
       var uid=String(arguments.length>1?userId:((auth.currentUser&&auth.currentUser.uid)||'')).trim();
       var border=normalizeProfileColorValue(profile&&(profile.avatarBorderColor||profile.profileAvatarBorderColor));
@@ -1048,18 +1066,24 @@ const userDropdown=document.getElementById('userDropdown');
       if(theme&&rgb){
         document.body.style.setProperty('--profile-theme-color',theme);
         document.body.style.setProperty('--profile-theme-rgb',rgb.r+','+rgb.g+','+rgb.b);
-        var linear=[rgb.r,rgb.g,rgb.b].map(function(value){value/=255;return value<=.04045?value/12.92:Math.pow((value+.055)/1.055,2.4);});
-        var light=linear[0]*.2126+linear[1]*.7152+linear[2]*.0722>.179;
+        // Pick the ink with the strongest contrast against the chosen color.
+        var light=profileColorContrast(rgb,{r:17,g:19,b:24})>profileColorContrast(rgb,{r:255,g:255,b:255});
+        var themeText=profileReadableOnDark(rgb);
+        document.body.style.setProperty('--profile-theme-text',themeText);
         document.body.style.setProperty('--profile-mobile-ink',light?'#111318':'#ffffff');
         document.body.style.setProperty('--profile-mobile-muted',light?'rgba(17,19,24,.76)':'rgba(255,255,255,.78)');
         document.body.style.setProperty('--profile-mobile-line',light?'rgba(17,19,24,.18)':'rgba(255,255,255,.18)');
       }else{
         document.body.style.removeProperty('--profile-theme-color');
         document.body.style.removeProperty('--profile-theme-rgb');
+        document.body.style.removeProperty('--profile-theme-text');
         ['--profile-mobile-ink','--profile-mobile-muted','--profile-mobile-line'].forEach(function(key){document.body.style.removeProperty(key);});
       }
       if(border)document.body.style.setProperty('--profile-avatar-border',border);
       else document.body.style.removeProperty('--profile-avatar-border');
+      var borderRgb=profileColorRgb(border);
+      if(border&&borderRgb)document.body.style.setProperty('--profile-avatar-border-text',profileReadableOnDark(borderRgb));
+      else document.body.style.removeProperty('--profile-avatar-border-text');
     }
     function profileColorIsPreset(value){return PROFILE_COLOR_PRESETS.indexOf(normalizeProfileColorValue(value))>=0;}
     function profileColorControlMarkup(kind,title,description,value){

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   // Build-generated content revision prevents long-lived caches from serving outdated modules.
-  const buildRevision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'betv-xp-ios-missions-v20');
+  const buildRevision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'betv-profile-readable-v21');
   const revisions = {account:buildRevision,community:buildRevision};
   const pending = new Map();
   const ready = new Set();
