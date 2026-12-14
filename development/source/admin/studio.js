@@ -361,7 +361,7 @@ html.admin-workspace.admin-studio body.admin-mode .studio-disclosure :is(.dashbo
     const form = section.querySelector('form');
     const status = form.querySelector('[role=status]');
     async function load() {
-      const value = await db.get('community_listening_party', 'active') || {};
+      const value = await db.get('settings', 'community-listening-party') || {};
       ['songName','albumName','coverUrl','listenUrl','initialListeners','pollId','pollResetAt'].forEach(key => {
         if (form.elements[key]) form.elements[key].value = value[key] ?? (key === 'initialListeners' ? 284 : '');
       });
@@ -381,7 +381,7 @@ html.admin-workspace.admin-studio body.admin-mode .studio-disclosure :is(.dashbo
       const button = form.querySelector('button[type=submit]');
       button.disabled = true; status.textContent = 'Salvando…';
       try {
-        await db.set('community_listening_party', 'active', value, {merge:false});
+        await db.set('settings', 'community-listening-party', value, {merge:false});
         status.textContent = 'Listening Party e enquete salvas com sucesso.';
         window.dispatchEvent(new CustomEvent('be:listening-party-updated'));
       } catch (error) {
