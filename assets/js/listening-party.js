@@ -10,20 +10,17 @@ function fmt(n){return new Intl.NumberFormat().format(n);}
 function loadConfig(){var b=window.beBackend;return Promise.resolve(b&&b.ready).then(function(){if(!b||!b.client)return null;return b.client.rpc('get_public_site_setting',{p_id:'community-listening-party'});}).then(function(res){if(res&&res.error)throw res.error;state.config=res&&res.data||{};return state.config;}).catch(function(){state.config={};return state.config;});}
 function ensureTab(){
  var page=document.getElementById('communityPage'),nav=page&&page.querySelector('.community-glass-tabs');
- if(!page||!nav||page.querySelector('#communityListeningPanel'))return false;
- var home=nav.querySelector('[data-community-tab="home"]');if(!home)return false;
- var tab=el('button','community-glass-tab');tab.type='button';tab.dataset.communityTab='listening';tab.setAttribute('aria-label','Listening Party');tab.title='Listening Party';tab.innerHTML='<span class="community-glass-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="12" width="4" height="7" rx="2"/><rect x="17.5" y="12" width="4" height="7" rx="2"/><path d="M19.5 19c-.8 1.4-2.2 2-4.5 2"/></svg></span><span class="community-glass-tab-label">Listening Party</span>';
- home.insertAdjacentElement('afterend',tab);
- var panel=el('div','community-tab-panel community-tab-panel-listening');panel.id='communityListeningPanel';panel.dataset.communityPanel='listening';panel.hidden=true;nav.insertAdjacentElement('afterend',panel);
- var originals=Array.from(page.querySelectorAll('.community-tab-panel'));
- function select(key){nav.querySelectorAll('[data-community-tab]').forEach(function(x){var on=x.dataset.communityTab===key;x.classList.toggle('is-active',on);x.setAttribute('aria-selected',on?'true':'false');});page.querySelectorAll('.community-tab-panel').forEach(function(x){x.hidden=x.dataset.communityPanel!==key;});}
- nav.addEventListener('click',function(e){var b=e.target.closest('[data-community-tab]');if(!b)return;if(b.dataset.communityTab==='listening'){e.preventDefault();e.stopImmediatePropagation();select('listening');}},{capture:true});
- tab.addEventListener('click',function(){select('listening');});
+ if(!page||!nav)return false;
+ var tab=nav.querySelector('[data-community-tab="listening"]'),panel=page.querySelector('[data-community-panel="listening"]');
+ if(!tab||!panel)return false;
+ if(panel.dataset.listeningReady==='true')return true;
+ panel.id='communityListeningPanel';
  panel.appendChild(el('section','betv-listening-wrap',
  '<header class="betv-listening-heading"><span class="betv-eyebrow">A música fica melhor quando ouvimos juntos</span><h2>Listening Party</h2><p>Junte-se a outros fãs para ouvir, descobrir e apoiar as músicas da Billie. Cada reprodução ajuda a dar mais visibilidade às faixas.</p><small>Powered by Comunidade Billie Eilish</small></header>'+
  '<article class="betv-listening-card" id="betvListeningCard"><div class="betv-listening-track"><img id="betvListeningCover" alt="Capa do álbum" /><div class="betv-listening-meta"><span class="betv-live-pill"><i></i> AO VIVO</span><h3 id="betvListeningSong">Configure a música no painel admin</h3><p id="betvListeningAlbum">Listening Party BETV</p></div></div><div class="betv-listening-bottom"><div class="betv-listening-listeners"><strong>Junte-se a</strong><b id="betvListenerCount">284</b><span>pessoas que estão ouvindo</span></div><div class="betv-listening-avatars" id="betvListenerAvatars"><span>+</span><i>BE</i><i>♡</i><i>♫</i></div></div><a class="betv-listen-now" id="betvListenNow" href="#" target="_blank" rel="noopener noreferrer">Ouvir agora <span>↗</span></a></article>'+
  '<section class="betv-poll-card" id="betvPollCard"><div class="betv-poll-top"><div><span class="betv-eyebrow">VOCÊ ESCOLHE</span><h2>Qual música vem a seguir?</h2><p>Vote na próxima Listening Party e ajude a escolher a faixa que vamos ouvir juntos.</p></div><div class="betv-poll-timer"><span>REINICIA EM</span><strong id="betvPollTimer">--:--:--</strong></div></div><div id="betvPollOptions" class="betv-poll-options"><p>As opções da próxima enquete serão anunciadas em breve.</p></div><p class="betv-poll-reward">✦ Cada voto vale <strong>+100 XP</strong>. Você pode votar uma única vez e não poderá alterar sua escolha.</p><p class="betv-poll-status" id="betvPollStatus" role="status" aria-live="polite"></p></section>'+
  '<footer class="betv-listening-footer">BETV <span>•</span> Powered by Comunidade Billie Eilish</footer>'));
+ panel.dataset.listeningReady='true';
  loadConfig().then(render);
  return true;
 }
@@ -61,7 +58,7 @@ function countdown(c){var timer=document.getElementById('betvPollTimer');if(!tim
 function start(){if(!ensureTab())return;clearInterval(state.interval);state.interval=setInterval(updateListeners,4800);state.timer=setInterval(function(){countdown(state.config||{});},1000);countdown(state.config||{});}
 window.BETVListeningParty={refresh:function(){loadConfig().then(render);}};
 window.addEventListener('be:listening-party-updated',function(){loadConfig().then(render);});
-var observer=new MutationObserver(function(){if(document.getElementById('communityPage')&&document.querySelector('.community-glass-tabs')&&!document.getElementById('communityListeningPanel'))start();});
+var observer=new MutationObserver(function(){if(document.getElementById('communityPage')&&document.querySelector('.community-glass-tabs')&&document.querySelector('[data-community-panel="listening"]')&&!document.querySelector('[data-community-panel="listening"]').dataset.listeningReady)start();});
 observer.observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
