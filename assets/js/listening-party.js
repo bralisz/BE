@@ -1,0 +1,70 @@
+(function(){
+'use strict';
+if(window.BETVListeningParty)return;
+var state={config:null,people:284,voted:null,timer:0,interval:0,client:null};
+var db=window.beBackend&&window.beBackend.client;
+function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
+function user(){return window.beBackend&&window.beBackend.auth&&window.beBackend.auth.currentUser;}
+function safeUrl(v){try{var u=new URL(String(v||''),location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch(_){return '';}}
+function fmt(n){return new Intl.NumberFormat().format(n);}
+function loadConfig(){var b=window.beBackend;return Promise.resolve(b&&b.ready).then(function(){if(!b||!b.data)return null;return b.data.get('community_listening_party','active');}).then(function(x){state.config=x||{};return state.config;}).catch(function(){state.config={};return state.config;});}
+function ensureTab(){
+ var page=document.getElementById('communityPage'),nav=page&&page.querySelector('.community-glass-tabs');
+ if(!page||!nav||page.querySelector('#communityListeningPanel'))return false;
+ var home=nav.querySelector('[data-community-tab="home"]');if(!home)return false;
+ var tab=el('button','community-glass-tab');tab.type='button';tab.dataset.communityTab='listening';tab.setAttribute('aria-label','Listening Party');tab.title='Listening Party';tab.innerHTML='<span class="community-glass-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="12" width="4" height="7" rx="2"/><rect x="17.5" y="12" width="4" height="7" rx="2"/><path d="M19.5 19c-.8 1.4-2.2 2-4.5 2"/></svg></span><span class="community-glass-tab-label">Listening Party</span>';
+ home.insertAdjacentElement('afterend',tab);
+ var panel=el('div','community-tab-panel community-tab-panel-listening');panel.id='communityListeningPanel';panel.dataset.communityPanel='listening';panel.hidden=true;nav.insertAdjacentElement('afterend',panel);
+ var originals=Array.from(page.querySelectorAll('.community-tab-panel'));
+ function select(key){nav.querySelectorAll('[data-community-tab]').forEach(function(x){var on=x.dataset.communityTab===key;x.classList.toggle('is-active',on);x.setAttribute('aria-selected',on?'true':'false');});page.querySelectorAll('.community-tab-panel').forEach(function(x){x.hidden=x.dataset.communityPanel!==key;});}
+ nav.addEventListener('click',function(e){var b=e.target.closest('[data-community-tab]');if(!b)return;if(b.dataset.communityTab==='listening'){e.preventDefault();e.stopImmediatePropagation();select('listening');}},{capture:true});
+ tab.addEventListener('click',function(){select('listening');});
+ panel.appendChild(el('section','betv-listening-wrap',
+ '<header class="betv-listening-heading"><span class="betv-eyebrow">A música fica melhor quando ouvimos juntos</span><h2>Listening Party</h2><p>Junte-se a outros fãs para ouvir, descobrir e apoiar as músicas da Billie. Cada reprodução ajuda a dar mais visibilidade às faixas.</p><small>Powered by Comunidade Billie Eilish</small></header>'+
+ '<article class="betv-listening-card" id="betvListeningCard"><div class="betv-listening-track"><img id="betvListeningCover" alt="Capa do álbum" /><div class="betv-listening-meta"><span class="betv-live-pill"><i></i> AO VIVO</span><h3 id="betvListeningSong">Configure a música no painel admin</h3><p id="betvListeningAlbum">Listening Party BETV</p></div></div><div class="betv-listening-bottom"><div class="betv-listening-listeners"><strong>Junte-se a</strong><b id="betvListenerCount">284</b><span>pessoas que estão ouvindo</span></div><div class="betv-listening-avatars" id="betvListenerAvatars"><span>+</span><i>BE</i><i>♡</i><i>♫</i></div></div><a class="betv-listen-now" id="betvListenNow" href="#" target="_blank" rel="noopener noreferrer">Ouvir agora <span>↗</span></a></article>'+
+ '<section class="betv-poll-card" id="betvPollCard"><div class="betv-poll-top"><div><span class="betv-eyebrow">VOCÊ ESCOLHE</span><h2>Qual música vem a seguir?</h2><p>Vote na próxima Listening Party e ajude a escolher a faixa que vamos ouvir juntos.</p></div><div class="betv-poll-timer"><span>REINICIA EM</span><strong id="betvPollTimer">--:--:--</strong></div></div><div id="betvPollOptions" class="betv-poll-options"><p>As opções da próxima enquete serão anunciadas em breve.</p></div><p class="betv-poll-reward">✦ Cada voto vale <strong>+100 XP</strong>. Você pode votar uma única vez e não poderá alterar sua escolha.</p><p class="betv-poll-status" id="betvPollStatus" role="status" aria-live="polite"></p></section>'+
+ '<footer class="betv-listening-footer">BETV <span>•</span> Powered by Comunidade Billie Eilish</footer>'));
+ loadConfig().then(render);
+ return true;
+}
+function avatars(){var host=document.getElementById('betvListenerAvatars');if(!host)return;var faces=['BE','♡','♫','✦','B','☾','E'];host.innerHTML='<span aria-hidden="true">+</span>'+faces.sort(function(){return Math.random()-.5;}).slice(0,4).map(function(x,i){return '<i class="betv-avatar betv-avatar-'+i+'">'+x+'</i>';}).join('');}
+function render(){
+ var c=state.config||{},cover=document.getElementById('betvListeningCover');if(!cover)return;
+ var src=safeUrl(c.coverUrl||c.albumImage||c.cover);if(src){cover.src=src;cover.hidden=false;}else{cover.removeAttribute('src');cover.hidden=false;cover.alt='Capa do álbum será definida pelo administrador';}
+ document.getElementById('betvListeningSong').textContent=c.songName||c.title||'Configure a música no painel admin';
+ document.getElementById('betvListeningAlbum').textContent=c.albumName||'Listening Party BETV';
+ var listen=document.getElementById('betvListenNow'),url=safeUrl(c.listenUrl||c.link);listen.href=url||'#';listen.hidden=!url;
+ state.people=Number(c.initialListeners)||284;updateListeners();renderPoll(c);
+}
+function updateListeners(){var n=document.getElementById('betvListenerCount');if(!n)return;state.people=Math.max(126,Math.min(9999,state.people+(Math.random()>.48?1:-1)*Math.ceil(Math.random()*3)));n.textContent=fmt(state.people);avatars();}
+function renderPoll(c){
+ var host=document.getElementById('betvPollOptions');if(!host)return;
+ var opts=Array.isArray(c.pollOptions)?c.pollOptions:[];var pollId=String(c.pollId||'');state.voted=null;
+ var uid=user()&&user().uid;
+ if(!pollId||!opts.length){host.innerHTML='<p>As opções da próxima enquete serão anunciadas em breve.</p>';return;}
+ var client=window.beBackend&&window.beBackend.client;
+ if(!client){host.textContent='Entre na sua conta para participar da enquete.';return;}
+ client.from('betv_listening_party_votes').select('option_id').eq('poll_id',pollId).eq('user_id',uid||'').maybeSingle().then(function(res){
+ state.voted=res.data&&res.data.option_id||null;
+ host.replaceChildren();
+ opts.forEach(function(name,i){var b=el('button','betv-poll-option');b.type='button';b.dataset.option=String(i);b.innerHTML='<span class="betv-poll-radio"></span><strong></strong><span class="betv-poll-check">›</span>';b.querySelector('strong').textContent=name;b.disabled=!!state.voted||!uid;b.classList.toggle('is-voted',state.voted===String(i));b.addEventListener('click',function(){vote(pollId,String(i),name,b);});host.append(b);});
+ var status=document.getElementById('betvPollStatus');status.textContent=state.voted?'Seu voto já foi registrado. Você recebeu 100 XP.':uid?'Escolha uma música para votar.':'Entre na sua conta para votar.';
+ }).catch(function(){host.textContent='Não foi possível carregar a enquete agora.';});
+}
+async function vote(pollId,optionId,name,button){
+ var client=window.beBackend&&window.beBackend.client,status=document.getElementById('betvPollStatus');
+ if(!user()||!client){status.textContent='Entre na sua conta para votar.';return;}
+ button.disabled=true;status.textContent='Registrando seu voto…';
+ try{var result=await client.rpc('betv_listening_party_vote',{p_poll_id:pollId,p_option_id:optionId});if(result.error)throw result.error;
+ state.voted=optionId;document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=true;b.classList.toggle('is-voted',b.dataset.option===optionId);});
+ status.textContent='Voto registrado em “'+name+'”. +100 XP adicionados à sua carteira!';
+ window.dispatchEvent(new CustomEvent('be:xp-updated'));
+ }catch(e){button.disabled=false;status.textContent=e&&e.message&&e.message.includes('already_voted')?'Você já votou nesta enquete.': 'Não foi possível registrar o voto. Tente novamente.';}
+}
+function countdown(c){var timer=document.getElementById('betvPollTimer');if(!timer)return;var end=Date.parse(c.pollResetAt||c.resetAt||'');if(!Number.isFinite(end)){timer.textContent='A definir';return;}var left=Math.max(0,end-Date.now());var h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);timer.textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');}
+function start(){if(!ensureTab())return;clearInterval(state.interval);state.interval=setInterval(updateListeners,4800);state.timer=setInterval(function(){countdown(state.config||{});},1000);countdown(state.config||{});}
+window.BETVListeningParty={refresh:function(){loadConfig().then(render);}};
+var observer=new MutationObserver(function(){if(document.getElementById('communityPage')&&document.querySelector('.community-glass-tabs')&&!document.getElementById('communityListeningPanel'))start();});
+observer.observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
