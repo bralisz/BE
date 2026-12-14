@@ -878,3 +878,8 @@ body.community-page-active .community-page-inner:not(.has-community-banner) .com
   padding:0 9px!important;
   font-size:10px!important;
 }
+
+
+/* Fifth Community tab: keep the same compact glass icon treatment. */
+.community-coming-soon{display:flex;align-items:center;justify-content:center;min-height:180px;padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));color:rgba(255,255,255,.82);font-size:15px;font-weight:650;text-align:center;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media(max-width:700px){.community-glass-tabs{grid-template-columns:repeat(5,46px)!important;grid-template-rows:46px!important}.community-glass-tabs .community-glass-tab{width:46px!important;min-width:46px!important;max-width:46px!important;height:46px!important;min-height:46px!important;max-height:46px!important}}
