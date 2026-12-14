@@ -2673,8 +2673,13 @@ var similarRail=page.querySelector('#communitySimilarContent');
     input.addEventListener('change',async function(){var enabled=input.checked;writeRankingPreference(user.uid,enabled);status.textContent=t('Salvando…');status.className='community-privacy-status';input.disabled=true;try{await Promise.resolve(window.beBackend&&window.beBackend.ready);var pref=window.beBackend&&window.beBackend.preferences;if(!pref||typeof pref.get!=='function'||typeof pref.save!=='function')throw new Error('preferences_unavailable');var current=await pref.get(user.uid,{force:true});var payload=Object.assign({},current&&current.data||{}, {communityRankingsPublic:enabled,updatedAt:new Date().toISOString()});await pref.save(user.uid,payload);if(typeof window.beScheduleUserDataSync==='function')window.beScheduleUserDataSync('community-ranking-privacy');status.textContent=t('Preferência salva.');status.className='community-privacy-status ok';window.dispatchEvent(new CustomEvent('be:community-ranking-visibility',{detail:{enabled:enabled}}));if(document.body.classList.contains('community-page-active'))refreshCommunity(true);}catch(error){input.checked=!enabled;writeRankingPreference(user.uid,!enabled);status.textContent=t('Não foi possível salvar agora.');status.className='community-privacy-status err';}finally{input.disabled=false;}});
   }
 
+  function loadListeningPartyAssets(){
+    if(!document.getElementById('betvListeningPartyStyles')){var link=document.createElement('link');link.id='betvListeningPartyStyles';link.rel='stylesheet';link.href='/_static/styles/listening-party.css';document.head.appendChild(link);}
+    if(!document.getElementById('betvListeningPartyScript')){var script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js';script.defer=true;document.head.appendChild(script);}
+  }
+
   function bind(){
-    createPage();createMobileAccountMenu();scheduleBoafStreamNotice(1000);window.setTimeout(retryPendingBoafClaim,900);
+    createPage();loadListeningPartyAssets();createMobileAccountMenu();scheduleBoafStreamNotice(1000);window.setTimeout(retryPendingBoafClaim,900);
     var tab=document.querySelector('[data-community-tab]');if(tab)tab.addEventListener('click',function(event){event.preventDefault();openCommunity();});
     // Direct links must show the fan community, never the legal /comunidade page.
     if(String(window.BETVLocalePath?window.BETVLocalePath():location.pathname).replace(/\/+$/,'').toLowerCase()==='/avocados'){

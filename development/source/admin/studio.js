@@ -336,6 +336,61 @@ html.admin-workspace.admin-studio body.admin-mode .studio-disclosure :is(.dashbo
     refreshList();
   }
 
+  function attachListeningPartyEditor(settings) {
+    if (!settings || settings.querySelector('#betvListeningAdminForm') || !window.beBackend?.data) return;
+    const db = window.beBackend.data;
+    const section = make('section', 'dashboard-settings-form betv-listening-admin');
+    section.innerHTML = `
+      <h3>Listening Party — Comunidade</h3>
+      <p>Configure a música em destaque e a enquete exibida na nova aba Listening Party.</p>
+      <form id="betvListeningAdminForm">
+        <div class="form-grid">
+          <label class="field full">Nome da música<input class="a-input" name="songName" required placeholder="Ex.: BIRDS OF A FEATHER"></label>
+          <label class="field full">Nome do álbum<input class="a-input" name="albumName" placeholder="Ex.: HIT ME HARD AND SOFT"></label>
+          <label class="field full">URL da capa do álbum<input class="a-input" name="coverUrl" type="url" placeholder="https://…"></label>
+          <label class="field full">Link para ouvir agora<input class="a-input" name="listenUrl" type="url" placeholder="https://…"></label>
+          <label class="field">Ouvintes iniciais<input class="a-input" name="initialListeners" type="number" min="1" max="9999" value="284"></label>
+          <label class="field">ID da enquete<input class="a-input" name="pollId" placeholder="Ex.: listening-party-2026-12"></label>
+          <label class="field full">Músicas para votação (uma por linha)<textarea class="a-textarea" name="pollOptions" rows="5" placeholder="CHIHIRO&#10;WILDFLOWER&#10;THE GREATEST"></textarea></label>
+          <label class="field full">Reinício da enquete<input class="a-input" name="pollResetAt" type="datetime-local"></label>
+        </div>
+        <div class="modal-actions"><button class="a-btn primary" type="submit">Salvar Listening Party</button></div>
+        <p role="status" aria-live="polite"></p>
+      </form>`;
+    settings.append(section);
+    const form = section.querySelector('form');
+    const status = form.querySelector('[role=status]');
+    async function load() {
+      const value = await db.get('settings', 'community-listening-party') || {};
+      ['songName','albumName','coverUrl','listenUrl','initialListeners','pollId','pollResetAt'].forEach(key => {
+        if (form.elements[key]) form.elements[key].value = key === 'pollResetAt' && value[key] ? new Date(value[key]).toISOString().slice(0,16) : (value[key] ?? (key === 'initialListeners' ? 284 : ''));
+      });
+      form.elements.pollOptions.value = Array.isArray(value.pollOptions) ? value.pollOptions.join('\n') : '';
+    }
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const value = Object.fromEntries(new FormData(form).entries());
+      value.initialListeners = Math.max(1, Math.min(9999, Number(value.initialListeners) || 284));
+      value.pollOptions = String(value.pollOptions || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean).slice(0,8);
+      value.pollId = String(value.pollId || '').trim();
+      value.pollResetAt = value.pollResetAt ? new Date(value.pollResetAt).toISOString() : '';
+      if (value.pollOptions.length && !value.pollId) {
+        status.textContent = 'Defina um ID para a enquete antes de salvar.';
+        return;
+      }
+      const button = form.querySelector('button[type=submit]');
+      button.disabled = true; status.textContent = 'Salvando…';
+      try {
+        await db.set('settings', 'community-listening-party', value, {merge:false});
+        status.textContent = 'Listening Party e enquete salvas com sucesso.';
+        window.dispatchEvent(new CustomEvent('be:listening-party-updated'));
+      } catch (error) {
+        status.textContent = 'Não foi possível salvar. Verifique sua conexão e tente novamente.';
+      } finally { button.disabled = false; }
+    });
+    load().catch(() => { status.textContent = 'Não foi possível carregar as configurações atuais.'; });
+  }
+
   function enhance() {
     const shell = document.querySelector('.admin-shell'); if (!shell) return;
     const header = shell.querySelector('.admin-topbar');
@@ -370,6 +425,7 @@ html.admin-workspace.admin-studio body.admin-mode .studio-disclosure :is(.dashbo
     });
     recomposeDashboard(content);
     attachReelEditor(content?.querySelector('#instagramPostsEditor'));
+    attachListeningPartyEditor(content?.querySelector('.dashboard-site-settings'));
   }
   let queued = false;
   const observer = new MutationObserver(() => {
