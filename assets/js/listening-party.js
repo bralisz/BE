@@ -44,8 +44,8 @@ function renderPoll(c){
  if(!pollId||!opts.length){host.innerHTML='<p>As opções da próxima enquete serão anunciadas em breve.</p>';return;}
  var client=window.beBackend&&window.beBackend.client;
  if(!client){host.textContent='Entre na sua conta para participar da enquete.';return;}
- client.from('betv_listening_party_votes').select('option_id').eq('poll_id',pollId).eq('user_id',uid||'').maybeSingle().then(function(res){
- state.voted=res.data&&res.data.option_id||null;
+ client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}).then(function(res){if(res.error)throw res.error;
+ state.voted=res.data||null;
  host.replaceChildren();
  opts.forEach(function(name,i){var b=el('button','betv-poll-option');b.type='button';b.dataset.option=String(i);b.innerHTML='<span class="betv-poll-radio"></span><strong></strong><span class="betv-poll-check">›</span>';b.querySelector('strong').textContent=name;b.disabled=!!state.voted||!uid;b.classList.toggle('is-voted',state.voted===String(i));b.addEventListener('click',function(){vote(pollId,String(i),name,b);});host.append(b);});
  var status=document.getElementById('betvPollStatus');status.textContent=state.voted?'Seu voto já foi registrado. Você recebeu 100 XP.':uid?'Escolha uma música para votar.':'Entre na sua conta para votar.';
@@ -59,11 +59,12 @@ async function vote(pollId,optionId,name,button){
  state.voted=optionId;document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=true;b.classList.toggle('is-voted',b.dataset.option===optionId);});
  status.textContent='Voto registrado em “'+name+'”. +100 XP adicionados à sua carteira!';
  window.dispatchEvent(new CustomEvent('be:xp-updated'));
- }catch(e){button.disabled=false;status.textContent=e&&e.message&&e.message.includes('already_voted')?'Você já votou nesta enquete.': 'Não foi possível registrar o voto. Tente novamente.';}
+ }catch(e){button.disabled=false;status.textContent=e&&e.message&&e.message.includes('already_voted')?'Você já votou nesta enquete.':e&&e.message&&e.message.includes('poll_closed')?'Esta enquete foi encerrada.':'Não foi possível registrar o voto. Tente novamente.';}
 }
 function countdown(c){var timer=document.getElementById('betvPollTimer');if(!timer)return;var end=Date.parse(c.pollResetAt||c.resetAt||'');if(!Number.isFinite(end)){timer.textContent='A definir';return;}var left=Math.max(0,end-Date.now());var h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);timer.textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');}
 function start(){if(!ensureTab())return;clearInterval(state.interval);state.interval=setInterval(updateListeners,4800);state.timer=setInterval(function(){countdown(state.config||{});},1000);countdown(state.config||{});}
 window.BETVListeningParty={refresh:function(){loadConfig().then(render);}};
+window.addEventListener('be:listening-party-updated',function(){loadConfig().then(render);});
 var observer=new MutationObserver(function(){if(document.getElementById('communityPage')&&document.querySelector('.community-glass-tabs')&&!document.getElementById('communityListeningPanel'))start();});
 observer.observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
