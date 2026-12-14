@@ -11,9 +11,11 @@ revoke all on public.betv_listening_party_votes from public, anon, authenticated
 create or replace function public.betv_listening_party_vote(p_poll_id text,p_option_id text)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
- v_uid uuid:=auth.uid(); v_data jsonb; v_opts jsonb; v_reset timestamptz;
+ v_uid uuid:=auth.uid(); v_data jsonb; v_opts jsonb; v_reset timestamptz; v_banned boolean;
 begin
  if v_uid is null then raise exception 'authentication_required' using errcode='42501'; end if;
+ select p.banned into v_banned from public.profiles p where p.id=v_uid;
+ if coalesce(v_banned,false) then raise exception 'forbidden' using errcode='42501'; end if;
  select ci.data into v_data from public.site_settings ci
  where ci.id='community-listening-party' limit 1;
  if v_data is null or coalesce(v_data->>'pollId','')<>coalesce(p_poll_id,'') then
