@@ -14,8 +14,8 @@ declare
  v_uid uuid:=auth.uid(); v_data jsonb; v_opts jsonb; v_reset timestamptz;
 begin
  if v_uid is null then raise exception 'authentication_required' using errcode='42501'; end if;
- select ci.data into v_data from public.content_items ci
- where ci.collection='community_listening_party' and ci.id='active' limit 1;
+ select ci.data into v_data from public.site_settings ci
+ where ci.id='community-listening-party' limit 1;
  if v_data is null or coalesce(v_data->>'pollId','')<>coalesce(p_poll_id,'') then
    raise exception 'poll_not_active' using errcode='22023';
  end if;
@@ -37,6 +37,38 @@ end;
 $$;
 revoke all on function public.betv_listening_party_vote(text,text) from public,anon;
 grant execute on function public.betv_listening_party_vote(text,text) to authenticated;
+create or replace function public.get_public_site_setting(p_id text)
+returns jsonb language sql stable security definer set search_path='' as $
+ select case s.id
+  when 'community-listening-party' then jsonb_strip_nulls(jsonb_build_object(
+   'songName',s.data->'songName','albumName',s.data->'albumName',
+   'coverUrl',s.data->'coverUrl','listenUrl',s.data->'listenUrl',
+   'initialListeners',s.data->'initialListeners','pollId',s.data->'pollId',
+   'pollOptions',s.data->'pollOptions','pollResetAt',s.data->'pollResetAt'
+  ))
+  when 'site' then jsonb_strip_nulls(jsonb_build_object(
+   'siteName',s.data->'siteName','description',s.data->'description',
+   'primaryColor',s.data->'primaryColor','footerText',s.data->'footerText',
+   'instagram',s.data->'instagram','xUrl',s.data->'xUrl','youtube',s.data->'youtube',
+   'website',s.data->'website','discordUrl',s.data->'discordUrl','shareImage',s.data->'shareImage',
+   'updateReleaseEnabled',s.data->'updateReleaseEnabled','releasedDeploymentVersion',s.data->'releasedDeploymentVersion',
+   'translations',s.data->'translations'
+  ))
+  when 'ong' then jsonb_strip_nulls(jsonb_build_object('bannerUrl',s.data->'bannerUrl'))
+  when 'billie-eilish' then jsonb_strip_nulls(jsonb_build_object(
+   'sourceMode',s.data->'sourceMode','title',s.data->'title','kicker',s.data->'kicker',
+   'portraitUrl',s.data->'portraitUrl','bannerUrl',s.data->'bannerUrl','manualBio',s.data->'manualBio',
+   'includeReferences',s.data->'includeReferences','instagram',s.data->'instagram','xUrl',s.data->'xUrl',
+   'youtube',s.data->'youtube','spotify',s.data->'spotify','website',s.data->'website','translations',s.data->'translations'
+  ))
+  else null end
+ from public.site_settings s
+ where s.id=p_id and s.id in ('site','billie-eilish','ong','community-listening-party')
+ limit 1;
+$;
+revoke all on function public.get_public_site_setting(text) from public;
+grant execute on function public.get_public_site_setting(text) to anon,authenticated;
+
 select pg_notify('pgrst','reload schema');
 
 create or replace function public.betv_listening_party_my_vote(p_poll_id text)
