@@ -54,7 +54,7 @@ async function vote(pollId,optionId,name,button){
  try{var result=await client.rpc('betv_listening_party_vote',{p_poll_id:pollId,p_option_id:optionId});if(result.error)throw result.error;
  state.voted=optionId;document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=true;b.classList.toggle('is-voted',b.dataset.option===optionId);});
  status.textContent='Voto registrado em “'+name+'”. +100 XP adicionados à sua carteira!';
- window.dispatchEvent(new CustomEvent('be:xp-updated'));
+ if(window.BETVXP&&typeof window.BETVXP.sync==='function')window.BETVXP.sync();
  }catch(e){button.disabled=false;status.textContent=e&&e.message&&e.message.includes('already_voted')?'Você já votou nesta enquete.':e&&e.message&&e.message.includes('poll_closed')?'Esta enquete foi encerrada.':'Não foi possível registrar o voto. Tente novamente.';}
 }
 function countdown(c){var timer=document.getElementById('betvPollTimer');if(!timer)return;var end=Date.parse(c.pollResetAt||c.resetAt||'');if(!Number.isFinite(end)){timer.textContent='A definir';return;}var left=Math.max(0,end-Date.now());var h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);timer.textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');}
