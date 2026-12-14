@@ -17,6 +17,7 @@ function ensureTab(){
  panel.id='communityListeningPanel';
  panel.appendChild(el('section','betv-listening-wrap',
  '<header class="betv-listening-heading"><span class="betv-eyebrow">A música fica melhor quando ouvimos juntos</span><h2>Listening Party</h2><p>Junte-se a outros fãs para ouvir, descobrir e apoiar as músicas da Billie. Cada reprodução ajuda a dar mais visibilidade às faixas.</p><small>Powered by Comunidade Billie Eilish</small></header>'+
+ '<div class="betv-listening-updating" id="betvListeningUpdating" role="status"><span class="drive-player-loader" aria-hidden="true"></span><strong>Atualizando</strong></div>'+
  '<article class="betv-listening-card" id="betvListeningCard"><div class="betv-listening-track"><img id="betvListeningCover" alt="Capa do álbum" /><div class="betv-listening-meta"><span class="betv-live-pill"><i></i> AO VIVO</span><h3 id="betvListeningSong">Configure a música no painel admin</h3><p id="betvListeningAlbum">Listening Party BETV</p></div></div><div class="betv-listening-bottom"><div class="betv-listening-listeners"><strong>Junte-se a</strong><b id="betvListenerCount">284</b><span>pessoas que estão ouvindo</span></div><div class="betv-listening-avatars" id="betvListenerAvatars"><span>+</span><i>BE</i><i>♡</i><i>♫</i></div></div><a class="betv-listen-now" id="betvListenNow" href="#" target="_blank" rel="noopener noreferrer">Ouvir agora <span>↗</span></a></article>'+
  '<section class="betv-poll-card" id="betvPollCard"><div class="betv-poll-top"><div><span class="betv-eyebrow">VOCÊ ESCOLHE</span><h2>Qual música vem a seguir?</h2><p>Vote na próxima Listening Party e ajude a escolher a faixa que vamos ouvir juntos.</p></div><div class="betv-poll-timer"><span>REINICIA EM</span><strong id="betvPollTimer">--:--:--</strong></div></div><div id="betvPollOptions" class="betv-poll-options"><p>As opções da próxima enquete serão anunciadas em breve.</p></div><p class="betv-poll-reward">✦ Cada voto vale <strong>+100 XP</strong>. Você pode votar uma única vez e não poderá alterar sua escolha.</p><p class="betv-poll-status" id="betvPollStatus" role="status" aria-live="polite"></p></section>'+
  '<footer class="betv-listening-footer">BETV <span>•</span> Powered by Comunidade Billie Eilish</footer>'));
@@ -27,6 +28,10 @@ function ensureTab(){
 function avatars(){var host=document.getElementById('betvListenerAvatars');if(!host)return;var faces=['BE','♡','♫','✦','B','☾','E'];host.innerHTML='<span aria-hidden="true">+</span>'+faces.sort(function(){return Math.random()-.5;}).slice(0,4).map(function(x,i){return '<i class="betv-avatar betv-avatar-'+i+'">'+x+'</i>';}).join('');}
 function render(){
  var c=state.config||{},cover=document.getElementById('betvListeningCover');if(!cover)return;
+ var hasAdminContent=!!(String(c.songName||c.title||'').trim()||String(c.albumName||'').trim()||safeUrl(c.coverUrl||c.albumImage||c.cover)||safeUrl(c.listenUrl||c.link)||(Array.isArray(c.pollOptions)&&c.pollOptions.length));
+ var updating=document.getElementById('betvListeningUpdating'),card=document.getElementById('betvListeningCard'),poll=document.getElementById('betvPollCard');
+ if(updating)updating.hidden=hasAdminContent;if(card)card.hidden=!hasAdminContent;if(poll)poll.hidden=!hasAdminContent;
+ if(!hasAdminContent)return;
  var src=safeUrl(c.coverUrl||c.albumImage||c.cover);if(src){cover.src=src;cover.hidden=false;}else{cover.removeAttribute('src');cover.hidden=false;cover.alt='Capa do álbum será definida pelo administrador';}
  document.getElementById('betvListeningSong').textContent=c.songName||c.title||'Configure a música no painel admin';
  document.getElementById('betvListeningAlbum').textContent=c.albumName||'Listening Party BETV';
