@@ -40,7 +40,7 @@ $$;
 revoke all on function public.betv_listening_party_vote(text,text) from public,anon;
 grant execute on function public.betv_listening_party_vote(text,text) to authenticated;
 create or replace function public.get_public_site_setting(p_id text)
-returns jsonb language sql stable security definer set search_path='' as $
+returns jsonb language sql stable security definer set search_path='' as $function$
  select case s.id
   when 'community-listening-party' then jsonb_strip_nulls(jsonb_build_object(
    'songName',s.data->'songName','albumName',s.data->'albumName',
@@ -67,7 +67,7 @@ returns jsonb language sql stable security definer set search_path='' as $
  from public.site_settings s
  where s.id=p_id and s.id in ('site','billie-eilish','ong','community-listening-party')
  limit 1;
-$;
+$function$;
 revoke all on function public.get_public_site_setting(text) from public;
 grant execute on function public.get_public_site_setting(text) to anon,authenticated;
 
