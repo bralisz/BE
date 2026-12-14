@@ -7,7 +7,7 @@ function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=c
 function user(){return window.beBackend&&window.beBackend.auth&&window.beBackend.auth.currentUser;}
 function safeUrl(v){try{var u=new URL(String(v||''),location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch(_){return '';}}
 function fmt(n){return new Intl.NumberFormat().format(n);}
-function loadConfig(){var b=window.beBackend;return Promise.resolve(b&&b.ready).then(function(){if(!b||!b.data)return null;return b.data.get('community_listening_party','active');}).then(function(x){state.config=x||{};return state.config;}).catch(function(){state.config={};return state.config;});}
+function loadConfig(){var b=window.beBackend;return Promise.resolve(b&&b.ready).then(function(){if(!b||!b.client)return null;return b.client.rpc('get_public_site_setting',{p_id:'community-listening-party'});}).then(function(res){if(res&&res.error)throw res.error;state.config=res&&res.data||{};return state.config;}).catch(function(){state.config={};return state.config;});}
 function ensureTab(){
  var page=document.getElementById('communityPage'),nav=page&&page.querySelector('.community-glass-tabs');
  if(!page||!nav||page.querySelector('#communityListeningPanel'))return false;
