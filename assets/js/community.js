@@ -1336,7 +1336,7 @@
       var label=communityTabsText(key==='home'?'fans':key);
       return '<button type="button" class="community-glass-tab'+(active?' is-active':'')+'" data-community-tab="'+key+'" aria-label="'+label+'" title="'+label+'" aria-selected="'+(active?'true':'false')+'"><span class="community-glass-tab-icon" aria-hidden="true">'+tabIcons[key]+'</span><span class="community-glass-tab-label">'+label+'</span></button>';
     }
-    nav.innerHTML=tabButton('home',true)+tabButton('community',false)+tabButton('ranking',false)+tabButton('store',false);
+    nav.innerHTML=tabButton('home',true)+'<button type="button" class="community-glass-tab" data-community-tab="listening" aria-label="Listening Party" title="Listening Party" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="12" width="4" height="7" rx="2"/><rect x="17.5" y="12" width="4" height="7" rx="2"/><path d="M19.5 19c-.8 1.4-2.2 2-4.5 2"/></svg></span><span class="community-glass-tab-label">Listening Party</span></button>'+tabButton('community',false)+tabButton('ranking',false)+tabButton('store',false);
     if(!document.getElementById('communityRankingWidgetLayout')){
       var rankingStyle=document.createElement('style');
       rankingStyle.id='communityRankingWidgetLayout';
@@ -1356,7 +1356,7 @@
     }
     instagram.insertAdjacentElement('afterend',nav);
     var panels={};
-    ['home','community','ranking','store'].forEach(function(key){
+    ['home','listening','community','ranking','store'].forEach(function(key){
       var panel=document.createElement('div');
       panel.className='community-tab-panel community-tab-panel-'+key;
       panel.dataset.communityPanel=key;
@@ -2674,8 +2674,8 @@ var similarRail=page.querySelector('#communitySimilarContent');
   }
 
   function loadListeningPartyAssets(){
-    if(!document.getElementById('betvListeningPartyStyles')){var link=document.createElement('link');link.id='betvListeningPartyStyles';link.rel='stylesheet';link.href='/_static/styles/listening-party.css';document.head.appendChild(link);}
-    if(!document.getElementById('betvListeningPartyScript')){var script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js';script.defer=true;document.head.appendChild(script);}
+    if(!document.getElementById('betvListeningPartyStyles')){var link=document.createElement('link');link.id='betvListeningPartyStyles';link.rel='stylesheet';link.href='/_static/styles/listening-party.css?rev=20261214b';document.head.appendChild(link);}
+    if(!document.getElementById('betvListeningPartyScript')){var script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261214b';script.defer=true;document.head.appendChild(script);}
   }
 
   function bind(){
