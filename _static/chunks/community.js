@@ -1327,7 +1327,7 @@
         listeningButton.type='button';listeningButton.className='community-glass-tab';
         listeningButton.dataset.communityTab='listening';listeningButton.setAttribute('aria-label','Listening Party');
         listeningButton.title='Listening Party';listeningButton.setAttribute('aria-selected','false');
-        listeningButton.innerHTML='<span class="community-glass-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><rect x="2.5" y="12" width="4" height="7" rx="2"/><rect x="17.5" y="12" width="4" height="7" rx="2"/><path d="M19.5 19c-.8 1.4-2.2 2-4.5 2"/></svg></span><span class="community-glass-tab-label">Listening Party</span>';
+        listeningButton.innerHTML='<span class="community-glass-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13v-1.5a8.5 8.5 0 0 1 17 0V13"/><path d="M3.5 12.5h2.2a1.8 1.8 0 0 1 1.8 1.8v4.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M20.5 12.5h-2.2a1.8 1.8 0 0 0-1.8 1.8v4.2a1.8 1.8 0 0 0 1.8 1.8h.4a1.8 1.8 0 0 0 1.8-1.8z"/><path d="M20.5 18.2a3.8 3.8 0 0 1-3.8 3.3h-1.2"/></svg></span><span class="community-glass-tab-label">Listening Party</span>';
         var firstTab=existingNav.querySelector('[data-community-tab]');
         if(firstTab)firstTab.insertAdjacentElement('afterend',listeningButton);else existingNav.appendChild(listeningButton);
       }
@@ -1336,6 +1336,22 @@
         listeningPanel.className='community-tab-panel community-tab-panel-listening';
         listeningPanel.dataset.communityPanel='listening';listeningPanel.hidden=true;
         existingNav.insertAdjacentElement('afterend',listeningPanel);
+      }
+      if(existingNav.dataset.listeningBound!=='true'){
+        existingNav.dataset.listeningBound='true';
+        existingNav.addEventListener('click',function(event){
+          var button=event.target.closest('[data-community-tab]');
+          if(!button||!existingNav.contains(button))return;
+          var selected=button.dataset.communityTab;
+          existingNav.querySelectorAll('[data-community-tab]').forEach(function(item){
+            var active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',active?'true':'false');
+          });
+          page.querySelectorAll('[data-community-panel]').forEach(function(panel){panel.hidden=panel.dataset.communityPanel!==selected;});
+          if(selected==='community'){scheduleSimilarFans();if(window.BETVXP)window.BETVXP.report('community');}
+          if(selected==='ranking'){refreshCommunity(false);if(window.BETVXP){window.BETVXP.report('ranking');window.BETVXP.sync();}refreshXpRanking();renderXpStat();}
+          if(selected==='store')xpStoreTabOpened();
+          if(selected==='listening'&&window.BETVListeningParty)window.BETVListeningParty.refresh();
+        });
       }
       return;
     }

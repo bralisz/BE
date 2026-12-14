@@ -61,7 +61,7 @@ async function vote(pollId,optionId,name,button){
 }
 function countdown(c){var timer=document.getElementById('betvPollTimer');if(!timer)return;var end=Date.parse(c.pollResetAt||c.resetAt||'');if(!Number.isFinite(end)){timer.textContent='A definir';return;}var left=Math.max(0,end-Date.now());var h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);timer.textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');}
 function start(){if(!ensureTab())return;clearInterval(state.interval);state.interval=setInterval(updateListeners,4800);state.timer=setInterval(function(){countdown(state.config||{});},1000);countdown(state.config||{});}
-window.BETVListeningParty={refresh:function(){loadConfig().then(render);}};
+window.BETVListeningParty={refresh:function(){loadConfig().then(render);},open:function(){if(ensureTab())loadConfig().then(render);}};
 window.addEventListener('be:listening-party-updated',function(){loadConfig().then(render);});
 var observer=new MutationObserver(function(){if(document.getElementById('communityPage')&&document.querySelector('.community-glass-tabs')&&document.querySelector('[data-community-panel="listening"]')&&!document.querySelector('[data-community-panel="listening"]').dataset.listeningReady)start();});
 observer.observe(document.documentElement,{childList:true,subtree:true});
