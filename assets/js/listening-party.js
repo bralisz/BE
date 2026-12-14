@@ -42,14 +42,10 @@ function renderPoll(c){
  var opts=Array.isArray(c.pollOptions)?c.pollOptions:[];var pollId=String(c.pollId||'');state.voted=null;
  var uid=user()&&user().uid;
  if(!pollId||!opts.length){host.innerHTML='<p>As opções da próxima enquete serão anunciadas em breve.</p>';return;}
+ function draw(){host.replaceChildren();opts.forEach(function(name,i){var b=el('button','betv-poll-option');b.type='button';b.dataset.option=String(i);b.innerHTML='<span class="betv-poll-radio"></span><strong></strong><span class="betv-poll-check">›</span>';b.querySelector('strong').textContent=name;b.disabled=!!state.voted||!uid;b.classList.toggle('is-voted',state.voted===String(i));b.addEventListener('click',function(){vote(pollId,String(i),name,b);});host.append(b);});}
+ if(!uid){draw();document.getElementById('betvPollStatus').textContent='Entre na sua conta para participar da enquete.';return;}
  var client=window.beBackend&&window.beBackend.client;
- if(!client){host.textContent='Entre na sua conta para participar da enquete.';return;}
- client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}).then(function(res){if(res.error)throw res.error;
- state.voted=res.data||null;
- host.replaceChildren();
- opts.forEach(function(name,i){var b=el('button','betv-poll-option');b.type='button';b.dataset.option=String(i);b.innerHTML='<span class="betv-poll-radio"></span><strong></strong><span class="betv-poll-check">›</span>';b.querySelector('strong').textContent=name;b.disabled=!!state.voted||!uid;b.classList.toggle('is-voted',state.voted===String(i));b.addEventListener('click',function(){vote(pollId,String(i),name,b);});host.append(b);});
- var status=document.getElementById('betvPollStatus');status.textContent=state.voted?'Seu voto já foi registrado. Você recebeu 100 XP.':uid?'Escolha uma música para votar.':'Entre na sua conta para votar.';
- }).catch(function(){host.textContent='Não foi possível carregar a enquete agora.';});
+ client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}).then(function(res){if(res.error)throw res.error;state.voted=res.data||null;draw();document.getElementById('betvPollStatus').textContent=state.voted?'Seu voto já foi registrado. Você recebeu 100 XP.':'Escolha uma música para votar.';}).catch(function(){draw();document.getElementById('betvPollStatus').textContent='Não foi possível verificar seu voto agora.';});
 }
 async function vote(pollId,optionId,name,button){
  var client=window.beBackend&&window.beBackend.client,status=document.getElementById('betvPollStatus');
