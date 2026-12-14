@@ -858,7 +858,7 @@ body.admin-preview-open{overflow:hidden}
   function navButton(key) {
     const current = route();
     const contentRoutes = ['billie','featured','contents','gallery','posts'];
-    const siteRoutes = ['sections','settings'];
+    const siteRoutes = ['sections','settings','listeningParty'];
     const isContentRoute = contentRoutes.includes(current) || current.startsWith('contents/');
     const isSiteRoute = siteRoutes.includes(current);
 
@@ -884,7 +884,7 @@ body.admin-preview-open{overflow:hidden}
 
     const current = route();
     const contentActive = ['billie','featured','contents','gallery','posts'].includes(current) || current.startsWith('contents/');
-    const siteActive = ['sections','settings'].includes(current);
+    const siteActive = ['sections','settings','listeningParty'].includes(current);
 
     let tabs = [];
     if (contentActive) {
@@ -897,7 +897,8 @@ body.admin-preview-open{overflow:hidden}
     } else if (siteActive) {
       tabs = [
         ['sections', 'Seções do site', current === 'sections'],
-        ['settings', 'Comunidade', current === 'settings']
+        ['settings', 'Comunidade', current === 'settings'],
+        ['listeningParty', 'Listening Party', current === 'listeningParty']
       ];
     }
 
@@ -953,6 +954,7 @@ body.admin-preview-open{overflow:hidden}
     if (current === 'notifications') return notificationsPage();
     if (current === 'billie') return billieSettingsPage();
     if (current === 'settings') return settingsPage();
+    if (current === 'listeningParty') return listeningPartyPage();
     if (current === 'gallery') return galleryPage();
     if (current === 'posts') {
       $('#adminContent').innerHTML = '<div class="admin-title-row"><h1>Posts</h1></div><section class="a-card" id="instagramPostsEditor"></section>';
@@ -6699,37 +6701,78 @@ body.admin-mode .content-editor-header .editor-header-preview-button:hover{backg
     });
   });
   observer.observe(document.documentElement,{childList:true,subtree:true});
-})();
+  async function listeningPartyPage() {
+    const content = $('#adminContent');
+    content.classList.remove('admin-editor-active');
+    content.innerHTML = '<div class="admin-title-row"><div><h1>Listening Party</h1><p>Gerencie a música em destaque e a enquete da Comunidade.</p></div><span class="status off" id="lpAdminStatus">Carregando</span></div><div class="a-grid" style="grid-template-columns:1fr 1fr"><section class="a-card"><h2>Faixa em destaque</h2><form id="lpAdminTrackForm" class="form-grid"><div class="field full"><label for="lpAdminSong">Nome da música</label><input class="a-input" id="lpAdminSong" name="songName" placeholder="Ex.: BIRDS OF A FEATHER"></div><div class="field full"><label for="lpAdminAlbum">Álbum</label><input class="a-input" id="lpAdminAlbum" name="albumName" placeholder="Ex.: HIT ME HARD AND SOFT"></div><div class="field full"><label for="lpAdminCover">URL da capa do álbum</label><input class="a-input" id="lpAdminCover" name="coverUrl" type="url" placeholder="https://..."></div><div class="field full"><label for="lpAdminLink">Link para ouvir</label><input class="a-input" id="lpAdminLink" name="listenUrl" type="url" placeholder="https://open.spotify.com/..."></div><div class="field full"><div id="lpAdminCoverPreview" class="empty">Prévia da capa aparecerá aqui</div></div></form></section><section class="a-card"><h2>Enquete da comunidade</h2><form id="lpAdminPollForm" class="form-grid"><div class="field full"><label for="lpAdminPollId">ID único da enquete</label><input class="a-input" id="lpAdminPollId" name="pollId" placeholder="ex.: listening-party-2026-12"></div><div class="field full"><label for="lpAdminReset">Data e hora para reiniciar</label><input class="a-input" id="lpAdminReset" name="pollResetAt" type="datetime-local"></div><div class="field full"><label for="lpAdminOptions">Opções (uma por linha)</label><textarea class="a-textarea" id="lpAdminOptions" name="pollOptions" rows="6" placeholder="CHIHIRO&#10;WILDFLOWER&#10;THE GREATEST"></textarea></div><div class="field full"><p style="color:var(--a-muted);font-size:12px;line-height:1.6;margin:0">Cada usuário pode votar uma vez por enquete. Cada voto concede 100 XP. Para iniciar uma nova votação, altere o ID e defina a nova data de reinício.</p></div></form></section></div><div class="modal-actions" style="justify-content:flex-end;margin-top:18px"><button class="a-btn primary" id="lpAdminSave" type="button">Salvar configuração</button></div>';
+    const status = $('#lpAdminStatus');
+    const saveButton = $('#lpAdminSave');
+    const db = beBackend && beBackend.data;
+    const setStatus = (message, ok) => {
+      if (!status) return;
+      status.textContent = message;
+      status.className = 'status ' + (ok ? 'on' : 'off');
+    };
+    const toLocal = value => {
+      if (!value) return '';
+      const date = new Date(value);
+      if (!Number.isFinite(date.getTime())) return '';
+      const pad = number => String(number).padStart(2, '0');
+      return date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate()) + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+    };
+    const renderCover = value => {
+      const preview = $('#lpAdminCoverPreview');
+      if (!preview) return;
+      preview.innerHTML = value && /^https?:\/\//i.test(value)
+        ? '<img class="preview" style="max-width:180px;max-height:180px;object-fit:cover" src="' + esc(value) + '" alt="Prévia da capa">'
+        : 'Prévia da capa aparecerá aqui';
+    };
+    try {
+      if (beBackend && beBackend.ready) await beBackend.ready;
+      if (!db || typeof db.get !== 'function') throw new Error('Banco de dados indisponível.');
+      const config = await db.get('settings', 'community-listening-party') || {};
+      $('#lpAdminSong').value = config.songName || '';
+      $('#lpAdminAlbum').value = config.albumName || '';
+      $('#lpAdminCover').value = config.coverUrl || '';
+      $('#lpAdminLink').value = config.listenUrl || '';
+      $('#lpAdminPollId').value = config.pollId || '';
+      $('#lpAdminReset').value = toLocal(config.pollResetAt);
+      $('#lpAdminOptions').value = Array.isArray(config.pollOptions) ? config.pollOptions.join('\n') : '';
+      renderCover(config.coverUrl || '');
+      setStatus('Configuração carregada', true);
+    } catch (error) {
+      setStatus(error.message || 'Erro ao carregar', false);
+    }
+    $('#lpAdminCover').addEventListener('input', event => renderCover(event.target.value.trim()));
+    saveButton.addEventListener('click', async () => {
+      if (!db || typeof db.set !== 'function') return setStatus('Não foi possível acessar as configurações.', false);
+      saveButton.disabled = true;
+      setStatus('Salvando…', false);
+      try {
+        const options = $('#lpAdminOptions').value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+        const reset = $('#lpAdminReset').value;
+        const config = {
+          songName: $('#lpAdminSong').value.trim(),
+          albumName: $('#lpAdminAlbum').value.trim(),
+          coverUrl: $('#lpAdminCover').value.trim(),
+          listenUrl: $('#lpAdminLink').value.trim(),
+          pollId: $('#lpAdminPollId').value.trim(),
+          pollResetAt: reset ? new Date(reset).toISOString() : null,
+          pollOptions: options,
+          updatedAt: new Date().toISOString()
+        };
+        if (config.coverUrl && !/^https?:\/\//i.test(config.coverUrl)) throw new Error('Informe uma URL válida para a capa.');
+        if (config.listenUrl && !/^https?:\/\//i.test(config.listenUrl)) throw new Error('Informe um link válido para ouvir.');
+        if (options.length && (!config.pollId || !config.pollResetAt)) throw new Error('Preencha o ID e a data de reinício da enquete.');
+        await db.set('settings', 'community-listening-party', config, { merge: false });
+        setStatus('Configuração salva', true);
+        if (typeof toast === 'function') toast('Configuração da Listening Party salva.', 'ok');
+      } catch (error) {
+        setStatus(error.message || 'Erro ao salvar', false);
+      } finally {
+        saveButton.disabled = false;
+      }
+    });
+  }
 
-/* BETV Listening Party administration */
-(()=>{'use strict';
-const KEY='community-listening-party';
-const STYLE='betvListeningPartyAdminStyles';
-let active=false,loaded=false;
-const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function styles(){if(document.getElementById(STYLE))return;const s=document.createElement('style');s.id=STYLE;s.textContent=`
-.betv-lp-admin{max-width:1080px;margin:0 auto;color:var(--a-text,#fff)}
-.betv-lp-admin .lp-admin-head{margin:0 0 24px}.betv-lp-admin .lp-admin-head h1{margin:0;font-size:28px}.betv-lp-admin .lp-admin-head p{color:var(--a-muted,#9aa4b5);margin:8px 0 0}
-.betv-lp-admin .lp-admin-card{padding:24px;border:1px solid rgba(255,255,255,.09);border-radius:22px;background:rgba(255,255,255,.035);margin:0 0 18px}
-.betv-lp-admin .lp-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.betv-lp-admin label{display:grid;gap:7px;color:#dce5f5;font-size:13px;font-weight:650}
-.betv-lp-admin input,.betv-lp-admin textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.24);color:#fff;font:inherit}
-.betv-lp-admin textarea{min-height:112px;resize:vertical}.betv-lp-admin .lp-admin-wide{grid-column:1/-1}
-.betv-lp-admin .lp-admin-note{color:var(--a-muted,#9aa4b5);font-size:12px;line-height:1.5;margin:12px 0 0}
-.betv-lp-admin .lp-admin-actions{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:18px}
-.betv-lp-admin .lp-admin-save{border:0;border-radius:13px;padding:12px 20px;background:#2585f5;color:#fff;font-weight:750;cursor:pointer}
-.betv-lp-admin .lp-admin-status{margin-right:auto;color:#9aa4b5;font-size:13px}.betv-lp-admin .lp-admin-status.ok{color:#54d6a2}.betv-lp-admin .lp-admin-status.err{color:#ff8585}
-@media(max-width:700px){.betv-lp-admin .lp-admin-grid{grid-template-columns:1fr}.betv-lp-admin .lp-admin-card{padding:17px}.betv-lp-admin .lp-admin-wide{grid-column:auto}}
-`;document.head.appendChild(s);}
-function backend(){return window.beBackend&&window.beBackend.data;}
-async function getConfig(){await Promise.resolve(window.beBackend&&window.beBackend.ready);const db=backend();if(!db||typeof db.get!=='function')throw new Error('Banco indisponível');return await db.get('settings',KEY)||{};}
-function mountNav(){const nav=document.querySelector('.admin-nav');if(!nav||nav.querySelector('[data-betv-listening-admin]'))return;const b=document.createElement('button');b.type='button';b.dataset.betvListeningAdmin='1';b.textContent='Listening Party';b.addEventListener('click',()=>open());nav.appendChild(b);}
-async function open(){active=true;loaded=false;const nav=document.querySelector('.admin-nav');nav&&nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.hasAttribute('data-betv-listening-admin')));const root=document.getElementById('adminContent');if(!root)return;styles();root.innerHTML='<div class="betv-lp-admin"><header class="lp-admin-head"><h1>Listening Party</h1><p>Configure a música em destaque e a enquete exibidas na Comunidade.</p></header><div class="lp-admin-card"><div class="lp-admin-grid"><label>Nome da música<input id="lpSong" placeholder="Ex.: BIRDS OF A FEATHER"></label><label>Nome do álbum<input id="lpAlbum" placeholder="Ex.: HIT ME HARD AND SOFT"></label><label class="lp-admin-wide">URL da capa do álbum<input id="lpCover" type="url" placeholder="https://..."></label><label class="lp-admin-wide">Link para ouvir<input id="lpLink" type="url" placeholder="https://open.spotify.com/..."></label></div></div><div class="lp-admin-card"><h2>Enquete</h2><div class="lp-admin-grid"><label>ID único da enquete<input id="lpPollId" placeholder="ex.: listening-party-2026-12"></label><label>Reiniciar em<input id="lpReset" type="datetime-local"></label><label class="lp-admin-wide">Opções (uma por linha)<textarea id="lpOptions" placeholder="CHIHIRO&#10;WILDFLOWER&#10;THE GREATEST"></textarea></label></div><p class="lp-admin-note">Cada conta pode votar uma vez por enquete. Um voto concede 100 XP. Para abrir uma nova votação, use um novo ID e defina uma nova data de reinício.</p></div><div class="lp-admin-actions"><span class="lp-admin-status" id="lpStatus" role="status"></span><button type="button" class="lp-admin-save" id="lpSave">Salvar configuração</button></div></div>';
-try{const c=await getConfig();if(!active)return;document.getElementById('lpSong').value=c.songName||'';document.getElementById('lpAlbum').value=c.albumName||'';document.getElementById('lpCover').value=c.coverUrl||'';document.getElementById('lpLink').value=c.listenUrl||'';document.getElementById('lpPollId').value=c.pollId||'';document.getElementById('lpReset').value=toLocal(c.pollResetAt||'');document.getElementById('lpOptions').value=Array.isArray(c.pollOptions)?c.pollOptions.join('\n'):'';loaded=true;}catch(e){status(e.message||'Não foi possível carregar a configuração.',true);}
-document.getElementById('lpSave').addEventListener('click',save);}
-function toLocal(v){if(!v)return'';const d=new Date(v);if(!Number.isFinite(d.getTime()))return'';const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes());}
-function status(msg,bad){const s=document.getElementById('lpStatus');if(s){s.textContent=msg;s.className='lp-admin-status'+(bad?' err':msg?' ok':'');}}
-async function save(){const btn=document.getElementById('lpSave');if(!btn||!loaded)return;btn.disabled=true;status('Salvando…');try{const options=document.getElementById('lpOptions').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const reset=document.getElementById('lpReset').value;const config={songName:document.getElementById('lpSong').value.trim(),albumName:document.getElementById('lpAlbum').value.trim(),coverUrl:document.getElementById('lpCover').value.trim(),listenUrl:document.getElementById('lpLink').value.trim(),pollId:document.getElementById('lpPollId').value.trim(),pollResetAt:reset?new Date(reset).toISOString():null,pollOptions:options,updatedAt:new Date().toISOString()};if(config.coverUrl&&!/^https?:\/\//i.test(config.coverUrl))throw new Error('A URL da capa precisa começar com http ou https.');if(config.listenUrl&&!/^https?:\/\//i.test(config.listenUrl))throw new Error('O link para ouvir precisa começar com http ou https.');if(options.length&&(!config.pollId||!config.pollResetAt))throw new Error('Informe o ID da enquete e a data de reinício.');const db=backend();if(!db||typeof db.set!=='function')throw new Error('Não foi possível acessar as configurações.');await db.set('settings',KEY,config,{merge:false});status('Configuração salva.');window.dispatchEvent(new CustomEvent('be:listening-party-updated'));}catch(e){status(e.message||'Erro ao salvar.',true);}finally{btn.disabled=false;}}
-const observer=new MutationObserver(()=>mountNav());if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountNav,{once:true});else mountNav();observer.observe(document.documentElement,{childList:true,subtree:true});
-document.addEventListener('click',e=>{if(e.target.closest('[data-route]')&&!e.target.closest('[data-betv-listening-admin]'))active=false;});
 })();
