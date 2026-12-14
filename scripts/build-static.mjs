@@ -26,6 +26,7 @@ const copies=[
   ['assets/js/features.js',`${out}/chunks/features.js`],
   ['assets/js/account.js',`${out}/chunks/account.js`],
   ['assets/js/community.js',`${out}/chunks/community.js`],
+  ['assets/js/listening-party.js',`${out}/chunks/listening-party.js`],
   ['assets/js/performance.js',`${out}/chunks/performance.js`],
   ['assets/js/locale-routing.js',`${out}/chunks/locale.js`],
   ['assets/js/in-app-browser.js',`${out}/chunks/in-app-browser.js`],
@@ -43,6 +44,7 @@ const copies=[
 for(const [src,dest] of copies){await mkdir(dirname(dest),{recursive:true});await cp(src,dest);}
 await mkdir(`${out}/styles`,{recursive:true});
 await writeFile(`${out}/styles/site.css`,minifyCss(await readFile('assets/css/site.css','utf8')));
+await writeFile(`${out}/styles/listening-party.css`,minifyCss(await readFile('assets/css/listening-party.css','utf8')));
 await writeFile(`${out}/styles/watch-party.css`,minifyCss(await readFile('assets/css/watch-party.css','utf8')));
 await writeFile(`${out}/styles/watch-party-paywall.css`,minifyCss(await readFile('assets/css/watch-party-paywall.css','utf8')));
 await writeFile(`${out}/styles/profile-activity.css`,minifyCss(await readFile('assets/css/profile-activity.css','utf8')));
@@ -61,7 +63,7 @@ await cp('assets/icons',`${out}/media/icons`,{recursive:true});
 // cache-friendly while ensuring a new release never loads a stale app chunk.
 const hashedFiles=[
   ...copies.map(([,destination])=>destination),
-  ...['site','watch-party','watch-party-paywall','profile-activity','tv'].map(name=>`${out}/styles/${name}.css`),
+  ...['site','listening-party','watch-party','watch-party-paywall','profile-activity','tv'].map(name=>`${out}/styles/${name}.css`),
   ...['en-us','es','es-419','fr','it'].map(locale=>`${out}/locales/${locale}.json`)
 ];
 const fingerprint=createHash('sha256');
