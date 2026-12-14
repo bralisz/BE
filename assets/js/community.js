@@ -2674,8 +2674,8 @@ var similarRail=page.querySelector('#communitySimilarContent');
   }
 
   function loadListeningPartyAssets(){
-    if(!document.getElementById('betvListeningPartyStyles')){var link=document.createElement('link');link.id='betvListeningPartyStyles';link.rel='stylesheet';link.href='/_static/styles/listening-party.css?rev=20261214b';document.head.appendChild(link);}
-    if(!document.getElementById('betvListeningPartyScript')){var script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261214b';script.defer=true;document.head.appendChild(script);}
+    if(!document.getElementById('betvListeningPartyStyles')){var link=document.createElement('link');link.id='betvListeningPartyStyles';link.rel='stylesheet';link.href='/_static/styles/listening-party.css?rev=20261214c';document.head.appendChild(link);}
+    if(!document.getElementById('betvListeningPartyScript')){var script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261214c';script.defer=true;document.head.appendChild(script);}
   }
 
   function bind(){
