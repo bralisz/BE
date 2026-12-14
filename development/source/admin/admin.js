@@ -947,6 +947,81 @@ body.admin-preview-open{overflow:hidden}
     });
   }
 
+  async function listeningPartyPage() {
+    const content = $('#adminContent');
+    content.classList.remove('admin-editor-active');
+    content.innerHTML = '<div class="admin-title-row"><div><h1>Listening Party</h1><p>Gerencie a música em destaque e a enquete da Comunidade.</p></div><span class="status off" id="lpAdminStatus">Carregando</span></div><div class="a-grid" style="grid-template-columns:1fr 1fr"><section class="a-card"><h2>Faixa em destaque</h2><form id="lpAdminTrackForm" class="form-grid"><div class="field full"><label for="lpAdminSong">Nome da música</label><input class="a-input" id="lpAdminSong" name="songName" placeholder="Ex.: BIRDS OF A FEATHER"></div><div class="field full"><label for="lpAdminAlbum">Álbum</label><input class="a-input" id="lpAdminAlbum" name="albumName" placeholder="Ex.: HIT ME HARD AND SOFT"></div><div class="field full"><label for="lpAdminCover">URL da capa do álbum</label><input class="a-input" id="lpAdminCover" name="coverUrl" type="url" placeholder="https://..."></div><div class="field full"><label for="lpAdminLink">Link para ouvir</label><input class="a-input" id="lpAdminLink" name="listenUrl" type="url" placeholder="https://open.spotify.com/..."></div><div class="field full"><div id="lpAdminCoverPreview" class="empty">Prévia da capa aparecerá aqui</div></div></form></section><section class="a-card"><h2>Enquete da comunidade</h2><form id="lpAdminPollForm" class="form-grid"><div class="field full"><label for="lpAdminPollId">ID único da enquete</label><input class="a-input" id="lpAdminPollId" name="pollId" placeholder="ex.: listening-party-2026-12"></div><div class="field full"><label for="lpAdminReset">Data e hora para reiniciar</label><input class="a-input" id="lpAdminReset" name="pollResetAt" type="datetime-local"></div><div class="field full"><label for="lpAdminOptions">Opções (uma por linha)</label><textarea class="a-textarea" id="lpAdminOptions" name="pollOptions" rows="6" placeholder="CHIHIRO&#10;WILDFLOWER&#10;THE GREATEST"></textarea></div><div class="field full"><p style="color:var(--a-muted);font-size:12px;line-height:1.6;margin:0">Cada usuário pode votar uma vez por enquete. Cada voto concede 100 XP. Para iniciar uma nova votação, altere o ID e defina a nova data de reinício.</p></div></form></section></div><div class="modal-actions" style="justify-content:flex-end;margin-top:18px"><button class="a-btn primary" id="lpAdminSave" type="button">Salvar configuração</button></div>';
+    const status = $('#lpAdminStatus');
+    const saveButton = $('#lpAdminSave');
+    const db = beBackend && beBackend.data;
+    const setStatus = (message, ok) => {
+      if (!status) return;
+      status.textContent = message;
+      status.className = 'status ' + (ok ? 'on' : 'off');
+    };
+    const toLocal = value => {
+      if (!value) return '';
+      const date = new Date(value);
+      if (!Number.isFinite(date.getTime())) return '';
+      const pad = number => String(number).padStart(2, '0');
+      return date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate()) + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+    };
+    const renderCover = value => {
+      const preview = $('#lpAdminCoverPreview');
+      if (!preview) return;
+      preview.innerHTML = value && /^https?:\/\//i.test(value)
+        ? '<img class="preview" style="max-width:180px;max-height:180px;object-fit:cover" src="' + esc(value) + '" alt="Prévia da capa">'
+        : 'Prévia da capa aparecerá aqui';
+    };
+    try {
+      if (beBackend && beBackend.ready) await beBackend.ready;
+      if (!db || typeof db.get !== 'function') throw new Error('Banco de dados indisponível.');
+      const config = await db.get('settings', 'community-listening-party') || {};
+      $('#lpAdminSong').value = config.songName || '';
+      $('#lpAdminAlbum').value = config.albumName || '';
+      $('#lpAdminCover').value = config.coverUrl || '';
+      $('#lpAdminLink').value = config.listenUrl || '';
+      $('#lpAdminPollId').value = config.pollId || '';
+      $('#lpAdminReset').value = toLocal(config.pollResetAt);
+      $('#lpAdminOptions').value = Array.isArray(config.pollOptions) ? config.pollOptions.join('\n') : '';
+      renderCover(config.coverUrl || '');
+      setStatus('Configuração carregada', true);
+    } catch (error) {
+      setStatus(error.message || 'Erro ao carregar', false);
+    }
+    $('#lpAdminCover').addEventListener('input', event => renderCover(event.target.value.trim()));
+    saveButton.addEventListener('click', async () => {
+      if (!db || typeof db.set !== 'function') return setStatus('Não foi possível acessar as configurações.', false);
+      saveButton.disabled = true;
+      setStatus('Salvando…', false);
+      try {
+        const options = $('#lpAdminOptions').value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+        const reset = $('#lpAdminReset').value;
+        const config = {
+          songName: $('#lpAdminSong').value.trim(),
+          albumName: $('#lpAdminAlbum').value.trim(),
+          coverUrl: $('#lpAdminCover').value.trim(),
+          listenUrl: $('#lpAdminLink').value.trim(),
+          pollId: $('#lpAdminPollId').value.trim(),
+          pollResetAt: reset ? new Date(reset).toISOString() : null,
+          pollOptions: options,
+          updatedAt: new Date().toISOString()
+        };
+        if (config.coverUrl && !/^https?:\/\//i.test(config.coverUrl)) throw new Error('Informe uma URL válida para a capa.');
+        if (config.listenUrl && !/^https?:\/\//i.test(config.listenUrl)) throw new Error('Informe um link válido para ouvir.');
+        if (options.length && (!config.pollId || !config.pollResetAt)) throw new Error('Preencha o ID e a data de reinício da enquete.');
+        await db.set('settings', 'community-listening-party', config, { merge: false });
+        setStatus('Configuração salva', true);
+        if (typeof toast === 'function') toast('Configuração da Listening Party salva.', 'ok');
+      } catch (error) {
+        setStatus(error.message || 'Erro ao salvar', false);
+      } finally {
+        saveButton.disabled = false;
+      }
+    });
+  }
+
+
   async function loadPage() {
     const current = route();
     if (current === 'dashboard') return dashboard();
@@ -6701,78 +6776,5 @@ body.admin-mode .content-editor-header .editor-header-preview-button:hover{backg
     });
   });
   observer.observe(document.documentElement,{childList:true,subtree:true});
-  async function listeningPartyPage() {
-    const content = $('#adminContent');
-    content.classList.remove('admin-editor-active');
-    content.innerHTML = '<div class="admin-title-row"><div><h1>Listening Party</h1><p>Gerencie a música em destaque e a enquete da Comunidade.</p></div><span class="status off" id="lpAdminStatus">Carregando</span></div><div class="a-grid" style="grid-template-columns:1fr 1fr"><section class="a-card"><h2>Faixa em destaque</h2><form id="lpAdminTrackForm" class="form-grid"><div class="field full"><label for="lpAdminSong">Nome da música</label><input class="a-input" id="lpAdminSong" name="songName" placeholder="Ex.: BIRDS OF A FEATHER"></div><div class="field full"><label for="lpAdminAlbum">Álbum</label><input class="a-input" id="lpAdminAlbum" name="albumName" placeholder="Ex.: HIT ME HARD AND SOFT"></div><div class="field full"><label for="lpAdminCover">URL da capa do álbum</label><input class="a-input" id="lpAdminCover" name="coverUrl" type="url" placeholder="https://..."></div><div class="field full"><label for="lpAdminLink">Link para ouvir</label><input class="a-input" id="lpAdminLink" name="listenUrl" type="url" placeholder="https://open.spotify.com/..."></div><div class="field full"><div id="lpAdminCoverPreview" class="empty">Prévia da capa aparecerá aqui</div></div></form></section><section class="a-card"><h2>Enquete da comunidade</h2><form id="lpAdminPollForm" class="form-grid"><div class="field full"><label for="lpAdminPollId">ID único da enquete</label><input class="a-input" id="lpAdminPollId" name="pollId" placeholder="ex.: listening-party-2026-12"></div><div class="field full"><label for="lpAdminReset">Data e hora para reiniciar</label><input class="a-input" id="lpAdminReset" name="pollResetAt" type="datetime-local"></div><div class="field full"><label for="lpAdminOptions">Opções (uma por linha)</label><textarea class="a-textarea" id="lpAdminOptions" name="pollOptions" rows="6" placeholder="CHIHIRO&#10;WILDFLOWER&#10;THE GREATEST"></textarea></div><div class="field full"><p style="color:var(--a-muted);font-size:12px;line-height:1.6;margin:0">Cada usuário pode votar uma vez por enquete. Cada voto concede 100 XP. Para iniciar uma nova votação, altere o ID e defina a nova data de reinício.</p></div></form></section></div><div class="modal-actions" style="justify-content:flex-end;margin-top:18px"><button class="a-btn primary" id="lpAdminSave" type="button">Salvar configuração</button></div>';
-    const status = $('#lpAdminStatus');
-    const saveButton = $('#lpAdminSave');
-    const db = beBackend && beBackend.data;
-    const setStatus = (message, ok) => {
-      if (!status) return;
-      status.textContent = message;
-      status.className = 'status ' + (ok ? 'on' : 'off');
-    };
-    const toLocal = value => {
-      if (!value) return '';
-      const date = new Date(value);
-      if (!Number.isFinite(date.getTime())) return '';
-      const pad = number => String(number).padStart(2, '0');
-      return date.getFullYear() + '-' + pad(date.getMonth()+1) + '-' + pad(date.getDate()) + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
-    };
-    const renderCover = value => {
-      const preview = $('#lpAdminCoverPreview');
-      if (!preview) return;
-      preview.innerHTML = value && /^https?:\/\//i.test(value)
-        ? '<img class="preview" style="max-width:180px;max-height:180px;object-fit:cover" src="' + esc(value) + '" alt="Prévia da capa">'
-        : 'Prévia da capa aparecerá aqui';
-    };
-    try {
-      if (beBackend && beBackend.ready) await beBackend.ready;
-      if (!db || typeof db.get !== 'function') throw new Error('Banco de dados indisponível.');
-      const config = await db.get('settings', 'community-listening-party') || {};
-      $('#lpAdminSong').value = config.songName || '';
-      $('#lpAdminAlbum').value = config.albumName || '';
-      $('#lpAdminCover').value = config.coverUrl || '';
-      $('#lpAdminLink').value = config.listenUrl || '';
-      $('#lpAdminPollId').value = config.pollId || '';
-      $('#lpAdminReset').value = toLocal(config.pollResetAt);
-      $('#lpAdminOptions').value = Array.isArray(config.pollOptions) ? config.pollOptions.join('\n') : '';
-      renderCover(config.coverUrl || '');
-      setStatus('Configuração carregada', true);
-    } catch (error) {
-      setStatus(error.message || 'Erro ao carregar', false);
-    }
-    $('#lpAdminCover').addEventListener('input', event => renderCover(event.target.value.trim()));
-    saveButton.addEventListener('click', async () => {
-      if (!db || typeof db.set !== 'function') return setStatus('Não foi possível acessar as configurações.', false);
-      saveButton.disabled = true;
-      setStatus('Salvando…', false);
-      try {
-        const options = $('#lpAdminOptions').value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
-        const reset = $('#lpAdminReset').value;
-        const config = {
-          songName: $('#lpAdminSong').value.trim(),
-          albumName: $('#lpAdminAlbum').value.trim(),
-          coverUrl: $('#lpAdminCover').value.trim(),
-          listenUrl: $('#lpAdminLink').value.trim(),
-          pollId: $('#lpAdminPollId').value.trim(),
-          pollResetAt: reset ? new Date(reset).toISOString() : null,
-          pollOptions: options,
-          updatedAt: new Date().toISOString()
-        };
-        if (config.coverUrl && !/^https?:\/\//i.test(config.coverUrl)) throw new Error('Informe uma URL válida para a capa.');
-        if (config.listenUrl && !/^https?:\/\//i.test(config.listenUrl)) throw new Error('Informe um link válido para ouvir.');
-        if (options.length && (!config.pollId || !config.pollResetAt)) throw new Error('Preencha o ID e a data de reinício da enquete.');
-        await db.set('settings', 'community-listening-party', config, { merge: false });
-        setStatus('Configuração salva', true);
-        if (typeof toast === 'function') toast('Configuração da Listening Party salva.', 'ok');
-      } catch (error) {
-        setStatus(error.message || 'Erro ao salvar', false);
-      } finally {
-        saveButton.disabled = false;
-      }
-    });
-  }
 
 })();
