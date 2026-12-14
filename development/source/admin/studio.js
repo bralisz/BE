@@ -363,7 +363,7 @@ html.admin-workspace.admin-studio body.admin-mode .studio-disclosure :is(.dashbo
     async function load() {
       const value = await db.get('settings', 'community-listening-party') || {};
       ['songName','albumName','coverUrl','listenUrl','initialListeners','pollId','pollResetAt'].forEach(key => {
-        if (form.elements[key]) form.elements[key].value = value[key] ?? (key === 'initialListeners' ? 284 : '');
+        if (form.elements[key]) form.elements[key].value = key === 'pollResetAt' && value[key] ? new Date(value[key]).toISOString().slice(0,16) : (value[key] ?? (key === 'initialListeners' ? 284 : ''));
       });
       form.elements.pollOptions.value = Array.isArray(value.pollOptions) ? value.pollOptions.join('\n') : '';
     }
