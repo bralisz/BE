@@ -664,7 +664,7 @@
   var communityTabsCopy={
     'pt-br':{fans:'Fãs',community:'Comunidade',ranking:'Ranking',store:'Missões',aria:'Seções da comunidade',introTitle:'Seu universo Billie',introText:'Continue assistindo e descubra o que os fãs estão salvando e amando.',continue:'Continue assistindo',favorites:'Favoritos dos fãs',rankingPosition:'Sua posição',likedRanking:'Ranking de perfis mais curtidos',xp:'Seu XP',xpDetail:'Experiência acumulada',progress:'PROGRESSÃO',level:'Ranking de nível',levelText:'Em breve, acompanhe seu nível e sua experiência na comunidade.',soon:'Em breve',storeTitle:'Loja BETV',storeText:'Novidades, itens especiais e recompensas para a comunidade.'},
     'en-us':{fans:'Fans',community:'Community',ranking:'Ranking',store:'Missions',aria:'Community sections',introTitle:'Your Billie world',introText:'Pick up where you left off and see what fans are saving and loving.',continue:'Continue watching',favorites:'Fan favorites',rankingPosition:'Your position',likedRanking:'Most-liked profiles',xp:'Your XP',xpDetail:'Earned experience',progress:'PROGRESSION',level:'Level ranking',levelText:'Track your level and community experience here soon.',soon:'Coming soon',storeTitle:'BETV Store',storeText:'News, special items and rewards for the community.'},
-    es:{fans:'Fans',community:'Comunidad',ranking:'Clasificación',store:'Misiones',aria:'Secciones de la comunidad',introTitle:'Tu mundo Billie',introText:'Retoma lo que estabas viendo y descubre lo que los fans guardan y más les gusta.',continue:'Seguir viendo',favorites:'Favoritos de los fans',rankingPosition:'Tu posición',likedRanking:'Perfiles con más Me gusta',xp:'Tu XP',xpDetail:'Experiencia acumulada',progress:'PROGRESO',level:'Clasificación por nivel',levelText:'Muy pronto podrás seguir tu nivel y tu experiencia en la comunidad.',soon:'Muy pronto',storeTitle:'Tienda BETV',storeText:'Novedades, artículos especiales y recompensas para la comunidad.'},
+    es:{fans:'Fans',community:'Comunidad',ranking:'Clasificación',store:'Misiones',aria:'Secciones de la comunidad',introTitle:'Tu mundo Billie',introText:'Retoma lo que estabas viendo y descubre lo que los fans guardan y más les gusta.',continue:'Seguir viendo',favorites:'Favoritos de los fans',rankingPosition:'Tu posición',likedRanking:'Perfiles con más Me gusta',xp:'Tu XP',xpDetail:'Experiencia acumulada',progress:'PROGRESO',level:'Clasificación por nivel',levelText:'Muy pronto podrás seguir tu nivel y tu experiencia en la comunidad.',soon:'Próximamente',storeTitle:'Tienda BETV',storeText:'Novedades, artículos especiales y recompensas para la comunidad.'},
     fr:{fans:'Fans',community:'Communauté',ranking:'Classement',store:'Missions',aria:'Sections de la communauté',introTitle:'Votre univers Billie',introText:'Reprenez votre visionnage et découvrez les contenus que les fans enregistrent et préfèrent.',continue:'Reprendre le visionnage',favorites:'Favoris des fans',rankingPosition:'Votre position',likedRanking:'Profils les plus aimés',xp:'Votre XP',xpDetail:'Expérience cumulée',progress:'PROGRESSION',level:'Classement par niveau',levelText:'Suivez bientôt votre niveau et votre expérience au sein de la communauté.',soon:'Bientôt disponible',storeTitle:'Boutique BETV',storeText:'Actualités, articles exclusifs et récompenses pour la communauté.'},
     it:{fans:'Fan',community:'Community',ranking:'Classifica',store:'Missioni',aria:'Sezioni della community',introTitle:'Il tuo mondo Billie',introText:'Riprendi da dove avevi lasciato e scopri cosa i fan salvano e apprezzano di più.',continue:'Continua a guardare',favorites:'Preferiti dei fan',rankingPosition:'La tua posizione',likedRanking:'Profili con più Mi piace',xp:'I tuoi XP',xpDetail:'Esperienza accumulata',progress:'PROGRESSIONE',level:'Classifica per livello',levelText:'Presto potrai seguire il tuo livello e l’esperienza nella community.',soon:'Prossimamente',storeTitle:'Negozio BETV',storeText:'Novità, articoli speciali e premi per la community.'}
   };
@@ -1318,19 +1318,6 @@
   window.addEventListener('be:profile-refreshed',function(){if(xpStoreVisible())renderXpHub();});
 
 
-  function activateListeningParty(){
-    var panel=document.querySelector('#communityPage [data-community-panel="listening"]');
-    if(panel){panel.hidden=false;if(!panel.querySelector('.betv-listening-wrap'))panel.innerHTML='';}
-    var style=document.getElementById('betvListeningPartyStyles');
-    if(!style){style=document.createElement('link');style.id='betvListeningPartyStyles';style.rel='stylesheet';style.href='/_static/styles/listening-party.css?rev=20261214c';document.head.appendChild(style);}
-    function open(){if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();}
-    if(window.BETVListeningParty){open();return;}
-    var script=document.getElementById('betvListeningPartyScript');
-    if(script&&(!window.BETVListeningParty||script.dataset.failed==='true')&&script.dataset.loaded!=='true'){script.remove();script=null;}
-    if(!script){script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261214c';script.async=false;script.onload=function(){script.dataset.loaded='true';open();};script.onerror=function(){script.dataset.failed='true';var p=document.querySelector('#communityPage [data-community-panel="listening"]');if(p)p.innerHTML='<div class="betv-listening-load-error"><strong>Não foi possível abrir a Listening Party.</strong><p>Atualize a página e tente novamente.</p></div>';};document.head.appendChild(script);}
-    else if(script.dataset.loaded==='true')open();else script.addEventListener('load',open,{once:true});
-  }
-
   function setupCommunityGlassTabs(){
     if(!page)return;
     var existingNav=page.querySelector('.community-glass-tabs');
@@ -1378,13 +1365,13 @@
       home:'<svg viewBox="0 0 327 790" fill="currentColor" aria-hidden="true"><path d="M286,66 L271,65 L255,69 L235,79 L195,95 L189,99 L170,106 L163,110 L129,124 L127,126 L108,133 L99,138 L57,156 L35,171 L21,185 L10,201 L8,208 L5,212 L2,223 L2,230 L0,236 L0,435 L4,447 L10,455 L19,462 L26,465 L34,465 L35,466 L42,465 L53,460 L59,455 L64,448 L71,432 L73,424 L73,274 L75,272 L79,272 L83,276 L83,696 L82,697 L83,724 L82,725 L82,750 L85,762 L92,774 L107,786 L116,789 L135,788 L149,780 L156,772 L162,757 L162,750 L163,749 L163,686 L164,685 L164,672 L163,671 L164,651 L163,649 L164,648 L164,572 L165,571 L165,439 L166,438 L166,405 L168,403 L171,405 L171,678 L173,686 L179,698 L192,710 L205,715 L218,715 L226,713 L235,708 L244,699 L248,692 L251,682 L251,315 L252,314 L251,185 L254,183 L259,185 L259,364 L263,374 L275,386 L285,390 L299,390 L310,385 L317,379 L322,371 L325,362 L326,109 L322,97 L313,84 L300,73 L294,69 Z M94,0 L78,5 L62,17 L58,23 L56,24 L47,43 L45,52 L45,67 L49,82 L55,93 L72,110 L81,115 L90,118 L101,119 L102,120 L112,120 L125,117 L138,111 L153,98 L162,82 L165,71 L165,49 L162,38 L158,30 L151,20 L141,11 L131,5 L115,0 Z"/></svg>',
       community:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19v-1.2A4.8 4.8 0 0 1 8.3 13h1.4a4.8 4.8 0 0 1 4.8 4.8V19"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V19"/></svg>',
       ranking:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11h4v9M10 20V5h4v15M16 20v-7h4v7"/><path d="M3 20.5h18"/></svg>',
-      store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.4 6.3 1.6 1.6 3.1-3.5"/><path d="m3.4 12.3 1.6 1.6 3.1-3.5"/><circle cx="5.7" cy="18.4" r="2"/><path d="M12 6.4h8.6"/><path d="M12 12.4h8.6"/><path d="M12 18.4h8.6"/></svg>'
+      store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.4 6.3 1.6 1.6 3.1-3.5"/><path d="m3.4 12.3 1.6 1.6 3.1-3.5"/><circle cx="5.7" cy="18.4" r="2"/><path d="M12 6.4h8.6"/><path d="M12 12.4h8.6"/><path d="M12 18.4h8.6"/></svg>''
     };
     function tabButton(key,active){
       var label=communityTabsText(key==='home'?'fans':key);
       return '<button type="button" class="community-glass-tab'+(active?' is-active':'')+'" data-community-tab="'+key+'" aria-label="'+label+'" title="'+label+'" aria-selected="'+(active?'true':'false')+'"><span class="community-glass-tab-icon" aria-hidden="true">'+tabIcons[key]+'</span><span class="community-glass-tab-label">'+label+'</span></button>';
     }
-    nav.innerHTML=tabButton('home',true)+tabButton('community',false)+tabButton('ranking',false)+tabButton('store',false);
+    nav.innerHTML=tabButton('home',true)+'<button type="button" class="community-glass-tab" data-community-tab="listening" aria-label="Listening Party" title="Listening Party" aria-selected="false"><span class="community-glass-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.05 13.15v-1.1a7.95 7.95 0 0 1 15.9 0v1.1" fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round"/><path d="M3.25 12.1c-1.05.38-1.58 1.5-1.25 2.58l1.55 5.05c.34 1.12 1.52 1.75 2.64 1.41l2.18-.67-2.58-8.95-2.54.58Z" fill="currentColor"/><path d="M20.75 12.1c1.05.38 1.58 1.5 1.25 2.58l-1.55 5.05c-.34 1.12-1.52 1.2-2.64 1.41l-2.18-.67 2.58-8.95 2.54.58Z" fill="currentColor"/><path d="m5.45 11.8 2.7 8.95M18.55 11.8l-2.7 8.95" fill="none" stroke="#080808" stroke-opacity=".72" stroke-width=".75" stroke-linecap="round"/></svg></span><span class="community-glass-tab-label">Listening Party</span></button>'+tabButton('community',false)+tabButton('ranking',false)+tabButton('store',false);
     if(!document.getElementById('communityRankingWidgetLayout')){
       var rankingStyle=document.createElement('style');
       rankingStyle.id='communityRankingWidgetLayout';
@@ -1404,7 +1391,7 @@
     }
     instagram.insertAdjacentElement('afterend',nav);
     var panels={};
-    ['home','community','ranking','store'].forEach(function(key){
+    ['home','listening','community','ranking','store'].forEach(function(key){
       var panel=document.createElement('div');
       panel.className='community-tab-panel community-tab-panel-'+key;
       panel.dataset.communityPanel=key;
@@ -2721,8 +2708,33 @@ var similarRail=page.querySelector('#communitySimilarContent');
     input.addEventListener('change',async function(){var enabled=input.checked;writeRankingPreference(user.uid,enabled);status.textContent=t('Salvando…');status.className='community-privacy-status';input.disabled=true;try{await Promise.resolve(window.beBackend&&window.beBackend.ready);var pref=window.beBackend&&window.beBackend.preferences;if(!pref||typeof pref.get!=='function'||typeof pref.save!=='function')throw new Error('preferences_unavailable');var current=await pref.get(user.uid,{force:true});var payload=Object.assign({},current&&current.data||{}, {communityRankingsPublic:enabled,updatedAt:new Date().toISOString()});await pref.save(user.uid,payload);if(typeof window.beScheduleUserDataSync==='function')window.beScheduleUserDataSync('community-ranking-privacy');status.textContent=t('Preferência salva.');status.className='community-privacy-status ok';window.dispatchEvent(new CustomEvent('be:community-ranking-visibility',{detail:{enabled:enabled}}));if(document.body.classList.contains('community-page-active'))refreshCommunity(true);}catch(error){input.checked=!enabled;writeRankingPreference(user.uid,!enabled);status.textContent=t('Não foi possível salvar agora.');status.className='community-privacy-status err';}finally{input.disabled=false;}});
   }
 
+  function loadListeningPartyAssets(onReady){
+    var style=document.getElementById('betvListeningPartyStyles');
+    var communityScript=Array.prototype.slice.call(document.scripts).find(function(node){return node.src.indexOf('/_static/chunks/community.js')!==-1;});
+    var revision=String(window.__BETV_ASSET_REV__||window.__BETV_DEPLOYMENT_VERSION__||'').trim();
+    if(!revision&&communityScript){try{revision=new URL(communityScript.src,location.href).searchParams.get('rev')||'';}catch(_){}}
+    var assetRevision=encodeURIComponent(revision||'community-listening-v2');
+    if(!style){style=document.createElement('link');style.id='betvListeningPartyStyles';style.rel='stylesheet';style.href='/_static/styles/listening-party.css?rev='+assetRevision;document.head.appendChild(style);}
+    if(window.BETVListeningParty){if(typeof onReady==='function')onReady();return;}
+    var script=document.getElementById('betvListeningPartyScript');
+    if(script&&script.dataset.loaded==='true'&&script.dataset.revision===assetRevision){if(typeof onReady==='function')onReady();return;}
+    if(script&&script.dataset.revision!==assetRevision){script.remove();script=null;window.BETVListeningParty=null;}
+    if(script&&(!window.BETVListeningParty||script.dataset.failed==='true')&&script.dataset.loaded!=='true'){script.remove();script=null;}
+    if(!script){script=document.createElement('script');script.id='betvListeningPartyScript';script.dataset.revision=assetRevision;script.src='/_static/chunks/listening-party.js?rev='+assetRevision;script.async=false;
+      script.onload=function(){script.dataset.loaded='true';if(typeof onReady==='function')onReady();};
+      script.onerror=function(){script.dataset.failed='true';var panel=document.querySelector('#communityPage [data-community-panel="listening"]');if(panel)panel.innerHTML='<div class="betv-listening-load-error"><strong>Não foi possível abrir a Listening Party.</strong><p>Atualize a página e tente novamente.</p></div>';};
+      document.head.appendChild(script);
+    }else if(typeof onReady==='function'){script.addEventListener('load',onReady,{once:true});}
+  }
+  function activateListeningParty(){
+    var panel=document.querySelector('#communityPage [data-community-panel="listening"]');
+    if(panel){panel.hidden=false;if(!panel.querySelector('.betv-listening-wrap'))panel.innerHTML='';}
+    loadListeningPartyAssets(function(){if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();});
+    if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();
+  }
+
   function bind(){
-    createPage();createMobileAccountMenu();scheduleBoafStreamNotice(1000);window.setTimeout(retryPendingBoafClaim,900);
+    createPage();loadListeningPartyAssets();createMobileAccountMenu();scheduleBoafStreamNotice(1000);window.setTimeout(retryPendingBoafClaim,900);
     var tab=document.querySelector('[data-community-tab]');if(tab)tab.addEventListener('click',function(event){event.preventDefault();openCommunity();});
     // Direct links must show the fan community, never the legal /comunidade page.
     if(String(window.BETVLocalePath?window.BETVLocalePath():location.pathname).replace(/\/+$/,'').toLowerCase()==='/avocados'){
