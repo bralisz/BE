@@ -39,3 +39,39 @@
  .betv-listener-face.community-favorite-face{width:27px;height:27px}
  .betv-listener-plus{width:27px;height:27px;font-size:20px}
 }
+
+/* Compact Instagram-style Listening Party track widget */
+.betv-listening-card{padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.betv-listening-widget{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:88px;padding:12px 18px;border:1px solid rgba(255,255,255,.12);border-radius:21px;background:linear-gradient(110deg,rgba(255,255,255,.075),rgba(255,255,255,.035));box-shadow:inset 0 1px rgba(255,255,255,.045);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.betv-listening-track{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.betv-listening-track>img{width:64px;height:64px;flex:none;aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 5px 15px #0005}
+.betv-listening-meta{min-width:0;flex:1}
+.betv-live-pill{margin-bottom:3px;padding:3px 7px;font-size:8px}
+.betv-listening-meta h3{overflow:hidden;margin:3px 0 2px;font-size:clamp(14px,1.6vw,18px);font-weight:800;letter-spacing:-.025em;text-overflow:ellipsis;white-space:nowrap}
+.betv-listening-meta p{overflow:hidden;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.betv-listening-avatars{display:flex;align-items:center;justify-content:center;flex:none;min-height:38px;padding:4px 8px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(8,11,16,.72);box-shadow:0 5px 16px rgba(0,0,0,.2);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.betv-listener-plus{display:grid;place-items:center;width:28px;height:28px;flex:none;margin-right:5px;border:1px solid rgba(255,255,255,.13);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:21px;font-weight:400;line-height:1}
+.betv-listener-face.community-favorite-face{display:block;width:29px;height:29px;margin-left:-6px;overflow:hidden;border:2px solid #111319;border-radius:50%;background:#151a22}
+.betv-listener-face.community-favorite-face:first-child{margin-left:0}
+.betv-listener-face img{display:block;width:100%;height:100%;object-fit:cover}
+.betv-listening-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:10px 2px 0}
+.betv-listening-listeners{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.betv-listening-listeners strong{font-size:18px;font-weight:850;font-variant-numeric:tabular-nums}
+.betv-listening-listeners span{width:auto;color:rgba(228,235,246,.58);font-size:11px}
+.betv-listen-now{width:auto;min-width:124px;min-height:38px;padding:0 18px;border-radius:12px;font-size:12px}
+@media(max-width:700px){
+ .betv-listening-widget{gap:8px;min-height:74px;padding:9px 10px;border-radius:16px}
+ .betv-listening-track{gap:10px}
+ .betv-listening-track>img{width:54px;height:54px;border-radius:10px}
+ .betv-listening-meta h3{font-size:13px}
+ .betv-listening-meta p{font-size:10px}
+ .betv-live-pill{font-size:7px}
+ .betv-listening-avatars{min-height:31px;padding:3px 5px}
+ .betv-listener-plus{width:24px;height:24px;margin-right:3px;font-size:18px}
+ .betv-listener-face.community-favorite-face{width:23px;height:23px;margin-left:-7px}
+ .betv-listening-actions{margin-top:9px}
+ .betv-listening-listeners{gap:5px}
+ .betv-listening-listeners strong{font-size:16px}
+ .betv-listening-listeners span{font-size:10px}
+ .betv-listen-now{min-width:94px;min-height:36px;padding:0 13px}
+}
