@@ -54,7 +54,7 @@ function render(){
  var c=state.config||{},cover=document.getElementById('betvListeningCover');if(!cover)return;
  var hasAdminContent=!!(String(c.songName||c.title||'').trim()||String(c.albumName||'').trim()||safeUrl(c.coverUrl||c.albumImage||c.cover)||safeUrl(c.listenUrl||c.link)||(Array.isArray(c.pollOptions)&&c.pollOptions.length));
  var updating=document.getElementById('betvListeningUpdating'),card=document.getElementById('betvListeningCard'),poll=document.getElementById('betvPollCard');
- if(updating){updating.hidden=hasAdminContent&&!state.error;updating.innerHTML=state.error?'<strong>'+copy('loadError')+'</strong><span>'+String(state.error).replace(/[&<>]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[ch];})+'</span>':'<span class="drive-player-loader" aria-hidden="true"></span><strong>Atualizando</strong>';}
+ if(updating){updating.hidden=hasAdminContent&&!state.error;updating.innerHTML=state.error?'<strong>'+copy('loadError')+'</strong><span>'+String(state.error).replace(/[&<>]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[ch];})+'</span>':'<span class="drive-player-loader" aria-hidden="true"></span><strong>'+copy('updating')+'</strong>';}
  if(card)card.hidden=!hasAdminContent;if(poll)poll.hidden=!hasAdminContent;
  if(!hasAdminContent)return;
  var src=safeUrl(c.coverUrl||c.albumImage||c.cover);if(src){cover.src=src;cover.hidden=false;}else{cover.removeAttribute('src');cover.hidden=false;cover.alt=copy('coverAlt');}
