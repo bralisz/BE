@@ -1350,7 +1350,7 @@
           if(selected==='community'){scheduleSimilarFans();if(window.BETVXP)window.BETVXP.report('community');}
           if(selected==='ranking'){refreshCommunity(false);if(window.BETVXP){window.BETVXP.report('ranking');window.BETVXP.sync();}refreshXpRanking();renderXpStat();}
           if(selected==='store')xpStoreTabOpened();
-          if(selected==='listening'&&window.BETVListeningParty)window.BETVListeningParty.refresh();
+          if(selected==='listening')activateListeningParty();
         });
       }
       return;
@@ -2708,9 +2708,24 @@ var similarRail=page.querySelector('#communitySimilarContent');
     input.addEventListener('change',async function(){var enabled=input.checked;writeRankingPreference(user.uid,enabled);status.textContent=t('Salvando…');status.className='community-privacy-status';input.disabled=true;try{await Promise.resolve(window.beBackend&&window.beBackend.ready);var pref=window.beBackend&&window.beBackend.preferences;if(!pref||typeof pref.get!=='function'||typeof pref.save!=='function')throw new Error('preferences_unavailable');var current=await pref.get(user.uid,{force:true});var payload=Object.assign({},current&&current.data||{}, {communityRankingsPublic:enabled,updatedAt:new Date().toISOString()});await pref.save(user.uid,payload);if(typeof window.beScheduleUserDataSync==='function')window.beScheduleUserDataSync('community-ranking-privacy');status.textContent=t('Preferência salva.');status.className='community-privacy-status ok';window.dispatchEvent(new CustomEvent('be:community-ranking-visibility',{detail:{enabled:enabled}}));if(document.body.classList.contains('community-page-active'))refreshCommunity(true);}catch(error){input.checked=!enabled;writeRankingPreference(user.uid,!enabled);status.textContent=t('Não foi possível salvar agora.');status.className='community-privacy-status err';}finally{input.disabled=false;}});
   }
 
-  function loadListeningPartyAssets(){
-    if(!document.getElementById('betvListeningPartyStyles')){var link=document.createElement('link');link.id='betvListeningPartyStyles';link.rel='stylesheet';link.href='/_static/styles/listening-party.css?rev=20261214e';document.head.appendChild(link);}
-    if(!document.getElementById('betvListeningPartyScript')){var script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261214e';script.defer=true;document.head.appendChild(script);}
+  function loadListeningPartyAssets(onReady){
+    var style=document.getElementById('betvListeningPartyStyles');
+    if(!style){style=document.createElement('link');style.id='betvListeningPartyStyles';style.rel='stylesheet';style.href='/_static/styles/listening-party.css?rev=20261215a';document.head.appendChild(style);}
+    if(window.BETVListeningParty){if(typeof onReady==='function')onReady();return;}
+    var script=document.getElementById('betvListeningPartyScript');
+    if(script&&script.dataset.loaded==='true'){if(typeof onReady==='function')onReady();return;}
+    if(script&&script.dataset.failed==='true'){script.remove();script=null;}
+    if(!script){script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261215a';script.async=false;
+      script.onload=function(){script.dataset.loaded='true';if(typeof onReady==='function')onReady();};
+      script.onerror=function(){script.dataset.failed='true';var panel=document.querySelector('#communityPage [data-community-panel="listening"]');if(panel)panel.innerHTML='<div class="betv-listening-load-error"><strong>Não foi possível abrir a Listening Party.</strong><p>Atualize a página e tente novamente.</p></div>';};
+      document.head.appendChild(script);
+    }else if(typeof onReady==='function'){script.addEventListener('load',onReady,{once:true});}
+  }
+  function activateListeningParty(){
+    var panel=document.querySelector('#communityPage [data-community-panel="listening"]');
+    if(panel){panel.hidden=false;if(!panel.querySelector('.betv-listening-wrap'))panel.innerHTML='<div class="betv-listening-updating" role="status"><span class="drive-player-loader" aria-hidden="true"></span><strong>Carregando Listening Party…</strong></div>';}
+    loadListeningPartyAssets(function(){if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();});
+    if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();
   }
 
   function bind(){
