@@ -10,7 +10,6 @@ function fmt(n){return new Intl.NumberFormat().format(n);}
 function loadConfig(){var b=window.beBackend;return Promise.resolve(b&&b.ready).then(function(){if(!b||!b.client||typeof b.client.rpc!=='function')throw new Error('Serviço de configurações indisponível.');return b.client.rpc('get_public_site_setting',{p_id:'community-listening-party'});}).then(function(res){if(res&&res.error)throw res.error;var data=res&&res.data;if(Array.isArray(data))data=data[0]||{};state.config=data&&typeof data==='object'?data:{};state.error='';return state.config;}).catch(function(error){state.config={};state.error=error&&error.message?error.message:'Falha ao consultar a configuração.';return state.config;});}
 function setPoweredTranslation(){var node=document.getElementById('betvListeningPowered');if(!node)return;var lang=String(document.documentElement.lang||navigator.language||'en').slice(0,2).toLowerCase();node.textContent={pt:'Desenvolvido pela Comunidade Billie Eilish',es:'Impulsado por la Comunidad Billie Eilish',fr:'Propulsé par la communauté Billie Eilish',it:'Realizzato dalla Community Billie Eilish',de:'Bereitgestellt von der Billie Eilish Community'}[lang]||'Powered by Community Billie Eilish';}
 function ensureTab(){
- ensurePollStyles();
  var page=document.getElementById('communityPage'),nav=page&&page.querySelector('.community-glass-tabs');
  if(!page||!nav)return false;
  var tab=nav.querySelector('[data-community-tab="listening"]'),panel=page.querySelector('[data-community-panel="listening"]');
@@ -62,51 +61,46 @@ function render(){
  if(!state.people)newVisit();avatars();renderPoll(c);countdown(c);
 }
 function updateListeners(){if(!state.people)return;state.people=Math.max(500,Math.min(7000,state.people+(Math.random()>.48?1:-1)*Math.ceil(Math.random()*3)));showCount();}
+/* Totais por opção. Sem resposta do servidor, nada é exibido (nunca números inventados). */
+function paintResults(){
+ var data=state.results;if(!data||data.pollId!==String((state.config||{}).pollId||''))return;
+ var total=0;Object.keys(data.votes).forEach(function(k){total+=data.votes[k];});
+ var lang=String(document.documentElement.lang||navigator.language||'en').slice(0,2).toLowerCase();
+ var words={pt:['voto','votos'],es:['voto','votos'],fr:['vote','votes'],it:['voto','voti'],de:['Stimme','Stimmen']}[lang]||['vote','votes'];
+ document.querySelectorAll('.betv-poll-option').forEach(function(b){
+  var n=data.votes[b.dataset.option]||0,pct=total?Math.round(n*100/total):0;
+  b.querySelector('.betv-poll-fill').style.width=pct+'%';
+  b.querySelector('small').textContent=fmt(n)+' '+words[n===1?0:1];
+  b.querySelector('.betv-poll-percent').textContent=pct+'%';
+ });
+}
+function loadResults(){
+ var pollId=String((state.config||{}).pollId||''),client=window.beBackend&&window.beBackend.client;if(!pollId||!client)return;
+ Promise.resolve(client.rpc('betv_listening_party_results',{p_poll_id:pollId})).then(function(res){
+  if(res.error)throw res.error;var votes={};(res.data||[]).forEach(function(r){votes[r.option_id]=Number(r.votes)||0;});
+  state.results={pollId:pollId,votes:votes};paintResults();
+ }).catch(function(){});
+}
 function renderPoll(c){
  var host=document.getElementById('betvPollOptions');if(!host)return;
  var opts=Array.isArray(c.pollOptions)?c.pollOptions:[];var pollId=String(c.pollId||'');state.voted=null;
+ var uid=user()&&user().uid;
  if(!pollId||!opts.length){host.innerHTML='<p>As opções da próxima enquete serão anunciadas em breve.</p>';return;}
+ function draw(){host.replaceChildren();opts.forEach(function(name,i){var b=el('button','betv-poll-option');b.type='button';b.dataset.option=String(i);b.innerHTML='<span class="betv-poll-fill" aria-hidden="true"></span><span class="betv-poll-radio"></span><span class="betv-poll-label"><strong></strong><small></small></span><span class="betv-poll-percent"></span>';b.querySelector('strong').textContent=name;b.disabled=!!state.voted||!uid;b.classList.toggle('is-voted',state.voted===String(i));b.addEventListener('click',function(){vote(pollId,String(i));});host.append(b);});paintResults();loadResults();}
+ if(!uid){draw();return;}
  var client=window.beBackend&&window.beBackend.client;
- Promise.all([
-  client&&client.rpc?client.rpc('betv_listening_party_vote_counts',{p_poll_id:pollId}):Promise.resolve({data:{}}),
-  user()&&client&&client.rpc?client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}):Promise.resolve({data:null})
- ]).then(function(results){
-  var counts=results[0]&&results[0].data||{},myVote=results[1]&&results[1].data;
-  if(Array.isArray(counts))counts=counts.reduce(function(out,row){out[String(row.option_id)]=Number(row.votes)||0;return out;},{});
-  state.voted=myVote||null;
-  var total=opts.reduce(function(sum,_,i){return sum+(Number(counts[String(i)])||0);},0);
-  host.replaceChildren();
-  opts.forEach(function(name,i){
-   var id=String(i),count=Number(counts[id])||0,pct=total?Math.round(count/total*100):0;
-   var b=el('button','betv-poll-option');b.type='button';b.dataset.option=id;
-   b.innerHTML='<span class="betv-poll-fill" aria-hidden="true"></span><span class="betv-poll-option-content"><strong class="betv-poll-name"></strong><span class="betv-poll-votes"></span></span><span class="betv-poll-percent"></span>';
-   b.querySelector('.betv-poll-fill').style.width=pct+'%';
-   b.querySelector('.betv-poll-name').textContent=name;
-   b.querySelector('.betv-poll-votes').textContent=fmt(count)+' '+(count===1?'voto':'votos');
-   b.querySelector('.betv-poll-percent').textContent=pct+'%';
-   b.disabled=!!state.voted||!user();
-   b.classList.toggle('is-voted',state.voted===id);
-   b.setAttribute('aria-label',name+': '+fmt(count)+' votos, '+pct+'%');
-   b.addEventListener('click',function(){vote(pollId,id);});
-   host.append(b);
-  });
- }).catch(function(){host.innerHTML='<p>Não foi possível carregar os resultados da votação.</p>';});
+ client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}).then(function(res){if(res.error)throw res.error;state.voted=res.data||null;draw();}).catch(function(){draw();});
 }
 async function vote(pollId,optionId){
  var client=window.beBackend&&window.beBackend.client;if(!user()||!client)return;
+ function lock(){state.voted=optionId;document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=true;b.classList.toggle('is-voted',b.dataset.option===optionId);});}
  document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=true;});
- try{
-  var result=await client.rpc('betv_listening_party_vote',{p_poll_id:pollId,p_option_id:optionId});if(result.error)throw result.error;
-  state.voted=optionId;renderPoll(state.config||{});
-  if(window.BETVXP&&typeof window.BETVXP.sync==='function')window.BETVXP.sync();
- }catch(e){
-  var msg=String(e&&e.message||'');
-  if(msg.indexOf('already_voted')>=0){state.voted=optionId;renderPoll(state.config||{});}
-  else if(msg.indexOf('poll_closed')<0)renderPoll(state.config||{});
- }
+ try{var result=await client.rpc('betv_listening_party_vote',{p_poll_id:pollId,p_option_id:optionId});if(result.error)throw result.error;
+  lock();loadResults();if(window.BETVXP&&typeof window.BETVXP.sync==='function')window.BETVXP.sync();
+ }catch(e){var msg=String(e&&e.message||'');if(msg.indexOf('already_voted')>=0){lock();loadResults();}else if(msg.indexOf('poll_closed')<0)document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=false;});}
 }
 function countdown(c){var timer=document.getElementById('betvPollTimer');if(!timer)return;var raw=c.pollResetAt||c.resetAt||'';var end=Date.parse(raw);timer.hidden=!Number.isFinite(end);if(timer.hidden)return;timer.textContent=new Date(end).toLocaleDateString(document.documentElement.lang||navigator.language||'en',{year:'numeric',month:'long',day:'numeric'});}
-function start(){if(!ensureTab())return;clearInterval(state.interval);clearInterval(state.timer);state.interval=setInterval(updateListeners,4800);state.timer=setInterval(function(){countdown(state.config||{});},1000);countdown(state.config||{});}
+function start(){if(!ensureTab())return;clearInterval(state.interval);clearInterval(state.timer);state.interval=setInterval(function(){updateListeners();var card=document.getElementById('betvPollCard');if(card&&card.offsetParent&&!document.hidden)loadResults();},4800);state.timer=setInterval(function(){countdown(state.config||{});},1000);countdown(state.config||{});}
 window.BETVListeningParty={refresh:function(){if(ensureTab())loadConfig().then(render);},open:function(){newVisit();showCount();if(ensureTab())loadConfig().then(render);}};
 document.addEventListener('click',function(event){var button=event.target&&event.target.closest?event.target.closest('#communityPage [data-community-tab="listening"]'):null;if(!button)return;var page=document.getElementById('communityPage'),nav=button.closest('.community-glass-tabs');if(!page||!nav)return;event.preventDefault();event.stopPropagation();nav.querySelectorAll('[data-community-tab]').forEach(function(item){var active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',active?'true':'false');});page.querySelectorAll('[data-community-panel]').forEach(function(panel){panel.hidden=panel.dataset.communityPanel!=='listening';});newVisit();if(ensureTab())loadConfig().then(render);},{capture:true});
 window.addEventListener('be:listening-party-updated',function(){loadConfig().then(render);});
