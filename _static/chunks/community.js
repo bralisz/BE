@@ -1320,7 +1320,7 @@
 
   function activateListeningParty(){
     var panel=document.querySelector('#communityPage [data-community-panel="listening"]');
-    if(panel){panel.hidden=false;if(!panel.querySelector('.betv-listening-wrap'))panel.innerHTML='<div class="betv-listening-updating" role="status"><span class="drive-player-loader" aria-hidden="true"></span><strong>Carregando Listening Party…</strong></div>';}
+    if(panel){panel.hidden=false;if(!panel.querySelector('.betv-listening-wrap'))panel.innerHTML='';}
     var style=document.getElementById('betvListeningPartyStyles');
     if(!style){style=document.createElement('link');style.id='betvListeningPartyStyles';style.rel='stylesheet';style.href='/_static/styles/listening-party.css?rev=20261215a';document.head.appendChild(style);}
     function open(){if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();}
