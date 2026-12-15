@@ -2710,12 +2710,12 @@ var similarRail=page.querySelector('#communitySimilarContent');
 
   function loadListeningPartyAssets(onReady){
     var style=document.getElementById('betvListeningPartyStyles');
-    if(!style){style=document.createElement('link');style.id='betvListeningPartyStyles';style.rel='stylesheet';style.href='/_static/styles/listening-party.css?rev=20261214c';document.head.appendChild(style);}
+    if(!style){style=document.createElement('link');style.id='betvListeningPartyStyles';style.rel='stylesheet';style.href='/_static/styles/listening-party.css?rev=20261215a';document.head.appendChild(style);}
     if(window.BETVListeningParty){if(typeof onReady==='function')onReady();return;}
     var script=document.getElementById('betvListeningPartyScript');
     if(script&&script.dataset.loaded==='true'){if(typeof onReady==='function')onReady();return;}
     if(script&&(!window.BETVListeningParty||script.dataset.failed==='true')&&script.dataset.loaded!=='true'){script.remove();script=null;}
-    if(!script){script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261214c';script.async=false;
+    if(!script){script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261215a';script.async=false;
       script.onload=function(){script.dataset.loaded='true';if(typeof onReady==='function')onReady();};
       script.onerror=function(){script.dataset.failed='true';var panel=document.querySelector('#communityPage [data-community-panel="listening"]');if(panel)panel.innerHTML='<div class="betv-listening-load-error"><strong>Não foi possível abrir a Listening Party.</strong><p>Atualize a página e tente novamente.</p></div>';};
       document.head.appendChild(script);
