@@ -220,7 +220,8 @@
       toastDone: ['Missão concluída', 'Mission complete', 'Misión completada', 'Mission accomplie', 'Missione completata'],
       toastBonus: ['Bônus do dia', 'Daily bonus', 'Bono del día', 'Bonus du jour', 'Bonus del giorno'],
       toastBonusSub: ['Todas as missões de hoje concluídas', 'All of today’s missions done', 'Todas las misiones de hoy completadas', 'Toutes les missions du jour accomplies', 'Tutte le missioni di oggi completate'],
-      toastLevel: ['Você chegou ao nível {n}', 'You reached level {n}', 'Llegaste al nivel {n}', 'Vous avez atteint le niveau {n}', 'Sei arrivato al livello {n}']
+      toastLevel: ['Você chegou ao nível {n}', 'You reached level {n}', 'Llegaste al nivel {n}', 'Vous avez atteint le niveau {n}', 'Sei arrivato al livello {n}'],
+      toastVoteThanks: ['Obrigado por votar', 'Thank you for voting', 'Gracias por votar', 'Merci d’avoir voté', 'Grazie per aver votato']
     };
     let value = copy[key] ? pick(copy[key]) : String(key || '');
     Object.keys(vars || {}).forEach(name => { value = value.replace('{' + name + '}', String(vars[name])); });
@@ -446,6 +447,7 @@
   window.BETVXP = {
     TAGS, isTag, tagMeta, text, missionTitle, level, levelBase, levelNext,
     sync, report, unlockTag, setTag, ranking,
+    notifyListeningVote: () => toast(text('toastVoteThanks'), '', '+50 XP'),
     get state() { return state; }
   };
 
