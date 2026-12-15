@@ -1322,12 +1322,12 @@
     var panel=document.querySelector('#communityPage [data-community-panel="listening"]');
     if(panel){panel.hidden=false;if(!panel.querySelector('.betv-listening-wrap'))panel.innerHTML='';}
     var style=document.getElementById('betvListeningPartyStyles');
-    if(!style){style=document.createElement('link');style.id='betvListeningPartyStyles';style.rel='stylesheet';style.href='/_static/styles/listening-party.css?rev=20261215a';document.head.appendChild(style);}
+    if(!style){style=document.createElement('link');style.id='betvListeningPartyStyles';style.rel='stylesheet';style.href='/_static/styles/listening-party.css?rev=20261214b';document.head.appendChild(style);}
     function open(){if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();}
     if(window.BETVListeningParty){open();return;}
     var script=document.getElementById('betvListeningPartyScript');
     if(script&&(!window.BETVListeningParty||script.dataset.failed==='true')&&script.dataset.loaded!=='true'){script.remove();script=null;}
-    if(!script){script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261215a';script.async=false;script.onload=function(){script.dataset.loaded='true';open();};script.onerror=function(){script.dataset.failed='true';var p=document.querySelector('#communityPage [data-community-panel="listening"]');if(p)p.innerHTML='<div class="betv-listening-load-error"><strong>Não foi possível abrir a Listening Party.</strong><p>Atualize a página e tente novamente.</p></div>';};document.head.appendChild(script);}
+    if(!script){script=document.createElement('script');script.id='betvListeningPartyScript';script.src='/_static/chunks/listening-party.js?rev=20261214b';script.async=false;script.onload=function(){script.dataset.loaded='true';open();};script.onerror=function(){script.dataset.failed='true';var p=document.querySelector('#communityPage [data-community-panel="listening"]');if(p)p.innerHTML='<div class="betv-listening-load-error"><strong>Não foi possível abrir a Listening Party.</strong><p>Atualize a página e tente novamente.</p></div>';};document.head.appendChild(script);}
     else if(script.dataset.loaded==='true')open();else script.addEventListener('load',open,{once:true});
   }
 
