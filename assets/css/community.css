@@ -878,3 +878,8 @@ body.community-page-active .community-page-inner:not(.has-community-banner) .com
   padding:0 9px!important;
   font-size:10px!important;
 }
+
+/* Listening Party: supplied solid headphone mark */
+.community-glass-tab[data-community-tab="listening"] .community-glass-tab-icon{width:22px;height:22px;flex-basis:22px;display:inline-flex;align-items:center;justify-content:center}
+.community-glass-tab[data-community-tab="listening"] .community-glass-tab-icon svg{display:block;width:22px;height:22px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
+.community-glass-tab[data-community-tab="listening"]:hover .community-glass-tab-icon svg,.community-glass-tab[data-community-tab="listening"].is-active .community-glass-tab-icon svg{filter:drop-shadow(0 0 4px rgba(255,255,255,.2))}
