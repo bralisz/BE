@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 if(window.BETVListeningParty)return;
-var state={config:null,people:284,voted:null,timer:0,interval:0,client:null};
+var state={config:null,people:1500,peopleInitialized:false,voted:null,timer:0,interval:0,client:null};
 var db=window.beBackend&&window.beBackend.client;
 function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
 function user(){return window.beBackend&&window.beBackend.auth&&window.beBackend.auth.currentUser;}
@@ -48,9 +48,9 @@ function render(){
  document.getElementById('betvListeningSong').textContent=c.songName||c.title||'Configure a música no painel admin';
  document.getElementById('betvListeningAlbum').textContent=c.albumName||'Listening Party BETV';
  var listen=document.getElementById('betvListenNow'),url=safeUrl(c.listenUrl||c.link);listen.href=url||'#';listen.hidden=!url;
- state.people=Number(c.initialListeners)||284;updateListeners();renderPoll(c);
+ if(!state.peopleInitialized){state.people=500+Math.floor(Math.random()*6501);state.peopleInitialized=true;}updateListeners();renderPoll(c);
 }
-function updateListeners(){var n=document.getElementById('betvListenerCount');if(!n)return;state.people=Math.max(126,Math.min(9999,state.people+(Math.random()>.48?1:-1)*Math.ceil(Math.random()*3)));n.textContent=fmt(state.people);avatars();}
+function updateListeners(){var n=document.getElementById('betvListenerCount');if(!n)return;state.people=Math.max(500,Math.min(7000,state.people+(Math.random()>.48?1:-1)*Math.ceil(Math.random()*3)));n.textContent=fmt(state.people);avatars();}
 function renderPoll(c){
  var host=document.getElementById('betvPollOptions');if(!host)return;
  var opts=Array.isArray(c.pollOptions)?c.pollOptions:[];var pollId=String(c.pollId||'');state.voted=null;
@@ -59,17 +59,17 @@ function renderPoll(c){
  function draw(){host.replaceChildren();opts.forEach(function(name,i){var b=el('button','betv-poll-option');b.type='button';b.dataset.option=String(i);b.innerHTML='<span class="betv-poll-radio"></span><strong></strong><span class="betv-poll-check">›</span>';b.querySelector('strong').textContent=name;b.disabled=!!state.voted||!uid;b.classList.toggle('is-voted',state.voted===String(i));b.addEventListener('click',function(){vote(pollId,String(i),name,b);});host.append(b);});}
  if(!uid){draw();document.getElementById('betvPollStatus').textContent='Entre na sua conta para participar da enquete.';return;}
  var client=window.beBackend&&window.beBackend.client;
- client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}).then(function(res){if(res.error)throw res.error;state.voted=res.data||null;draw();document.getElementById('betvPollStatus').textContent=state.voted?'Seu voto já foi registrado. Você recebeu 100 XP.':'Escolha uma música para votar.';}).catch(function(){draw();document.getElementById('betvPollStatus').textContent='Não foi possível verificar seu voto agora.';});
+ client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}).then(function(res){if(res.error)throw res.error;state.voted=res.data||null;draw();document.getElementById('betvPollStatus').textContent=state.voted?'':'Escolha uma música para votar.';}).catch(function(){draw();document.getElementById('betvPollStatus').textContent='Não foi possível verificar seu voto agora.';});
 }
 async function vote(pollId,optionId,name,button){
  var client=window.beBackend&&window.beBackend.client,status=document.getElementById('betvPollStatus');
  if(!user()||!client){status.textContent='Entre na sua conta para votar.';return;}
- button.disabled=true;status.textContent='Registrando seu voto…';
+ button.disabled=true;status.textContent='';
  try{var result=await client.rpc('betv_listening_party_vote',{p_poll_id:pollId,p_option_id:optionId});if(result.error)throw result.error;
  state.voted=optionId;document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=true;b.classList.toggle('is-voted',b.dataset.option===optionId);});
- status.textContent='Voto registrado em “'+name+'”. +100 XP adicionados à sua carteira!';
+ status.textContent='';
  if(window.BETVXP&&typeof window.BETVXP.sync==='function')window.BETVXP.sync();
- }catch(e){button.disabled=false;status.textContent=e&&e.message&&e.message.includes('already_voted')?'Você já votou nesta enquete.':e&&e.message&&e.message.includes('poll_closed')?'Esta enquete foi encerrada.':'Não foi possível registrar o voto. Tente novamente.';}
+ }catch(e){button.disabled=false;status.textContent=e&&e.message&&e.message.includes('already_voted')?'':e&&e.message&&e.message.includes('poll_closed')?'Esta enquete foi encerrada.':'Não foi possível registrar o voto. Tente novamente.';}
 }
 function countdown(c){var timer=document.getElementById('betvPollTimer');if(!timer)return;var end=Date.parse(c.pollResetAt||c.resetAt||'');if(!Number.isFinite(end)){timer.textContent='A definir';return;}var left=Math.max(0,end-Date.now());var h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);timer.textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0');}).join(':');}
 function start(){if(!ensureTab())return;clearInterval(state.interval);state.interval=setInterval(updateListeners,4800);state.timer=setInterval(function(){countdown(state.config||{});},1000);countdown(state.config||{});}
