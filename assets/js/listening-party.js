@@ -8,6 +8,7 @@ function user(){return window.beBackend&&window.beBackend.auth&&window.beBackend
 function safeUrl(v){try{var u=new URL(String(v||''),location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch(_){return '';}}
 function fmt(n){return new Intl.NumberFormat().format(n);}
 function loadConfig(){var b=window.beBackend;return Promise.resolve(b&&b.ready).then(function(){if(!b||!b.client||typeof b.client.rpc!=='function')throw new Error('Serviço de configurações indisponível.');return b.client.rpc('get_public_site_setting',{p_id:'community-listening-party'});}).then(function(res){if(res&&res.error)throw res.error;var data=res&&res.data;if(Array.isArray(data))data=data[0]||{};state.config=data&&typeof data==='object'?data:{};state.error='';return state.config;}).catch(function(error){state.config={};state.error=error&&error.message?error.message:'Falha ao consultar a configuração.';return state.config;});}
+function setPoweredTranslation(){var node=document.getElementById('betvListeningPowered');if(!node)return;var lang=String(document.documentElement.lang||navigator.language||'en').toLowerCase();var value=lang.indexOf('pt')===0?'Desenvolvido pela Comunidade Billie Eilish':lang.indexOf('es')===0?'Impulsado por la Comunidad Billie Eilish':lang.indexOf('fr')===0?'Propulsé par la communauté Billie Eilish':lang.indexOf('it')===0?'A cura della Community Billie Eilish':'Powered by Community Billie Eilish';node.textContent=value;}
 function ensureTab(){
  var page=document.getElementById('communityPage'),nav=page&&page.querySelector('.community-glass-tabs');
  if(!page||!nav)return false;
@@ -17,16 +18,25 @@ function ensureTab(){
  if(panel.dataset.listeningReady==='true')return true;
  panel.id='communityListeningPanel';
  panel.appendChild(el('section','betv-listening-wrap',
- '<header class="betv-listening-heading"><span class="betv-eyebrow">A música fica melhor quando ouvimos juntos</span><h2>Listening Party</h2><p>Junte-se a outros fãs para ouvir, descobrir e apoiar as músicas da Billie. Cada reprodução ajuda a dar mais visibilidade às faixas.</p><small>Powered by Comunidade Billie Eilish</small></header>'+
+ '<header class="betv-listening-heading"><h2>Listening Party</h2><p>Join other fans to listen, discover and support Billie&#39;s music. Each playback helps give tracks more visibility.</p><small id="betvListeningPowered">Powered by Community Billie Eilish</small></header>'+
  '<div class="betv-listening-updating" id="betvListeningUpdating" role="status"><span class="drive-player-loader" aria-hidden="true"></span><strong>Atualizando</strong></div>'+
- '<article class="betv-listening-card" id="betvListeningCard"><div class="betv-listening-track"><img id="betvListeningCover" alt="Capa do álbum" /><div class="betv-listening-meta"><span class="betv-live-pill"><i></i> AO VIVO</span><h3 id="betvListeningSong">Configure a música no painel admin</h3><p id="betvListeningAlbum">Listening Party BETV</p></div></div><div class="betv-listening-bottom"><div class="betv-listening-listeners"><strong>Junte-se a</strong><b id="betvListenerCount">284</b><span>pessoas que estão ouvindo</span></div><div class="betv-listening-avatars" id="betvListenerAvatars"><span>+</span><i>BE</i><i>♡</i><i>♫</i></div></div><a class="betv-listen-now" id="betvListenNow" href="#" target="_blank" rel="noopener noreferrer">Ouvir agora <span>↗</span></a></article>'+
+ '<article class="betv-listening-card" id="betvListeningCard"><div class="betv-listening-track"><img id="betvListeningCover" alt="Capa do álbum" /><div class="betv-listening-meta"><span class="betv-live-pill"><i></i> AO VIVO</span><h3 id="betvListeningSong">Configure a música no painel admin</h3><p id="betvListeningAlbum">Listening Party BETV</p></div></div><div class="betv-listening-bottom"><div class="betv-listening-listeners"><strong>Junte-se a</strong><b id="betvListenerCount">284</b><span>pessoas que estão ouvindo</span></div><div class="betv-listening-avatars" id="betvListenerAvatars" aria-label="Listening Party listeners"></div></div><a class="betv-listen-now" id="betvListenNow" href="#" target="_blank" rel="noopener noreferrer">Ouvir agora <span>↗</span></a></article>'+
  '<section class="betv-poll-card" id="betvPollCard"><div class="betv-poll-top"><div><span class="betv-eyebrow">VOCÊ ESCOLHE</span><h2>Qual música vem a seguir?</h2><p>Vote na próxima Listening Party e ajude a escolher a faixa que vamos ouvir juntos.</p></div><div class="betv-poll-timer"><span>REINICIA EM</span><strong id="betvPollTimer">--:--:--</strong></div></div><div id="betvPollOptions" class="betv-poll-options"><p>As opções da próxima enquete serão anunciadas em breve.</p></div><p class="betv-poll-reward">✦ Cada voto vale <strong>+100 XP</strong>. Você pode votar uma única vez e não poderá alterar sua escolha.</p><p class="betv-poll-status" id="betvPollStatus" role="status" aria-live="polite"></p></section>'+
- '<footer class="betv-listening-footer">BETV <span>•</span> Powered by Comunidade Billie Eilish</footer>'));
+ ''));
  panel.dataset.listeningReady='true';
+ setPoweredTranslation();
  loadConfig().then(render);
  return true;
 }
-function avatars(){var host=document.getElementById('betvListenerAvatars');if(!host)return;var faces=['BE','♡','♫','✦','B','☾','E'];host.innerHTML='<span aria-hidden="true">+</span>'+faces.sort(function(){return Math.random()-.5;}).slice(0,4).map(function(x,i){return '<i class="betv-avatar betv-avatar-'+i+'">'+x+'</i>';}).join('');}
+function avatars(){
+ var host=document.getElementById('betvListenerAvatars');if(!host)return;
+ var pool=Array.from(document.querySelectorAll('.community-favorite-face img,.community-similar-card img,.community-rank-avatar img')).map(function(img){return img.currentSrc||img.src;}).filter(function(src,i,all){return src&&all.indexOf(src)===i;});
+ var fallback=['BE','♡','♫','✦','B','☾','E'];
+ var chosen=pool.length?pool.sort(function(){return Math.random()-.5;}).slice(0,4):fallback.sort(function(){return Math.random()-.5;}).slice(0,4);
+ host.replaceChildren();var plus=document.createElement('span');plus.className='betv-listener-plus';plus.textContent='+';plus.setAttribute('aria-hidden','true');host.appendChild(plus);
+ var faces=document.createElement('span');faces.className='community-favorite-faces';
+ chosen.forEach(function(item,i){var face=document.createElement('span');face.className='community-favorite-face betv-listener-face';if(pool.length){var img=document.createElement('img');img.src=item;img.alt='';img.loading='lazy';face.appendChild(img);}else{face.classList.add('betv-listener-fallback','betv-avatar-'+i);face.textContent=item;}faces.appendChild(face);});host.appendChild(faces);
+}
 function render(){
  var c=state.config||{},cover=document.getElementById('betvListeningCover');if(!cover)return;
  var hasAdminContent=!!(String(c.songName||c.title||'').trim()||String(c.albumName||'').trim()||safeUrl(c.coverUrl||c.albumImage||c.cover)||safeUrl(c.listenUrl||c.link)||(Array.isArray(c.pollOptions)&&c.pollOptions.length));
