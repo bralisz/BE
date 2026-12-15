@@ -48,12 +48,3 @@
  .betv-poll-top{flex-direction:column}
  .betv-poll-options{grid-template-columns:1fr}
 }
-
-/* CTA Ouvir: seta em círculo com microinteração clara e acessível. */
-.betv-listen-now{gap:10px;min-height:44px;padding:0 16px 0 20px;transition:background .2s ease,box-shadow .2s ease,transform .2s ease}
-.betv-listen-now:hover{background:#2d83ec;box-shadow:0 7px 22px rgba(31,111,209,.28);transform:translateY(-1px)}
-.betv-listen-now:focus-visible{outline:2px solid #9ccaff;outline-offset:3px}
-.betv-listen-arrow{display:grid;width:25px;height:25px;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(255,255,255,.13);transition:transform .2s ease,background .2s ease}
-.betv-listen-arrow svg{display:block;width:15px;height:15px}
-.betv-listen-now:hover .betv-listen-arrow{transform:translate(2px,-2px);background:rgba(255,255,255,.22)}
-@media(prefers-reduced-motion:reduce){.betv-listen-now,.betv-listen-arrow{transition:none}.betv-listen-now:hover{transform:none}}
