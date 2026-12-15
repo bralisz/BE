@@ -2159,3 +2159,9 @@ body.community-page-active .xp-hub .xp-bonus.is-done{border-color:rgba(48,209,88
 .community-glass-tab[data-community-tab="listening"] .community-glass-tab-icon{width:22px;height:22px;flex-basis:22px;display:inline-flex;align-items:center;justify-content:center}
 .community-glass-tab[data-community-tab="listening"] .community-glass-tab-icon svg{display:block;width:22px;height:22px;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
 .community-glass-tab[data-community-tab="listening"]:hover .community-glass-tab-icon svg,.community-glass-tab[data-community-tab="listening"].is-active .community-glass-tab-icon svg{filter:drop-shadow(0 0 4px rgba(255,255,255,.2))}
+
+/* Cor de cada aba selecionada, inspirada nos álbuns da Billie (a 3ª mantém o padrão). */
+body .community-glass-tabs button.community-glass-tab[data-community-tab="home"].is-active{background:#f2d21b!important;border-color:#f2d21b!important;color:#111!important}
+body .community-glass-tabs button.community-glass-tab[data-community-tab="listening"].is-active{background:#39d353!important;border-color:#39d353!important;color:#111!important}
+body .community-glass-tabs button.community-glass-tab[data-community-tab="ranking"].is-active{background:#cdb27a!important;border-color:#cdb27a!important;color:#111!important}
+body .community-glass-tabs button.community-glass-tab[data-community-tab="store"].is-active{background:#1f6fd1!important;border-color:#1f6fd1!important;color:#fff!important}
