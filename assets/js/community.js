@@ -2723,7 +2723,7 @@ var similarRail=page.querySelector('#communitySimilarContent');
   }
   function activateListeningParty(){
     var panel=document.querySelector('#communityPage [data-community-panel="listening"]');
-    if(panel){panel.hidden=false;if(!panel.querySelector('.betv-listening-wrap'))panel.innerHTML='<div class="betv-listening-updating" role="status"><span class="drive-player-loader" aria-hidden="true"></span><strong>Carregando Listening Party…</strong></div>';}
+    if(panel){panel.hidden=false;if(!panel.querySelector('.betv-listening-wrap'))panel.innerHTML='';}
     loadListeningPartyAssets(function(){if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();});
     if(window.BETVListeningParty&&typeof window.BETVListeningParty.open==='function')window.BETVListeningParty.open();
   }
