@@ -447,7 +447,7 @@
   window.BETVXP = {
     TAGS, isTag, tagMeta, text, missionTitle, level, levelBase, levelNext,
     sync, report, unlockTag, setTag, ranking,
-    notifyListeningVote: () => toast(text('toastVoteThanks'), '', '+50 XP'),
+    notifyListeningVote: () => toast(text('toastDone'), text('toastVoteThanks'), '+50 XP'),
     get state() { return state; }
   };
 
