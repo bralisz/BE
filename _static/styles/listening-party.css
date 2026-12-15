@@ -78,3 +78,8 @@
  .betv-listening-listeners span{font-size:10px}
  .betv-listen-now{min-width:94px;min-height:36px;padding:0 13px}
 }
+
+/* Listening Party cleanup: hide the decorative tagline and vote-status toast. */
+.betv-listening-heading .betv-eyebrow,.betv-listening-heading .betv-listening-tagline{display:none!important}
+.betv-poll-status{display:none!important}
+.betv-live-pill{display:none!important}
