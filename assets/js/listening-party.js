@@ -10,6 +10,7 @@ function fmt(n){return new Intl.NumberFormat().format(n);}
 function loadConfig(){var b=window.beBackend;return Promise.resolve(b&&b.ready).then(function(){if(!b||!b.client||typeof b.client.rpc!=='function')throw new Error('Serviço de configurações indisponível.');return b.client.rpc('get_public_site_setting',{p_id:'community-listening-party'});}).then(function(res){if(res&&res.error)throw res.error;var data=res&&res.data;if(Array.isArray(data))data=data[0]||{};state.config=data&&typeof data==='object'?data:{};state.error='';return state.config;}).catch(function(error){state.config={};state.error=error&&error.message?error.message:'Falha ao consultar a configuração.';return state.config;});}
 function setPoweredTranslation(){var node=document.getElementById('betvListeningPowered');if(!node)return;var lang=String(document.documentElement.lang||navigator.language||'en').slice(0,2).toLowerCase();node.textContent={pt:'Desenvolvido pela Comunidade Billie Eilish',es:'Impulsado por la Comunidad Billie Eilish',fr:'Propulsé par la communauté Billie Eilish',it:'Realizzato dalla Community Billie Eilish',de:'Bereitgestellt von der Billie Eilish Community'}[lang]||'Powered by Community Billie Eilish';}
 function ensureTab(){
+ ensurePollStyles();
  var page=document.getElementById('communityPage'),nav=page&&page.querySelector('.community-glass-tabs');
  if(!page||!nav)return false;
  var tab=nav.querySelector('[data-community-tab="listening"]'),panel=page.querySelector('[data-community-panel="listening"]');
@@ -21,7 +22,7 @@ function ensureTab(){
  '<header class="betv-listening-heading"><h2>Listening Party</h2><p>Join other fans to listen, discover and support Billie&#39;s music. Each playback helps give tracks more visibility.</p><small id="betvListeningPowered" class="notranslate" translate="no">Powered by Community Billie Eilish</small></header>'+
  '<div class="betv-listening-updating" id="betvListeningUpdating" role="status"><span class="drive-player-loader" aria-hidden="true"></span><strong>Atualizando</strong></div>'+
  '<article class="betv-listening-card" id="betvListeningCard"><div class="betv-listening-widget"><div class="betv-listening-track"><img id="betvListeningCover" alt="" /><div class="betv-listening-meta"><h3 id="betvListeningSong">Configure a música no painel admin</h3><p id="betvListeningAlbum">Listening Party BETV</p></div></div><div class="community-favorite-social betv-listening-avatars" id="betvListenerAvatars" aria-hidden="true"></div></div><div class="betv-listening-actions"><div class="betv-listening-listeners"><strong id="betvListenerCount">1.500</strong><span>pessoas estão ouvindo</span></div><a class="betv-listen-now" id="betvListenNow" href="#" target="_blank" rel="noopener noreferrer">Ouvir <span>↗</span></a></div></article>'+
- '<section class="betv-poll-card" id="betvPollCard"><div class="betv-poll-top"><div><span class="betv-eyebrow">VOCÊ ESCOLHE</span><h2>Qual música vem a seguir?</h2><p>Vote na próxima Listening Party e ajude a escolher a faixa que vamos ouvir juntos.</p></div><strong class="betv-poll-timer" id="betvPollTimer"></strong></div><div id="betvPollOptions" class="betv-poll-options"><p>As opções da próxima enquete serão anunciadas em breve.</p></div></section>'+
+ '<section class="betv-poll-card" id="betvPollCard"><div class="betv-poll-top"><div><h2>Qual música vem a seguir?</h2><p>Vote na próxima Listening Party e ajude a escolher a faixa que vamos ouvir juntos.</p></div><strong class="betv-poll-timer" id="betvPollTimer"></strong></div><div id="betvPollOptions" class="betv-poll-options"><p>As opções da próxima enquete serão anunciadas em breve.</p></div></section>'+
  ''));
  panel.dataset.listeningReady='true';
  setPoweredTranslation();
@@ -64,20 +65,45 @@ function updateListeners(){if(!state.people)return;state.people=Math.max(500,Mat
 function renderPoll(c){
  var host=document.getElementById('betvPollOptions');if(!host)return;
  var opts=Array.isArray(c.pollOptions)?c.pollOptions:[];var pollId=String(c.pollId||'');state.voted=null;
- var uid=user()&&user().uid;
  if(!pollId||!opts.length){host.innerHTML='<p>As opções da próxima enquete serão anunciadas em breve.</p>';return;}
- function draw(){host.replaceChildren();opts.forEach(function(name,i){var b=el('button','betv-poll-option');b.type='button';b.dataset.option=String(i);b.innerHTML='<span class="betv-poll-radio"></span><strong></strong><span class="betv-poll-check">›</span>';b.querySelector('strong').textContent=name;b.disabled=!!state.voted||!uid;b.classList.toggle('is-voted',state.voted===String(i));b.addEventListener('click',function(){vote(pollId,String(i));});host.append(b);});}
- if(!uid){draw();return;}
  var client=window.beBackend&&window.beBackend.client;
- client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}).then(function(res){if(res.error)throw res.error;state.voted=res.data||null;draw();}).catch(function(){draw();});
+ Promise.all([
+  client&&client.rpc?client.rpc('betv_listening_party_vote_counts',{p_poll_id:pollId}):Promise.resolve({data:{}}),
+  user()&&client&&client.rpc?client.rpc('betv_listening_party_my_vote',{p_poll_id:pollId}):Promise.resolve({data:null})
+ ]).then(function(results){
+  var counts=results[0]&&results[0].data||{},myVote=results[1]&&results[1].data;
+  if(Array.isArray(counts))counts=counts.reduce(function(out,row){out[String(row.option_id)]=Number(row.votes)||0;return out;},{});
+  state.voted=myVote||null;
+  var total=opts.reduce(function(sum,_,i){return sum+(Number(counts[String(i)])||0);},0);
+  host.replaceChildren();
+  opts.forEach(function(name,i){
+   var id=String(i),count=Number(counts[id])||0,pct=total?Math.round(count/total*100):0;
+   var b=el('button','betv-poll-option');b.type='button';b.dataset.option=id;
+   b.innerHTML='<span class="betv-poll-fill" aria-hidden="true"></span><span class="betv-poll-option-content"><strong class="betv-poll-name"></strong><span class="betv-poll-votes"></span></span><span class="betv-poll-percent"></span>';
+   b.querySelector('.betv-poll-fill').style.width=pct+'%';
+   b.querySelector('.betv-poll-name').textContent=name;
+   b.querySelector('.betv-poll-votes').textContent=fmt(count)+' '+(count===1?'voto':'votos');
+   b.querySelector('.betv-poll-percent').textContent=pct+'%';
+   b.disabled=!!state.voted||!user();
+   b.classList.toggle('is-voted',state.voted===id);
+   b.setAttribute('aria-label',name+': '+fmt(count)+' votos, '+pct+'%');
+   b.addEventListener('click',function(){vote(pollId,id);});
+   host.append(b);
+  });
+ }).catch(function(){host.innerHTML='<p>Não foi possível carregar os resultados da votação.</p>';});
 }
 async function vote(pollId,optionId){
  var client=window.beBackend&&window.beBackend.client;if(!user()||!client)return;
- function lock(){state.voted=optionId;document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=true;b.classList.toggle('is-voted',b.dataset.option===optionId);});}
  document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=true;});
- try{var result=await client.rpc('betv_listening_party_vote',{p_poll_id:pollId,p_option_id:optionId});if(result.error)throw result.error;
-  lock();if(window.BETVXP&&typeof window.BETVXP.sync==='function')window.BETVXP.sync();
- }catch(e){var msg=String(e&&e.message||'');if(msg.indexOf('already_voted')>=0)lock();else if(msg.indexOf('poll_closed')<0)document.querySelectorAll('.betv-poll-option').forEach(function(b){b.disabled=false;});}
+ try{
+  var result=await client.rpc('betv_listening_party_vote',{p_poll_id:pollId,p_option_id:optionId});if(result.error)throw result.error;
+  state.voted=optionId;renderPoll(state.config||{});
+  if(window.BETVXP&&typeof window.BETVXP.sync==='function')window.BETVXP.sync();
+ }catch(e){
+  var msg=String(e&&e.message||'');
+  if(msg.indexOf('already_voted')>=0){state.voted=optionId;renderPoll(state.config||{});}
+  else if(msg.indexOf('poll_closed')<0)renderPoll(state.config||{});
+ }
 }
 function countdown(c){var timer=document.getElementById('betvPollTimer');if(!timer)return;var raw=c.pollResetAt||c.resetAt||'';var end=Date.parse(raw);timer.hidden=!Number.isFinite(end);if(timer.hidden)return;timer.textContent=new Date(end).toLocaleDateString(document.documentElement.lang||navigator.language||'en',{year:'numeric',month:'long',day:'numeric'});}
 function start(){if(!ensureTab())return;clearInterval(state.interval);clearInterval(state.timer);state.interval=setInterval(updateListeners,4800);state.timer=setInterval(function(){countdown(state.config||{});},1000);countdown(state.config||{});}
