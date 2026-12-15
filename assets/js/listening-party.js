@@ -41,7 +41,7 @@ function avatars(){
 }
 function showCount(){
  var n=document.getElementById('betvListenerCount');if(n)n.textContent=fmt(state.people);
- var more=document.querySelector('#betvListenerAvatars .community-favorite-count');if(more)more.textContent='+'+fmt(Math.max(0,state.people-3));
+ var more=document.querySelector('#betvListenerAvatars .community-favorite-count');if(more)more.textContent='+'+fmt(state.people);
 }
 /* Primeiro acesso mostra 1500; cada novo acesso sorteia outro valor entre 500 e 7000. */
 function newVisit(){
