@@ -23,7 +23,7 @@ function ensureTab(){
  panel.appendChild(el('section','betv-listening-wrap',
  '<header class="betv-listening-heading"><h2>Listening Party</h2><p>'+copy('intro')+'</p><small id="betvListeningPowered" class="notranslate" translate="no">'+copy('powered')+'</small></header>'+
  '<div class="betv-listening-updating" id="betvListeningUpdating" role="status"><span class="drive-player-loader" aria-hidden="true"></span><strong>'+copy('updating')+'</strong></div>'+
- '<article class="betv-listening-card" id="betvListeningCard"><div class="betv-listening-widget"><div class="betv-listening-track"><img id="betvListeningCover" alt="" /><div class="betv-listening-meta"><h3 id="betvListeningSong">'+copy('config')+'</h3><p id="betvListeningAlbum">'+copy('album')+'</p></div></div><div class="community-favorite-social betv-listening-avatars" id="betvListenerAvatars" aria-hidden="true"></div></div><div class="betv-listening-actions"><div class="betv-listening-listeners"><strong id="betvListenerCount">1.500</strong><span>'+copy('listeners')+'</span></div><a class="betv-listen-now" id="betvListenNow" href="#" target="_blank" rel="noopener noreferrer">'+copy('listen')+' <span class="betv-listen-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M5.5 14.5 14.25 5.75M6.5 5.75h7.75v7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></article>'+
+ '<article class="betv-listening-card" id="betvListeningCard"><div class="betv-listening-widget"><div class="betv-listening-track"><img id="betvListeningCover" alt="" /><div class="betv-listening-meta"><h3 id="betvListeningSong">'+copy('config')+'</h3><p id="betvListeningAlbum">'+copy('album')+'</p></div></div><div class="community-favorite-social betv-listening-avatars" id="betvListenerAvatars" aria-hidden="true"></div></div><div class="betv-listening-actions"><div class="betv-listening-listeners"><strong id="betvListenerCount">1.500</strong><span>'+copy('listeners')+'</span></div><a class="betv-listen-now" id="betvListenNow" href="#" target="_blank" rel="noopener noreferrer">'+copy('listen')+'</a></div></article>'+
  '<section class="betv-poll-card" id="betvPollCard"><div class="betv-poll-top"><div><h2>'+copy('pollTitle')+'</h2><p>'+copy('pollDesc')+'</p></div><strong class="betv-poll-timer" id="betvPollTimer"></strong></div><div id="betvPollOptions" class="betv-poll-options"><p>'+copy('pollSoon')+'</p></div></section>'+
  ''));
  panel.dataset.listeningReady='true';
@@ -37,11 +37,14 @@ function avatars(){
  while(pool.length<3)pool.push('/_static/media/profile/default-avatar.png');
  var faces=el('span','community-favorite-faces betv-faces');
  pool.forEach(function(src){var face=el('span','community-favorite-face'),img=document.createElement('img');img.src=src;img.alt='';face.appendChild(img);faces.appendChild(face);});
- host.replaceChildren(faces,el('span','community-favorite-count'));showCount();
+ var countBadge=el('span','community-favorite-count');countBadge.id='betvListenerMoreCount';host.replaceChildren(faces,countBadge);showCount();
 }
 function showCount(){
- var n=document.getElementById('betvListenerCount');if(n)n.textContent=fmt(state.people);
- var more=document.querySelector('#betvListenerAvatars .community-favorite-count');if(more)more.textContent='+'+fmt(state.people);
+ var value=fmt(state.people);
+ var n=document.getElementById('betvListenerCount');
+ var more=document.getElementById('betvListenerMoreCount');
+ if(n)n.textContent=value;
+ if(more)more.textContent='+'+value;
 }
 /* Primeiro acesso mostra 1500; cada novo acesso sorteia outro valor entre 500 e 7000. */
 function newVisit(){
