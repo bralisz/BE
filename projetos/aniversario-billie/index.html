@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Feliz Aniversário Billie 💙! | BETV</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#07111f;color:#f7faff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,#17345b 0,transparent 55%),linear-gradient(145deg,#07111f,#0a1729 65%,#08101c)}
+main{width:min(100%,820px);text-align:center}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.15;letter-spacing:-.04em;margin:0 0 22px;font-weight:750}
+.card{overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:24px;background:rgba(255,255,255,.055);box-shadow:0 24px 80px #0008;backdrop-filter:blur(18px)}
+.languages{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:18px 16px 14px}
+.languages button{border:1px solid #ffffff22;border-radius:999px;padding:8px 13px;background:#ffffff0a;color:#cbd8e9;font-size:12px;font-weight:650;cursor:pointer}
+.languages button[aria-pressed=true]{background:#b9d8ff;color:#07111f;border-color:#b9d8ff}
+img{display:block;width:100%;height:auto;aspect-ratio:1200/466;object-fit:cover}
+.actions{padding:20px}
+.watch{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:999px;background:#b9d8ff;color:#07111f;text-decoration:none;font-weight:750;font-size:14px;transition:transform .2s,background .2s}
+.watch:hover{transform:translateY(-2px);background:#d4e6ff}
+.watch:focus-visible,.languages button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+footer{margin-top:16px;color:#8293aa;font-size:12px}
+@media(max-width:520px){body{padding:22px 13px}.card{border-radius:18px}.languages{gap:6px;padding:14px 10px}.languages button{padding:8px 10px}.actions{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="birthday-title">Feliz Aniversário Billie 💙!</h1>
+<section class="card" aria-label="Homenagem de aniversário à Billie Eilish">
+<nav class="languages" aria-label="Selecionar idioma">
+<button type="button" data-lang="pt" aria-pressed="true">PT</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+<button type="button" data-lang="es" aria-pressed="false">ES</button>
+<button type="button" data-lang="fr" aria-pressed="false">FR</button>
+<button type="button" data-lang="it" aria-pressed="false">IT</button>
+</nav>
+<img src="./assets/billie-birthday.webp" alt="Imagem comemorativa de aniversário da Billie Eilish, com a data 18/12/2001 e a mensagem Happy Birthday">
+<div class="actions"><a class="watch" id="watch-link" href="https://www.instagram.com/share/H_j8YLpdW" target="_blank" rel="noopener noreferrer">Ver vídeo <span aria-hidden="true">↗</span></a></div>
+</section>
+<footer>Billie Eilish TV · BETV</footer>
+</main>
+<script>
+const copy={
+pt:{title:"Feliz Aniversário Billie 💙!",watch:"Ver vídeo"},
+en:{title:"Happy Birthday Billie 💙!",watch:"Watch video"},
+es:{title:"¡Feliz cumpleaños, Billie 💙!",watch:"Ver vídeo"},
+fr:{title:"Joyeux anniversaire Billie 💙 !",watch:"Voir la vidéo"},
+it:{title:"Buon compleanno Billie 💙!",watch:"Guarda il video"}
+};
+document.querySelectorAll("[data-lang]").forEach(button=>{
+button.addEventListener("click",()=>{
+const lang=button.dataset.lang;
+document.documentElement.lang=({pt:"pt-BR",en:"en",es:"es",fr:"fr",it:"it"})[lang];
+document.getElementById("birthday-title").textContent=copy[lang].title;
+document.getElementById("watch-link").innerHTML=copy[lang].watch+' <span aria-hidden="true">↗</span>';
+document.querySelectorAll("[data-lang]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+});
+});
+</script>
+</body>
+</html>
