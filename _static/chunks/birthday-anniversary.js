@@ -69,6 +69,14 @@
       '@keyframes betvBirthdayFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg)}100%{transform:translate3d(var(--drift),115vh,0) rotate(720deg)}}',
       '@media(max-width:600px){.betv-birthday-overlay{padding:14px}.betv-birthday-modal{width:100%;max-height:calc(100dvh - 28px);padding:27px 14px 19px;border-radius:25px}.betv-birthday-eyebrow{font-size:9px;margin-bottom:8px}.betv-birthday-close{top:12px;right:12px;width:34px;height:34px;font-size:24px}.betv-birthday-modal h2{font-size:clamp(22px,6vw,30px);margin:0 42px 16px}.betv-birthday-image{border-radius:13px}.betv-birthday-watch{margin-top:17px;min-height:46px;width:min(100%,260px)}.betv-birthday-confetti{display:block}.betv-birthday-confetti i{opacity:.82}}',
       '@media(prefers-reduced-motion:reduce){.betv-birthday-overlay,.betv-birthday-modal{animation:none}.betv-birthday-watch,.betv-birthday-watch:before,.betv-birthday-watch:after,.betv-birthday-arrow,.betv-birthday-close{transition:none}.betv-birthday-confetti i{animation:none;display:none}}'
+      '.betv-birthday-modal{width:min(790px,100%);border:1px solid var(--glass-border-hi,rgba(140,190,255,.30));border-radius:var(--r-lg,32px);background:radial-gradient(ellipse 85% 55% at 50% -18%,rgba(45,127,249,.19),transparent 72%),linear-gradient(145deg,rgba(14,27,51,.92),rgba(5,10,22,.96));color:var(--ice,#EAF2FF);box-shadow:0 28px 90px rgba(0,0,0,.58),var(--glow-blue-soft,0 0 30px rgba(45,127,249,.14)),inset 0 1px 0 rgba(255,255,255,.07)}',
+      '.betv-birthday-modal h2{color:var(--ice,#EAF2FF);font-family:var(--font-display,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);text-shadow:0 0 28px rgba(45,127,249,.22)}',
+      '.betv-birthday-eyebrow{color:var(--blue-light,#6EB4FF);font-family:var(--font-body,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif)}',
+      '.betv-birthday-image{border-color:rgba(140,190,255,.20);border-radius:var(--r-md,24px);box-shadow:0 16px 42px rgba(0,0,0,.38),0 0 24px rgba(45,127,249,.09)}',
+      '.betv-birthday-watch{border:1px solid rgba(140,190,255,.42);background:linear-gradient(135deg,#2D7FF9,#1B4A8C);color:#fff;font-family:var(--font-body,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);box-shadow:0 8px 28px rgba(45,127,249,.28),inset 0 1px 0 rgba(255,255,255,.18)}',
+      '@media(hover:hover) and (pointer:fine){.betv-birthday-watch:hover{background:linear-gradient(135deg,#6EB4FF,#2D7FF9 55%,#1B4A8C);box-shadow:0 12px 34px rgba(45,127,249,.42),0 0 0 5px rgba(110,180,255,.08)}}',
+      '.betv-birthday-close{border-color:var(--glass-border-hi,rgba(140,190,255,.30));background:rgba(14,27,51,.78);color:var(--ice,#EAF2FF);box-shadow:0 4px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)}',
+      '.betv-birthday-close:hover{background:rgba(45,127,249,.24);border-color:var(--glass-border-hi)}'
     ].join('');
     document.head.appendChild(style);
 
