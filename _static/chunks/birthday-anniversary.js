@@ -40,10 +40,9 @@
       '<div class="betv-birthday-confetti" aria-hidden="true"></div>' +
       '<section class="betv-birthday-modal" role="dialog" aria-modal="true" aria-labelledby="betvBirthdayTitle">' +
         '<button class="betv-birthday-close" type="button" aria-label="' + copy.close + '" title="' + copy.close + '">×</button>' +
-        '<div class="betv-birthday-eyebrow" aria-hidden="true">✦ 18 · 12 · 2001 ✦</div>' +
         '<h2 id="betvBirthdayTitle">' + copy.title + '</h2>' +
         '<img class="betv-birthday-image" src="' + IMAGE_URL + '" alt="Billie Eilish — 18/12/2001 — Happy Birthday" fetchpriority="high">' +
-        '<a class="betv-birthday-watch" href="' + VIDEO_URL + '" target="_blank" rel="noopener noreferrer"><span>' + copy.watch + '</span><span class="betv-birthday-arrow" aria-hidden="true">↗</span></a>' +
+        '<a class="betv-birthday-watch" href="' + VIDEO_URL + '" target="_blank" rel="noopener noreferrer"><span>' + copy.watch + '</span></a>' +
       '</section>';
 
     var style = document.createElement('style');
@@ -71,10 +70,12 @@
       '@media(prefers-reduced-motion:reduce){.betv-birthday-overlay,.betv-birthday-modal{animation:none}.betv-birthday-watch,.betv-birthday-watch:before,.betv-birthday-watch:after,.betv-birthday-arrow,.betv-birthday-close{transition:none}.betv-birthday-confetti i{animation:none;display:none}}'
       '.betv-birthday-modal{width:min(790px,100%);border:1px solid var(--glass-border-hi,rgba(140,190,255,.30));border-radius:var(--r-lg,32px);background:radial-gradient(ellipse 85% 55% at 50% -18%,rgba(45,127,249,.19),transparent 72%),linear-gradient(145deg,rgba(14,27,51,.92),rgba(5,10,22,.96));color:var(--ice,#EAF2FF);box-shadow:0 28px 90px rgba(0,0,0,.58),var(--glow-blue-soft,0 0 30px rgba(45,127,249,.14)),inset 0 1px 0 rgba(255,255,255,.07)}',
       '.betv-birthday-modal h2{color:var(--ice,#EAF2FF);font-family:var(--font-display,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);text-shadow:0 0 28px rgba(45,127,249,.22)}',
+      '.betv-birthday-watch{background:#007aff;color:#fff}',
+      '@media(hover:hover) and (pointer:fine){.betv-birthday-watch:hover{background:#0a84ff}}',
       '.betv-birthday-eyebrow{color:var(--blue-light,#6EB4FF);font-family:var(--font-body,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif)}',
       '.betv-birthday-image{border-color:rgba(140,190,255,.20);border-radius:var(--r-md,24px);box-shadow:0 16px 42px rgba(0,0,0,.38),0 0 24px rgba(45,127,249,.09)}',
       '.betv-birthday-watch{border:1px solid rgba(140,190,255,.42);background:linear-gradient(135deg,#2D7FF9,#1B4A8C);color:#fff;font-family:var(--font-body,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);box-shadow:0 8px 28px rgba(45,127,249,.28),inset 0 1px 0 rgba(255,255,255,.18)}',
-      '@media(hover:hover) and (pointer:fine){.betv-birthday-watch:hover{background:linear-gradient(135deg,#6EB4FF,#2D7FF9 55%,#1B4A8C);box-shadow:0 12px 34px rgba(45,127,249,.42),0 0 0 5px rgba(110,180,255,.08)}}',
+      '@media(hover:hover) and (pointer:fine){.betv-birthday-watch:hover{background:#0a84ff;box-shadow:0 12px 34px rgba(45,127,249,.42),0 0 0 5px rgba(110,180,255,.08)}}',
       '.betv-birthday-close{border-color:var(--glass-border-hi,rgba(140,190,255,.30));background:rgba(14,27,51,.78);color:var(--ice,#EAF2FF);box-shadow:0 4px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)}',
       '.betv-birthday-close:hover{background:rgba(45,127,249,.24);border-color:var(--glass-border-hi)}'
     ].join('');
