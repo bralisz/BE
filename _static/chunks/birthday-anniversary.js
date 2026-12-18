@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var KEY = 'betv-billie-birthday-2026-dismissed';
+  var KEY = 'betv-billie-birthday-2026-dismissed-v2';
   var VIDEO_URL = 'https://www.instagram.com/share/H_j8YLpdW';
   var IMAGE_URL = '/projetos/aniversario-billie/assets/billie-birthday.webp';
   var COPY = {
